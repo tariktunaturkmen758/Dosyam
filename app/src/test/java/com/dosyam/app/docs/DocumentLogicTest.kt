@@ -52,6 +52,8 @@ class DocumentLogicTest {
         assertEquals(DocType.TEXT, docTypeFor("notlar.xyz", "text/plain"))
         assertEquals(DocType.EXCEL, docTypeFor("veri", "text/csv"))
         assertEquals(DocType.PDF, docTypeFor("a.pdf", "application/octet-stream")) // uzantı önce gelir
+        assertEquals(DocType.TEXT, docTypeFor("wg0.conf", "application/octet-stream")) // Xiaomi bilinmeyen uzantıyı böyle bildirir
+        assertEquals(DocType.TEXT, docTypeFor("ayar", "text/x-config"))
         assertNull(docTypeFor("eski.doc", "application/msword"))
         assertNull(docTypeFor("bilinmeyen", null))
     }

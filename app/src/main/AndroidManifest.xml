@@ -93,6 +93,9 @@
                 <data android:mimeType="text/plain" />
                 <data android:mimeType="text/csv" />
                 <data android:mimeType="text/html" />
+                <!-- .conf/.ini/.yml gibi uzantılar için sistem ya text/x-* ya da "bilinmeyen tür" bildirir; tür adından çıkarılır. -->
+                <data android:mimeType="text/*" />
+                <data android:mimeType="application/octet-stream" />
             </intent-filter>
         </activity-alias>
         <provider
