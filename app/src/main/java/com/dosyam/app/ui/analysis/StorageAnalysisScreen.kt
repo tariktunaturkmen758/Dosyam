@@ -1,6 +1,7 @@
 package com.dosyam.app.ui.analysis
 
 import androidx.activity.compose.BackHandler
+import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -16,12 +17,16 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.systemBarsPadding
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.pager.HorizontalPager
+import androidx.compose.foundation.pager.rememberPagerState
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.KeyboardArrowRight
 import androidx.compose.material.icons.rounded.Android
+import androidx.compose.material.icons.rounded.Close
 import androidx.compose.material.icons.rounded.ContentCopy
 import androidx.compose.material.icons.rounded.Delete
 import androidx.compose.material.icons.rounded.FolderOff
@@ -49,13 +54,17 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.window.Dialog
+import androidx.compose.ui.window.DialogProperties
 import com.dosyam.app.core.analysis.DuplicateGroup
 import com.dosyam.app.core.analysis.FileEntry
 import com.dosyam.app.core.model.FileItem
 import com.dosyam.app.core.model.FileKind
+import com.dosyam.app.core.model.fileKindOf
 import com.dosyam.app.core.util.formatDate
 import com.dosyam.app.core.util.formatSize
 import com.dosyam.app.ui.files.FileThumbnail
@@ -68,6 +77,7 @@ import com.dosyam.app.ui.theme.ScreenHeader
 import com.dosyam.app.ui.theme.SectionLabel
 import com.dosyam.app.ui.theme.StackedBar
 import com.dosyam.app.ui.theme.Swatch
+import me.saket.telephoto.zoomable.coil3.ZoomableAsyncImage
 import java.io.File
 
 private enum class Section(val title: String) { DUPLICATES("Kopya dosyalar"), LARGE("Büyük dosyalar"), APKS("APK kurulum dosyaları"), EMPTY("Boş klasörler") }
@@ -221,6 +231,8 @@ private fun Detail(section: Section, s: AnalysisState, useTrash: Boolean, delete
         }
     }
     var confirm by remember { mutableStateOf(false) }
+    // Kopya grubundaki fotoğraflar tam ekran: (grup, başlangıç sırası).
+    var preview by remember { mutableStateOf<Pair<List<File>, Int>?>(null) }
     val chosen = rows.filter { it.file.path in selected }
     val chosenBytes = chosen.sumOf { it.size }
     // Bütün kopyaları seçili gruplar: silinebilir, ama dosyanın hiçbir kopyası kalmayacağı açıkça söylenir.
@@ -250,7 +262,10 @@ private fun Detail(section: Section, s: AnalysisState, useTrash: Boolean, delete
                 }
                 item(key = row.file.path) {
                     val on = row.file.path in selected
-                    FileCheckRow(row, on, keepHint = row.group != null && !on) { if (on) selected.remove(row.file.path) else selected.add(row.file.path) }
+                    val groupFiles = row.group?.let { gi -> rows.filter { it.group == gi }.map { it.file } }
+                    val onPreview = groupFiles?.takeIf { fileKindOf(row.file.name, false) == FileKind.IMAGE }
+                        ?.let { files -> { preview = files to files.indexOf(row.file) } }
+                    FileCheckRow(row, on, keepHint = row.group != null && !on, onPreview = onPreview) { if (on) selected.remove(row.file.path) else selected.add(row.file.path) }
                 }
             }
         }
@@ -272,6 +287,12 @@ private fun Detail(section: Section, s: AnalysisState, useTrash: Boolean, delete
                 }
             }
         }
+    }
+
+    preview?.let { (files, start) ->
+        PhotoPreview(files, start, isSelected = { it.path in selected }, onToggle = { f ->
+            if (f.path in selected) selected.remove(f.path) else selected.add(f.path)
+        }) { preview = null }
     }
 
     if (confirm) {
@@ -301,11 +322,12 @@ private fun Detail(section: Section, s: AnalysisState, useTrash: Boolean, delete
 }
 
 @Composable
-private fun FileCheckRow(row: PickRow, checked: Boolean, keepHint: Boolean, onToggle: () -> Unit) {
+private fun FileCheckRow(row: PickRow, checked: Boolean, keepHint: Boolean, onPreview: (() -> Unit)? = null, onToggle: () -> Unit) {
     val pathLabel = com.dosyam.app.ui.files.rememberPathLabel()
     Row(Modifier.fillMaxWidth().clickable(onClick = onToggle).padding(start = 8.dp, end = 20.dp, top = 6.dp, bottom = 6.dp), verticalAlignment = Alignment.CenterVertically) {
         Checkbox(checked, { onToggle() })
-        Box(Modifier.size(44.dp).clip(RoundedCornerShape(8.dp)), contentAlignment = Alignment.Center) {
+        val thumb = Modifier.size(44.dp).clip(RoundedCornerShape(8.dp))
+        Box(if (onPreview != null) thumb.clickable(onClick = onPreview) else thumb, contentAlignment = Alignment.Center) {
             if (row.isDir) FolderGlyph(Modifier.size(36.dp))
             else FileThumbnail(FileItem(row.file, row.file.name, false, row.size, row.modified), Modifier.size(44.dp), iconModifier = Modifier.size(28.dp))
         }
@@ -316,6 +338,38 @@ private fun FileCheckRow(row: PickRow, checked: Boolean, keepHint: Boolean, onTo
             Row {
                 if (!row.isDir) Text("${formatSize(row.size)} | ${formatDate(row.modified)}", style = MetaText.small, color = MaterialTheme.colorScheme.onSurfaceVariant)
                 if (keepHint) Text("  saklanacak", style = MetaText.small, color = MaterialTheme.colorScheme.primary)
+            }
+        }
+    }
+}
+
+/** Kopya fotoğrafları tam ekran karşılaştırma: kaydırarak gruptakiler arasında geçilir, iki parmakla büyütülür. */
+@Composable
+private fun PhotoPreview(files: List<File>, start: Int, isSelected: (File) -> Boolean, onToggle: (File) -> Unit, onClose: () -> Unit) {
+    Dialog(onClose, DialogProperties(usePlatformDefaultWidth = false, decorFitsSystemWindows = false)) {
+        val pager = rememberPagerState(initialPage = start.coerceIn(0, files.lastIndex)) { files.size }
+        Box(Modifier.fillMaxSize().background(Color.Black)) {
+            HorizontalPager(pager, Modifier.fillMaxSize(), key = { files[it].path }) { page ->
+                ZoomableAsyncImage(model = files[page], contentDescription = files[page].name, modifier = Modifier.fillMaxSize())
+            }
+            val file = files[pager.currentPage]
+            val on = isSelected(file)
+            Column(Modifier.fillMaxSize().systemBarsPadding()) {
+                Row(Modifier.fillMaxWidth().background(Color.Black.copy(alpha = 0.5f)).padding(4.dp), verticalAlignment = Alignment.CenterVertically) {
+                    IconButton(onClick = onClose) { Icon(Icons.Rounded.Close, "Kapat", tint = Color.White) }
+                    Column(Modifier.weight(1f)) {
+                        Text(file.name, color = Color.White, maxLines = 1, overflow = TextOverflow.MiddleEllipsis)
+                        Text("${pager.currentPage + 1} / ${files.size} | ${formatSize(file.length())} | ${formatDate(file.lastModified())}", style = MetaText.small, color = Color.White.copy(alpha = 0.7f))
+                    }
+                }
+                Spacer(Modifier.weight(1f))
+                Row(
+                    Modifier.fillMaxWidth().background(Color.Black.copy(alpha = 0.5f)).clickable { onToggle(file) }.padding(horizontal = 12.dp, vertical = 4.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    Checkbox(on, { onToggle(file) })
+                    Text(if (on) "Silinecek" else "Saklanacak", color = if (on) MaterialTheme.colorScheme.error else Color.White)
+                }
             }
         }
     }
