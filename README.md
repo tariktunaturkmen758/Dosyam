@@ -1,10 +1,22 @@
 # Dosyam
 
+[![Son sürüm](https://img.shields.io/github/v/release/tariktunaturkmen758/Dosyam?label=s%C3%BCr%C3%BCm)](../../releases/latest)
+[![Android 11+](https://img.shields.io/badge/Android-11%2B-3DDC84?logo=android&logoColor=white)](#kurulum)
+[![Reklamsız](https://img.shields.io/badge/reklam-yok-brightgreen)](#gizlilik-ve-güvenlik)
+[![İnternet izni yok](https://img.shields.io/badge/internet%20izni-yok-brightgreen)](#gizlilik-ve-güvenlik)
+[![Lisans: GPL v3](https://img.shields.io/badge/lisans-GPL%20v3-blue)](LICENSE)
+
 **Reklamsız, internetsiz, Türkçe dosya yöneticisi — Android 11 ve üstü.**
+**Ad-free, offline file manager for Android 11+.** [English ↓](#english)
 
 Dosyam'ın **internet izni yok**: hiçbir dosyan, verin ya da kullanım bilgin telefondan çıkmaz.
 Dosya yöneticisi, video ve müzik oynatıcı, belge görüntüleyici, fotoğraf/video düzenleyici,
 PDF araçları ve şifreli bir kasa tek uygulamada.
+
+**Xiaomi, Redmi ve POCO kullanıcıları için:** Telefonun yerleşik dosya, galeri ve video uygulamalarına
+reklamsız bir alternatif. Redmi Note 13 Pro'da (Android 16) günlük kullanılarak geliştirildi. Uzun kopyalamaların
+HyperOS/MIUI pil kısıtlamasına takılmaması için uygulama ilk uzun işlemde ayarın yerini gösterir; video oynatıcısı
+bazı yerleşik oynatıcıların sessiz çaldığı MKV + AC3/DTS sesli filmleri çalar.
 
 | Ana sayfa | PDF araçları | Gizli kasa |
 |---|---|---|
@@ -74,3 +86,25 @@ da aynı lisansla açman gerekir.
 Kullanılan kütüphaneler: AndroidX / Jetpack Compose, Media3 (Apache-2.0), Jellyfin media3-ffmpeg-decoder (GPL-3.0),
 Coil, Telephoto, Google Tink, PdfBox-Android (Apache-2.0); belge görüntüleyicide gömülü JSZip, docx-preview,
 SheetJS CE, pptx-preview (lisansları `app/src/main/assets/belge/LICENSES.txt`).
+
+---
+
+## English
+
+**Dosyam** ("my files" in Turkish) is an **ad-free, offline file manager** for Android 11+.
+It has **no internet permission** — nothing ever leaves your phone. The interface is in Turkish.
+
+**Great for Xiaomi / Redmi / POCO phones (HyperOS, MIUI):** an ad-free alternative to the built-in file manager,
+gallery and video player. Developed and used daily on a Redmi Note 13 Pro (Android 16).
+
+- **Files:** fast copy/move with progress and cancel, trash bin (30 days), ZIP, SD card and USB, Turkish-aware search
+- **Storage cleaner:** large files, empty folders, APKs, duplicate files and re-compressed WhatsApp duplicate photos
+- **Encrypted vault:** PIN/password (optional fingerprint); files are encrypted (AES-256-GCM, Google Tink) and hidden from the gallery
+- **PDF tools:** images to PDF, scan to PDF with the camera, merge, split, reorder/rotate/delete pages, PDF to images — lossless, originals never overwritten
+- **Media & documents:** video player with gestures, subtitles, resume and AC3/DTS audio; background music player;
+  PDF, Word, Excel, PowerPoint viewer; photo and video editor
+
+Download the APK from [Releases](../../releases/latest) or track updates with [Obtainium](https://github.com/ImranR98/Obtainium).
+Licensed under [GPL v3](LICENSE).
+
+*Dosyam is an independent project and is not affiliated with Xiaomi.*
