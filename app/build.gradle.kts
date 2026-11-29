@@ -18,8 +18,8 @@ android {
         applicationId = "com.dosyam.app"
         minSdk = 30
         targetSdk = 36
-        versionCode = 14
-        versionName = "0.9.3"
+        versionCode = 15
+        versionName = "0.9.4"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
 

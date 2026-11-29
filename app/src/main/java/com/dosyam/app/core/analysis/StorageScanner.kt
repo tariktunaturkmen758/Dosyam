@@ -67,6 +67,7 @@ class StorageScanner(
         for (root in roots) {
             if (!root.isDirectory) continue
             val stack = ArrayDeque<Frame>()
+            var hiddenDepth = 0
             Files.walkFileTree(root.toPath(), object : FileVisitor<Path> {
                 override fun preVisitDirectory(dir: Path, attrs: BasicFileAttributes): FileVisitResult {
                     if (isCancelled()) return FileVisitResult.TERMINATE
@@ -76,6 +77,7 @@ class StorageScanner(
                         return FileVisitResult.SKIP_SUBTREE
                     }
                     stack.addLast(Frame(f))
+                    if (stack.size > 1 && f.name.startsWith(".")) hiddenDepth++
                     return FileVisitResult.CONTINUE
                 }
 
@@ -99,7 +101,8 @@ class StorageScanner(
                     val isImage = kind == FileKind.IMAGE
                     if (size > 0 && (isImage || size >= duplicateMinSize)) bySize.getOrPut(size) { mutableListOf() }.add(entry)
                     // WhatsApp kopyaları galeriye kaydedilmiş, paylaşılmış ya da taşınmış olabilir: yalnız WhatsApp klasörüne bakılmaz.
-                    if (isImage && size > 0) images.add(entry)
+                    // Gizli klasörler (.thumbnails, başka uygulamaların çöp kutuları) kullanıcının fotoğrafı değil: karşılaştırılmaz.
+                    if (isImage && size > 0 && hiddenDepth == 0) images.add(entry)
                     if (fileCount % 500 == 0) onProgress(fileCount, f.parentFile ?: f)
                     return if (isCancelled()) FileVisitResult.TERMINATE else FileVisitResult.CONTINUE
                 }
@@ -111,6 +114,7 @@ class StorageScanner(
 
                 override fun postVisitDirectory(dir: Path, exc: IOException?): FileVisitResult {
                     val frame = stack.removeLast()
+                    if (stack.isNotEmpty() && frame.dir.name.startsWith(".")) hiddenDepth--
                     val parent = stack.lastOrNull()
                     if (exc != null) frame.hasContent = true
                     when {

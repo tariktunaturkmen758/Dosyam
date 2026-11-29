@@ -41,6 +41,24 @@ class SimilarImagesTest {
         assertEquals(emptyList<String>(), hashed)
     }
 
+    @Test fun boxDownscale_averagesWholeRegion() {
+        // 18x16 → 9x8: her çıktı pikseli 2x2 bloğun ortalaması.
+        val gray = IntArray(18 * 16) { i -> if ((i % 18 + i / 18) % 2 == 0) 200 else 100 }
+        assertTrue(SimilarImages.boxDownscale(gray, 18, 16).all { it == 150 })
+    }
+
+    @Test fun hashOfDownscaled_isStableUnderPixelNoise() {
+        // Aynı resim, piksellerine küçük sıkıştırma gürültüsü eklenmiş kopyası: özet aynı kalmalı.
+        val w = 90
+        val h = 80
+        val base = IntArray(w * h) { i -> ((i % w) / 10 * 37 + (i / w) / 10 * 91) % 200 + 20 } // her bölge farklı parlaklıkta
+        val rnd = java.util.Random(1)
+        val noisy = IntArray(base.size) { i -> (base[i] + rnd.nextInt(41) - 20).coerceIn(0, 255) }
+        val a = SimilarImages.dHash(SimilarImages.boxDownscale(base, w, h))
+        val b = SimilarImages.dHash(SimilarImages.boxDownscale(noisy, w, h))
+        assertTrue(SimilarImages.distance(a, b) <= 3)
+    }
+
     @Test fun merge_keepsEachFileInOneGroup_andMarksBridgedGroupsSimilar() {
         val a = e("IMG-WA0001.jpg", 50_000)
         val b = e("IMG-WA0007.jpg", 50_000)
@@ -72,6 +90,8 @@ class SimilarImagesTest {
             File(wa, "IMG-20261102-WA0044.jpg").writeBytes(ByteArray(3000) { 1 })
             File(root, "DCIM/Camera").mkdirs()
             File(root, "DCIM/Camera/IMG_20261103.jpg").writeBytes(ByteArray(5000) { 2 })
+            File(root, "Pictures/.thumbnails").mkdirs()
+            File(root, "Pictures/.thumbnails/123.jpg").writeBytes(ByteArray(700) { 3 })
             File(root, "Download/belge.pdf").apply { parentFile!!.mkdirs() }.writeBytes(ByteArray(10))
             val r = StorageScanner().scan(listOf(root)) // varsayılan 100 KB alt sınırı resimlere uygulanmaz
             assertEquals(1, r.sameSizeGroups.size)

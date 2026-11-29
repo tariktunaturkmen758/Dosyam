@@ -27,6 +27,26 @@ object SimilarImages {
         return h
     }
 
+    /**
+     * [gray] (w x h) resmini her çıktı pikseli kendi bölgesinin ortalaması olacak şekilde küçültür. Bitmap.createScaledBitmap
+     * büyük oranda her bölgeden yalnız birkaç piksele bakar; WhatsApp'ın her gönderimde farklı sıkıştırması o pikselleri
+     * değiştirdiğinden aynı fotoğrafın kopyalarının özetleri uzaklaşıyordu.
+     */
+    fun boxDownscale(gray: IntArray, w: Int, h: Int, outW: Int = HASH_W, outH: Int = HASH_H): IntArray {
+        require(gray.size == w * h && w >= outW && h >= outH)
+        return IntArray(outW * outH) { i ->
+            val ox = i % outW
+            val oy = i / outW
+            val x0 = ox * w / outW
+            val x1 = (ox + 1) * w / outW
+            val y0 = oy * h / outH
+            val y1 = (oy + 1) * h / outH
+            var sum = 0L
+            for (y in y0 until y1) for (x in x0 until x1) sum += gray[y * w + x]
+            (sum / ((x1 - x0) * (y1 - y0))).toInt()
+        }
+    }
+
     fun distance(a: Long, b: Long): Int = java.lang.Long.bitCount(a xor b)
 
     /**
@@ -117,15 +137,16 @@ object SimilarImages {
             Bitmap.createBitmap(decoded, 0, 0, decoded.width, decoded.height, Matrix().apply { postRotate(rotation.toFloat()) }, true)
                 .also { if (it !== decoded) decoded.recycle() }
         }
-        val small = Bitmap.createScaledBitmap(bmp, HASH_W, HASH_H, true)
-        val px = IntArray(HASH_W * HASH_H)
-        small.getPixels(px, 0, HASH_W, 0, 0, HASH_W, HASH_H)
-        if (small !== bmp) small.recycle()
+        val w = bmp.width
+        val h = bmp.height
+        if (w < HASH_W || h < HASH_H) return null.also { bmp.recycle() }
+        val px = IntArray(w * h)
+        bmp.getPixels(px, 0, w, 0, 0, w, h)
         bmp.recycle()
         val gray = IntArray(px.size) { i ->
             val c = px[i]
             (((c shr 16) and 0xFF) * 299 + ((c shr 8) and 0xFF) * 587 + (c and 0xFF) * 114) / 1000
         }
-        return dHash(gray)
+        return dHash(boxDownscale(gray, w, h))
     }
 }
