@@ -15,12 +15,30 @@ class SimilarImagesTest {
         assertEquals(0L, SimilarImages.dHash(IntArray(72) { 7 }))
     }
 
-    @Test fun cluster_groupsCloseHashesWithSameDimensionsOnly() {
-        val hashes = mapOf("a.jpg" to 0b0000L, "b.jpg" to 0b0011L, "c.jpg" to 0xFFFFL, "d.jpg" to 0b0001L)
-        val dims = mapOf("a.jpg" to (1600 to 1200), "b.jpg" to (1600 to 1200), "c.jpg" to (1600 to 1200), "d.jpg" to (800 to 600))
-        val items = listOf(e("a.jpg"), e("b.jpg"), e("c.jpg"), e("d.jpg"))
+    @Test fun cluster_groupsCloseHashesWithSameAspectRatio_evenAtDifferentResolutions() {
+        // d: aynı fotoğrafın HD gönderimi (aynı en-boy oranı, farklı çözünürlük); e: dikey, oranı farklı.
+        val hashes = mapOf("a.jpg" to 0b0000L, "b.jpg" to 0b0011L, "c.jpg" to 0xFFFFL, "d.jpg" to 0b0001L, "e.jpg" to 0L)
+        val dims = mapOf(
+            "a.jpg" to (1600 to 1200), "b.jpg" to (1600 to 1200), "c.jpg" to (1600 to 1200),
+            "d.jpg" to (4000 to 3000), "e.jpg" to (1200 to 1600),
+        )
+        val items = listOf(e("a.jpg"), e("b.jpg"), e("c.jpg"), e("d.jpg"), e("e.jpg"))
         val clusters = SimilarImages.cluster(items, { dims[it.file.name] }, { hashes[it.file.name] }, maxDistance = 3)
-        assertEquals(listOf(setOf("a.jpg", "b.jpg")), clusters.map { c -> c.map { it.file.name }.toSet() })
+        assertEquals(listOf(setOf("a.jpg", "b.jpg", "d.jpg")), clusters.map { c -> c.map { it.file.name }.toSet() })
+    }
+
+    @Test fun cluster_toleratesRoundingInDownscaledSize() {
+        // 4080x3072 kameradan WhatsApp 1600x1205 yapar: oran birebir aynı değil.
+        val dims = mapOf("orj.jpg" to (4080 to 3072), "wa.jpg" to (1600 to 1205))
+        val clusters = SimilarImages.cluster(listOf(e("orj.jpg"), e("wa.jpg")), { dims[it.file.name] }, { 5L })
+        assertEquals(1, clusters.size)
+    }
+
+    @Test fun cluster_hashesOnlyImagesWithAnAspectRatioNeighbour() {
+        val dims = mapOf("a.jpg" to (100 to 100), "b.jpg" to (1600 to 900), "c.jpg" to (100 to 300))
+        val hashed = mutableListOf<String>()
+        SimilarImages.cluster(listOf(e("a.jpg"), e("b.jpg"), e("c.jpg")), { dims[it.file.name] }, { hashed += it.file.name; 0L })
+        assertEquals(emptyList<String>(), hashed)
     }
 
     @Test fun merge_keepsEachFileInOneGroup_andMarksBridgedGroupsSimilar() {
@@ -46,15 +64,18 @@ class SimilarImagesTest {
         assertEquals(40L, g.wastedBytes)
     }
 
-    @Test fun scanner_findsSmallImageDuplicates_andCollectsWhatsappImages() {
+    @Test fun scanner_findsSmallImageDuplicates_andCollectsAllImages() {
         val root = kotlin.io.path.createTempDirectory().toFile()
         try {
             val wa = File(root, "Android/media/com.whatsapp/WhatsApp/Media/WhatsApp Images").apply { mkdirs() }
             File(wa, "IMG-20261101-WA0001.jpg").writeBytes(ByteArray(3000) { 1 })
             File(wa, "IMG-20261102-WA0044.jpg").writeBytes(ByteArray(3000) { 1 })
+            File(root, "DCIM/Camera").mkdirs()
+            File(root, "DCIM/Camera/IMG_20261103.jpg").writeBytes(ByteArray(5000) { 2 })
+            File(root, "Download/belge.pdf").apply { parentFile!!.mkdirs() }.writeBytes(ByteArray(10))
             val r = StorageScanner().scan(listOf(root)) // varsayılan 100 KB alt sınırı resimlere uygulanmaz
             assertEquals(1, r.sameSizeGroups.size)
-            assertEquals(2, r.whatsappImages.size)
+            assertEquals(3, r.images.size) // WhatsApp dışındaki resimler de (galeriye kaydedilenler)
             assertEquals(1, DuplicateFinder().find(r.sameSizeGroups).size)
         } finally {
             root.deleteRecursively()

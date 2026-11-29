@@ -78,13 +78,13 @@ class StorageAnalysisViewModel(private val c: AppContainer) : ViewModel() {
             }
             _state.update { it.copy(scanning = false, result = result, scannedFiles = result.fileCount) }
             val groups = withContext(Dispatchers.IO) {
-                // İlk yarı: bayt bayt aynı dosyalar. İkinci yarı: WhatsApp'ın yeniden sıkıştırdığı aynı fotoğraflar.
+                // İlk yarı: bayt bayt aynı dosyalar. İkinci yarı: yeniden sıkıştırılmış (ör. WhatsApp) aynı fotoğraflar.
                 val exact = DuplicateFinder().find(
                     result.sameSizeGroups,
                     onProgress = { done, total -> _state.update { it.copy(duplicateProgress = done.toFloat() / total / 2) } },
                     isCancelled = { !isActive },
                 )
-                val images = result.whatsappImages
+                val images = result.images
                 val dims = HashMap<String, Pair<Int, Int>?>()
                 images.forEachIndexed { i, e ->
                     if (!isActive) return@withContext exact

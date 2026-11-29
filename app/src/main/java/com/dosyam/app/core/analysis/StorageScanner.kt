@@ -28,8 +28,8 @@ data class ScanResult(
     val apks: List<FileEntry>,
     /** Kopya adayları: aynı boyutta en az iki dosya. İçerik [DuplicateFinder] ile doğrulanır. */
     val sameSizeGroups: List<List<FileEntry>>,
-    /** WhatsApp klasörlerindeki resimler: yeniden sıkıştırılmış (baytları farklı) kopyalar için [SimilarImages]. */
-    val whatsappImages: List<FileEntry> = emptyList(),
+    /** Tüm resimler: yeniden sıkıştırılmış (baytları farklı, ör. WhatsApp) kopyalar için [SimilarImages]. */
+    val images: List<FileEntry> = emptyList(),
 )
 
 /** Kök klasörlerde silinmemesi gereken standart Android klasörleri (boş olsalar da). */
@@ -62,7 +62,7 @@ class StorageScanner(
         val empty = mutableListOf<File>()
         val apks = mutableListOf<FileEntry>()
         val bySize = HashMap<Long, MutableList<FileEntry>>()
-        val whatsapp = mutableListOf<FileEntry>()
+        val images = mutableListOf<FileEntry>()
 
         for (root in roots) {
             if (!root.isDirectory) continue
@@ -98,7 +98,8 @@ class StorageScanner(
                     // Resimlerde alt sınır yok: WhatsApp fotoğraflarının çoğu 100 KB'ın altında.
                     val isImage = kind == FileKind.IMAGE
                     if (size > 0 && (isImage || size >= duplicateMinSize)) bySize.getOrPut(size) { mutableListOf() }.add(entry)
-                    if (isImage && f.path.contains("whatsapp", ignoreCase = true)) whatsapp.add(entry)
+                    // WhatsApp kopyaları galeriye kaydedilmiş, paylaşılmış ya da taşınmış olabilir: yalnız WhatsApp klasörüne bakılmaz.
+                    if (isImage && size > 0) images.add(entry)
                     if (fileCount % 500 == 0) onProgress(fileCount, f.parentFile ?: f)
                     return if (isCancelled()) FileVisitResult.TERMINATE else FileVisitResult.CONTINUE
                 }
@@ -136,7 +137,7 @@ class StorageScanner(
             emptyDirs = empty.sortedBy { it.path.lowercase() },
             apks = apks.sortedByDescending { it.size },
             sameSizeGroups = bySize.values.filter { it.size >= 2 },
-            whatsappImages = whatsapp,
+            images = images,
         )
     }
 
