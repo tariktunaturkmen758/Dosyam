@@ -1,0 +1,25 @@
+# Her gönderimde ve çekme isteğinde: birim testleri + hata ayıklama APK'sı.
+name: Derle ve test et
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  derle:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+      - uses: gradle/actions/setup-gradle@v4
+      - name: Birim testleri
+        run: ./gradlew testDebugUnitTest --console=plain
+      - name: Hata ayıklama APK'sı
+        run: ./gradlew assembleDebug --console=plain

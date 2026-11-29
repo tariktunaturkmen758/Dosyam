@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=980">
+<link rel="stylesheet" href="ortak.css">
+<script src="ortak.js"></script>
+<style> #sunum { padding: 10px; } </style>
+<script src="pptx-preview.umd.js"></script>
+</head>
+<body>
+<div id="sunum"></div>
+<div id="hata"></div>
+<script>
+  fetch('/dosya/belge')
+    .then(function (r) { if (!r.ok) throw new Error('Dosya okunamadı'); return r.arrayBuffer(); })
+    .then(function (buf) {
+      // Liste modunda tüm slaytlar alt alta; alan ekran yüksekliği kadar olsun ki kaydırılabilsin.
+      var p = pptxPreview.init(document.getElementById('sunum'), { width: 960, height: Math.max(window.innerHeight - 20, 540), mode: 'list' });
+      return p.preview(buf);
+    })
+    .then(function () { belgeHazir(); })
+    .catch(belgeHata);
+</script>
+</body>
+</html>

@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<paths>
+    <!-- Dahili hafıza, SD kart ve USB: hepsi kökten paylaşılabilir. -->
+    <root-path name="root" path="." />
+</paths>

@@ -1,0 +1,72 @@
+# "v0.9" gibi bir etiket gönderilince: testler, imzalı APK, GitHub Releases'a yükleme.
+# Anahtar tanımlı değilse iş hiçbir şey yapmadan başarıyla biter; APK bilgisayardan elle yüklenir:
+#   gh release create v0.9 dist/Dosyam-v0.9.apk --title "Dosyam v0.9"
+#
+# Otomatik imza için bir kez (depo → Settings → Secrets and variables → Actions → New repository secret):
+#   KEYSTORE_BASE64     imza anahtarı (.jks) dosyasının base64 hâli
+#                       PowerShell: [Convert]::ToBase64String([IO.File]::ReadAllBytes("dosyam-release.jks")) | Set-Clipboard
+#   KEYSTORE_PASSWORD   anahtar deposu şifresi
+#   KEY_ALIAS           anahtar adı (ör. dosyam)
+#   KEY_PASSWORD        anahtar şifresi
+# Telefondaki sürümle AYNI anahtar kullanılmalı; yoksa güncelleme kurulmaz.
+name: Sürüm yayınla
+
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: write
+
+jobs:
+  yayinla:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+      - uses: gradle/actions/setup-gradle@v4
+      - name: İmza anahtarını hazırla
+        id: anahtar
+        env:
+          KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
+          KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
+        run: |
+          # Anahtar tanımlı değilse (APK bilgisayardan elle yüklenecekse) sessizce dur.
+          if [ -z "$KEYSTORE_BASE64" ]; then
+            echo "var=false" >> "$GITHUB_OUTPUT"
+            echo "::notice::İmza anahtarı tanımlı değil; APK'yı Releases'a elle yükle."
+            exit 0
+          fi
+          echo "var=true" >> "$GITHUB_OUTPUT"
+          echo "$KEYSTORE_BASE64" | base64 -d > app/release.jks
+          {
+            echo "storeFile=release.jks"
+            echo "storePassword=$KEYSTORE_PASSWORD"
+            echo "keyAlias=$KEY_ALIAS"
+            echo "keyPassword=$KEY_PASSWORD"
+          } > keystore.properties
+      - name: Testler ve imzalı APK
+        if: steps.anahtar.outputs.var == 'true'
+        run: ./gradlew testDebugUnitTest assembleRelease --console=plain
+      - name: APK'yı adlandır
+        if: steps.anahtar.outputs.var == 'true'
+        run: cp app/build/outputs/apk/release/app-release.apk "Dosyam-${GITHUB_REF_NAME}.apk"
+      - name: Releases'a yükle
+        if: steps.anahtar.outputs.var == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        # Sürüm elle oluşturulduysa APK'yı ona ekle, yoksa yeni sürüm aç.
+        run: |
+          if gh release view "$GITHUB_REF_NAME" >/dev/null 2>&1; then
+            gh release upload "$GITHUB_REF_NAME" "Dosyam-${GITHUB_REF_NAME}.apk" --clobber
+          else
+            gh release create "$GITHUB_REF_NAME" "Dosyam-${GITHUB_REF_NAME}.apk" --title "Dosyam $GITHUB_REF_NAME" --generate-notes
+          fi
+      - name: Anahtarı sil
+        if: always()
+        run: rm -f app/release.jks keystore.properties

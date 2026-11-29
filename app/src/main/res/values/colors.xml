@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Açılış zemini (açık tema); koyusu values-night'ta. -->
+    <color name="acilis">#F2F3F7</color>
+    <color name="ikon_zemin">#2F7BF6</color>
+</resources>

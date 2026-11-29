@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=840">
+<link rel="stylesheet" href="ortak.css">
+<script src="ortak.js"></script>
+<style>
+  .docx-wrapper { background: #111 !important; padding: 12px 0 !important; }
+  .docx-wrapper > section.docx { margin-bottom: 12px !important; box-shadow: 0 2px 8px rgba(0,0,0,.6) !important; }
+</style>
+<script src="jszip.min.js"></script>
+<script src="docx-preview.min.js"></script>
+</head>
+<body>
+<div id="belge"></div>
+<div id="hata"></div>
+<script>
+  // Word madde işaretlerini "Symbol" yazı tipinin özel karakterleriyle saklar; telefonda bu yazı tipi yok.
+  var SEMBOL = { '': '•', '': '▪', '': '➢', '': '✓', '': '❖', '': '•', '': '◦' };
+  function maddeIsaretleri() {
+    Array.prototype.forEach.call(document.styleSheets, function (sayfa) {
+      var kurallar; try { kurallar = sayfa.cssRules; } catch (e) { return; }
+      Array.prototype.forEach.call(kurallar, function (k) {
+        if (!k.style || !k.style.content) return;
+        var eski = k.style.content, yeni = eski;
+        Object.keys(SEMBOL).forEach(function (s) { yeni = yeni.split(s).join(SEMBOL[s]); });
+        if (yeni !== eski) { k.style.content = yeni; k.style.fontFamily = 'sans-serif'; }
+      });
+    });
+  }
+  fetch('/dosya/belge')
+    .then(function (r) { if (!r.ok) throw new Error('Dosya okunamadı'); return r.arrayBuffer(); })
+    .then(function (buf) { return docx.renderAsync(buf, document.getElementById('belge'), null, { inWrapper: true, breakPages: true, ignoreLastRenderedPageBreak: false }); })
+    .then(function () { maddeIsaretleri(); belgeHazir(); })
+    .catch(belgeHata);
+</script>
+</body>
+</html>

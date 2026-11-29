@@ -1,0 +1,96 @@
+package com.dosyam.app
+
+import android.content.Intent
+import com.dosyam.app.core.model.FileKind
+import com.dosyam.app.core.open.resolveFile
+import com.dosyam.app.player.buildPlaylist
+import com.dosyam.app.ui.nav.Screen
+import android.net.Uri
+import android.os.Bundle
+import android.os.Environment
+import android.provider.Settings
+import android.graphics.Color
+import androidx.activity.ComponentActivity
+import androidx.activity.SystemBarStyle
+import androidx.compose.foundation.isSystemInDarkTheme
+import androidx.compose.runtime.LaunchedEffect
+import com.dosyam.app.core.settings.ThemeMode
+import androidx.activity.compose.setContent
+import androidx.activity.enableEdgeToEdge
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import com.dosyam.app.core.settings.AppSettings
+import com.dosyam.app.ui.nav.AppShell
+import com.dosyam.app.ui.permission.PermissionScreen
+import com.dosyam.app.ui.theme.DosyamTheme
+
+class MainActivity : ComponentActivity() {
+    companion object {
+        const val EXTRA_OPEN_MUSIC = "open_music"
+    }
+
+    private val hasAccess = mutableStateOf(false)
+    private val external = mutableStateOf<Screen?>(null)
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        enableEdgeToEdge()
+        super.onCreate(savedInstanceState)
+        val container = (application as DosyamApp).container
+        // Yeniden oluşturmada (döndürme, yüzen pencere) aynı intent tekrar işlenmez.
+        if (savedInstanceState == null) external.value = screenFor(intent)
+        setContent {
+            val settings by container.settings.settings.collectAsState(initial = AppSettings())
+            val dark = when (settings.theme) {
+                ThemeMode.DARK -> true
+                ThemeMode.LIGHT -> false
+                ThemeMode.SYSTEM -> isSystemInDarkTheme()
+            }
+            // Durum çubuğu simgeleri temaya uysun (koyu temada açık renk simgeler).
+            LaunchedEffect(dark) {
+                val style = if (dark) SystemBarStyle.dark(Color.TRANSPARENT) else SystemBarStyle.light(Color.TRANSPARENT, Color.TRANSPARENT)
+                enableEdgeToEdge(statusBarStyle = style, navigationBarStyle = style)
+            }
+            DosyamTheme(settings.theme) {
+                if (hasAccess.value) AppShell(container, external.value) else PermissionScreen(onGrant = ::requestAllFilesAccess)
+            }
+        }
+    }
+
+    override fun onNewIntent(intent: Intent) {
+        super.onNewIntent(intent)
+        external.value = screenFor(intent)
+    }
+
+    /** Müzik bildirimi → çalar ekranı; "Birlikte aç" ile gelen ses dosyası → klasör listesiyle çalar. */
+    private fun screenFor(intent: Intent): Screen? {
+        if (intent.getBooleanExtra(EXTRA_OPEN_MUSIC, false)) return Screen.MusicPlayer()
+        val uri = intent.data?.takeIf { intent.action == Intent.ACTION_VIEW } ?: return null
+        val file = resolveFile(this, uri)
+        if (file != null) {
+            val siblings = file.parentFile?.listFiles()?.sortedBy { it.name.lowercase() }.orEmpty()
+            val p = buildPlaylist(file, siblings, FileKind.AUDIO)
+            return Screen.MusicPlayer(p.items.map { Uri.fromFile(it).toString() }, p.items.map { it.nameWithoutExtension }, p.index)
+        }
+        return Screen.MusicPlayer(listOf(uri.toString()), listOf(uri.lastPathSegment ?: "Ses"), 0)
+    }
+
+    override fun onStart() {
+        super.onStart()
+        (application as DosyamApp).container.vault.onAppForeground()
+    }
+
+    override fun onStop() {
+        super.onStop()
+        (application as DosyamApp).container.vault.onAppBackground()
+    }
+
+    override fun onResume() {
+        super.onResume()
+        hasAccess.value = Environment.isExternalStorageManager()
+    }
+
+    private fun requestAllFilesAccess() {
+        startActivity(Intent(Settings.ACTION_MANAGE_APP_ALL_FILES_ACCESS_PERMISSION, Uri.parse("package:$packageName")))
+    }
+}

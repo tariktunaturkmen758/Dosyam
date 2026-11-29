@@ -1,0 +1,51 @@
+package com.dosyam.app
+
+import android.app.Application
+import android.content.Intent
+import coil3.ImageLoader
+import coil3.PlatformContext
+import coil3.SingletonImageLoader
+import coil3.request.crossfade
+import coil3.video.VideoFrameDecoder
+import com.dosyam.app.core.ops.OpState
+import com.dosyam.app.service.FileOperationService
+import com.dosyam.app.ui.files.VideoThumbFetcher
+import com.dosyam.app.ui.files.VideoThumbKeyer
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
+
+class DosyamApp : Application(), SingletonImageLoader.Factory {
+    lateinit var container: AppContainer
+        private set
+
+    override fun onCreate() {
+        super.onCreate()
+        container = AppContainer(this)
+        // İşlem başlayınca ön plan servisini aç: ekran kapansa da kopyalama sürsün.
+        container.appScope.launch {
+            container.queue.state.collect { state ->
+                if (state is OpState.Running && !FileOperationService.running) {
+                    startForegroundService(Intent(this@DosyamApp, FileOperationService::class.java))
+                }
+            }
+        }
+        // 30 günü geçen çöp öğelerini temizle.
+        container.appScope.launch(Dispatchers.IO) {
+            container.trash.purgeOlderThan(container.volumeRoots(), System.currentTimeMillis())
+        }
+    }
+
+    /** Resim ve video küçük resimleri için Coil (video karesi çözücüsüyle). */
+    override fun newImageLoader(context: PlatformContext): ImageLoader =
+        ImageLoader.Builder(context)
+            .components {
+                // Video küçük resmi önce sistemin hazır kopyasından (hızlı, kalıcı), yoksa kare çıkararak.
+                add(VideoThumbKeyer())
+                add(com.dosyam.app.ui.files.PdfThumbKeyer())
+                add(com.dosyam.app.ui.files.PdfThumbFetcher.Factory())
+                add(VideoThumbFetcher.Factory())
+                add(VideoFrameDecoder.Factory())
+            }
+            .crossfade(true)
+            .build()
+}

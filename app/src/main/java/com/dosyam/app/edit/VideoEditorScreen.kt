@@ -1,0 +1,344 @@
+package com.dosyam.app.edit
+
+import android.net.Uri
+import android.view.TextureView
+import android.widget.Toast
+import androidx.activity.compose.BackHandler
+import androidx.compose.foundation.background
+import androidx.compose.foundation.border
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.horizontalScroll
+import androidx.compose.foundation.interaction.MutableInteractionSource
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.requiredSize
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.systemBarsPadding
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.lazy.LazyRow
+import androidx.compose.foundation.lazy.itemsIndexed
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.rounded.VolumeOff
+import androidx.compose.material.icons.automirrored.rounded.VolumeUp
+import androidx.compose.material.icons.rounded.Add
+import androidx.compose.material.icons.rounded.ChevronLeft
+import androidx.compose.material.icons.rounded.ChevronRight
+import androidx.compose.material.icons.rounded.Close
+import androidx.compose.material.icons.rounded.MusicNote
+import androidx.compose.material.icons.rounded.PlayArrow
+import androidx.compose.material.icons.rounded.RotateRight
+import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.FilterChip
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
+import androidx.compose.material3.LinearProgressIndicator
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.RangeSlider
+import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableFloatStateOf
+import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.mutableStateMapOf
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.viewinterop.AndroidView
+import androidx.media3.common.MediaItem
+import androidx.media3.common.PlaybackParameters
+import androidx.media3.common.Player
+import androidx.media3.exoplayer.ExoPlayer
+import coil3.compose.AsyncImage
+import com.dosyam.app.core.model.Category
+import com.dosyam.app.player.formatTime
+import com.dosyam.app.ui.files.VideoThumb
+import com.dosyam.app.ui.theme.Hairline
+import com.dosyam.app.ui.theme.MetaText
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
+import java.io.File
+import kotlin.math.min
+
+private val SPEEDS = listOf(0.5f, 1f, 1.5f, 2f)
+private val RATIOS = listOf("1:1" to 1f, "4:3" to 4f / 3, "16:9" to 16f / 9, "9:16" to 9f / 16)
+
+@Composable
+fun VideoEditorScreen(
+    file: File, meta: VideoMeta, onClose: () -> Unit,
+    onExport: (VideoEdit, Map<String, VideoMeta>, (File?) -> Unit) -> Unit, onCancelExport: () -> Unit, progress: () -> Int?,
+) {
+    val context = LocalContext.current
+    val scope = rememberCoroutineScope()
+    val metas = remember { mutableStateMapOf(file.path to meta) }
+    var edit by remember { mutableStateOf(VideoEdit(listOf(Clip(file.path, meta.durationMs)))) }
+    var selected by remember { mutableIntStateOf(0) }
+    var playing by remember { mutableStateOf(true) }
+    var exporting by remember { mutableStateOf<Int?>(null) }
+    var askDiscard by remember { mutableStateOf(false) }
+    var picking by remember { mutableStateOf<Category?>(null) }
+    val clip = edit.clips[selected.coerceIn(edit.clips.indices)]
+
+    val player = remember { ExoPlayer.Builder(context).build() }
+    DisposableEffect(player) { onDispose { player.release() } }
+    LaunchedEffect(clip.path) {
+        player.setMediaItem(MediaItem.fromUri(Uri.fromFile(File(clip.path))))
+        player.prepare()
+        player.seekTo(clip.startMs)
+    }
+    LaunchedEffect(edit.muted, edit.speed, playing) {
+        player.volume = if (edit.muted) 0f else 1f
+        player.playbackParameters = PlaybackParameters(edit.speed)
+        player.playWhenReady = playing
+    }
+    // Önizleme seçili klibin aralığında döner.
+    LaunchedEffect(clip.path, clip.startMs, clip.endMs) {
+        while (true) {
+            val pos = player.currentPosition
+            if (pos >= clip.endMs || pos < clip.startMs - 500) player.seekTo(clip.startMs)
+            delay(100)
+        }
+    }
+    // Müzik önizlemesi: ayrı oynatıcıda döngüyle.
+    val music = edit.musicPath
+    if (music != null) {
+        val musicPlayer = remember(music) {
+            ExoPlayer.Builder(context).build().apply {
+                setMediaItem(MediaItem.fromUri(Uri.fromFile(File(music)))); repeatMode = Player.REPEAT_MODE_ONE; prepare()
+            }
+        }
+        DisposableEffect(musicPlayer) { onDispose { musicPlayer.release() } }
+        LaunchedEffect(musicPlayer, playing, edit.speed) { musicPlayer.playWhenReady = playing }
+    }
+    LaunchedEffect(exporting != null) {
+        while (exporting != null) {
+            progress()?.let { exporting = it }
+            delay(300)
+        }
+    }
+    BackHandler { if (exporting == null) { if (edit.changed) askDiscard = true else onClose() } }
+
+    // Çıktı karesi: ilk klibin boyutu, kullanıcının döndürmesi uygulanmış.
+    val firstMeta = metas[edit.clips.first().path] ?: meta
+    val (outW, outH) = displaySize(firstMeta.width, firstMeta.height, edit.rotation)
+
+    Column(Modifier.fillMaxSize().background(Color.Black).systemBarsPadding()) {
+        Row(Modifier.fillMaxWidth().padding(4.dp), verticalAlignment = Alignment.CenterVertically) {
+            IconButton(onClick = { if (edit.changed) askDiscard = true else onClose() }) { Icon(Icons.Rounded.Close, "Kapat", tint = Color.White) }
+            Column(Modifier.weight(1f)) {
+                Text(file.name, color = Color.White, style = MaterialTheme.typography.titleMedium, maxLines = 1, overflow = TextOverflow.MiddleEllipsis)
+                Text("${edit.clips.size} klip, ${formatTime(edit.outputDurationMs)}", style = MetaText.small, color = Color.White.copy(alpha = 0.6f))
+            }
+            TextButton(onClick = {
+                playing = false
+                exporting = 0
+                onExport(edit, metas.toMap()) { out ->
+                    exporting = null
+                    Toast.makeText(context, if (out != null) "Kaydedildi: ${out.name}" else "Video kaydedilemedi", Toast.LENGTH_LONG).show()
+                    if (out != null) onClose()
+                }
+            }, enabled = edit.changed && exporting == null) { Text("Kaydet") }
+        }
+
+        BoxWithConstraints(
+            Modifier.weight(1f).fillMaxWidth().padding(12.dp).clickable(remember { MutableInteractionSource() }, null) { playing = !playing },
+            contentAlignment = Alignment.Center,
+        ) {
+            val density = LocalDensity.current
+            val scale = min(constraints.maxWidth / outW.toFloat(), constraints.maxHeight / outH.toFloat())
+            val boxW = with(density) { (outW * scale).toDp() }
+            val boxH = with(density) { (outH * scale).toDp() }
+            val quarter = edit.rotation % 180 != 0
+            Box(Modifier.size(boxW, boxH), contentAlignment = Alignment.Center) {
+                // Kare döndürülmeden önceki yönde çizilir, sonra döndürülür; seçili klip karenin içine sığdırılır
+                // (birleştirmede farklı boyutlu klipler dışa aktarımda da böyle, kenarları siyah).
+                val frameW = if (quarter) boxH else boxW
+                val frameH = if (quarter) boxW else boxH
+                Box(Modifier.requiredSize(frameW, frameH).graphicsLayer { rotationZ = edit.rotation.toFloat() }.background(Color.Black), contentAlignment = Alignment.Center) {
+                    val m = metas[clip.path] ?: meta
+                    val s = min(frameW.value / m.width, frameH.value / m.height)
+                    AndroidView(
+                        factory = { TextureView(it).also(player::setVideoTextureView) },
+                        modifier = Modifier.requiredSize((m.width * s).dp, (m.height * s).dp),
+                        onRelease = { player.clearVideoTextureView(it) },
+                    )
+                }
+                if (edit.crop != CropRect()) {
+                    CropOverlay(edit.crop, edit.cropAspect, outW.toFloat() / outH, onChange = { edit = edit.copy(crop = it) }, onDone = {})
+                }
+                if (!playing) Icon(Icons.Rounded.PlayArrow, "Oynat", tint = Color.White, modifier = Modifier.size(64.dp))
+            }
+        }
+
+        Column(Modifier.fillMaxWidth().padding(vertical = 6.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+            ClipStrip(edit, selected, onSelect = { selected = it }, onAdd = { picking = Category.VIDEOS })
+            if (edit.clips.size > 1) {
+                Row(Modifier.padding(horizontal = 12.dp), verticalAlignment = Alignment.CenterVertically) {
+                    Text("Klip ${selected + 1}", style = MetaText.small, color = Color.White.copy(alpha = 0.7f), modifier = Modifier.weight(1f).padding(start = 4.dp))
+                    IconButton(onClick = { edit = edit.moved(selected, -1); selected = (selected - 1).coerceAtLeast(0) }, enabled = selected > 0) {
+                        Icon(Icons.Rounded.ChevronLeft, "Sola taşı", tint = Color.White)
+                    }
+                    IconButton(onClick = { edit = edit.moved(selected, 1); selected = (selected + 1).coerceAtMost(edit.clips.lastIndex) }, enabled = selected < edit.clips.lastIndex) {
+                        Icon(Icons.Rounded.ChevronRight, "Sağa taşı", tint = Color.White)
+                    }
+                    TextButton(onClick = { edit = edit.removed(selected); selected = selected.coerceAtMost(edit.clips.lastIndex) }) { Text("Kaldır") }
+                }
+            }
+            Column(Modifier.padding(horizontal = 16.dp)) {
+                Row(Modifier.fillMaxWidth()) {
+                    Text(formatTime(clip.startMs), style = MetaText.small, color = Color.White)
+                    Text("${formatTime(clip.lengthMs)} seçili", style = MetaText.small, color = MaterialTheme.colorScheme.primary, textAlign = TextAlign.Center,
+                        modifier = Modifier.weight(1f))
+                    Text(formatTime(clip.endMs), style = MetaText.small, color = Color.White)
+                }
+                var lastStart by remember(clip.path) { mutableFloatStateOf(clip.startMs.toFloat()) }
+                RangeSlider(
+                    value = clip.startMs.toFloat()..clip.endMs.toFloat(),
+                    onValueChange = { r ->
+                        val start = r.start.toLong(); val end = r.endInclusive.toLong().coerceAtLeast(start + 500).coerceAtMost(clip.durationMs)
+                        player.seekTo(if (r.start != lastStart) start else end) // oynayan tutamacın karesi
+                        lastStart = r.start
+                        edit = edit.withClip(selected, clip.copy(startMs = start, endMs = end))
+                    },
+                    onValueChangeFinished = { player.seekTo(clip.startMs) },
+                    valueRange = 0f..clip.durationMs.toFloat(),
+                )
+            }
+            Hairline()
+            Row(Modifier.padding(horizontal = 8.dp), verticalAlignment = Alignment.CenterVertically) {
+                IconButton(onClick = { edit = edit.rotated() }) { Icon(Icons.Rounded.RotateRight, "Döndür", tint = Color.White) }
+                IconButton(onClick = { edit = edit.copy(muted = !edit.muted) }) {
+                    Icon(if (edit.muted) Icons.AutoMirrored.Rounded.VolumeOff else Icons.AutoMirrored.Rounded.VolumeUp,
+                        if (edit.muted) "Videonun sesini aç" else "Videonun sesini kapat", tint = Color.White)
+                }
+                if (music == null) {
+                    TextButton(onClick = { picking = Category.AUDIO }) {
+                        Icon(Icons.Rounded.MusicNote, null); Spacer(Modifier.width(4.dp)); Text("Müzik ekle")
+                    }
+                } else {
+                    Icon(Icons.Rounded.MusicNote, null, tint = MaterialTheme.colorScheme.primary, modifier = Modifier.padding(start = 8.dp))
+                    Text(File(music).nameWithoutExtension, color = Color.White, style = MaterialTheme.typography.bodyMedium, maxLines = 1,
+                        overflow = TextOverflow.Ellipsis, modifier = Modifier.weight(1f, fill = false).padding(start = 4.dp))
+                    IconButton(onClick = { edit = edit.copy(musicPath = null) }) { Icon(Icons.Rounded.Close, "Müziği kaldır", tint = Color.White) }
+                }
+            }
+            ChipRow("Hız") {
+                SPEEDS.forEach { s -> FilterChip(edit.speed == s, { edit = edit.copy(speed = s) }, label = { Text(if (s % 1f == 0f) "${s.toInt()}×" else "$s×", style = MetaText.small) }) }
+            }
+            ChipRow("Kırp") {
+                val full = edit.crop == CropRect()
+                FilterChip(full, { edit = edit.copy(crop = CropRect(), cropAspect = null) }, label = { Text("Yok") })
+                FilterChip(!full && edit.cropAspect == null, {
+                    edit = edit.copy(cropAspect = null, crop = if (full) CropRect(0.1f, 0.1f, 0.9f, 0.9f) else edit.crop)
+                }, label = { Text("Serbest") })
+                RATIOS.forEach { (label, r) ->
+                    FilterChip(!full && edit.cropAspect == r, { edit = edit.copy(cropAspect = r, crop = cropForAspect(outW, outH, r)) }, label = { Text(label, style = MetaText.small) })
+                }
+            }
+        }
+    }
+
+    picking?.let { cat ->
+        MediaPickerDialog(
+            if (cat == Category.AUDIO) "Müzik seç" else "Klip ekle", cat,
+            exclude = if (cat == Category.VIDEOS) edit.clips.map { it.path }.toSet() else emptySet(),
+            onPick = { picked ->
+                picking = null
+                if (cat == Category.AUDIO) edit = edit.copy(musicPath = picked.path)
+                else scope.launch {
+                    val m = withContext(Dispatchers.IO) { readVideoMeta(picked) }
+                    if (m == null) Toast.makeText(context, "Bu video eklenemedi", Toast.LENGTH_SHORT).show()
+                    else {
+                        metas[picked.path] = m
+                        edit = edit.copy(clips = edit.clips + Clip(picked.path, m.durationMs))
+                        selected = edit.clips.lastIndex
+                    }
+                }
+            },
+            onDismiss = { picking = null },
+        )
+    }
+    exporting?.let { p ->
+        AlertDialog(
+            onDismissRequest = {},
+            title = { Text("Video kaydediliyor") },
+            text = {
+                Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                    LinearProgressIndicator(progress = { p / 100f }, modifier = Modifier.fillMaxWidth())
+                    Text("%$p", style = MetaText.body)
+                }
+            },
+            confirmButton = {},
+            dismissButton = { TextButton(onClick = { onCancelExport(); exporting = null }) { Text("İptal") } },
+        )
+    }
+    if (askDiscard) {
+        AlertDialog(
+            onDismissRequest = { askDiscard = false },
+            title = { Text("Değişiklikler kaydedilmedi") },
+            text = { Text("Çıkarsan yaptığın düzenlemeler kaybolur.") },
+            confirmButton = { TextButton(onClick = { askDiscard = false; onClose() }) { Text("Çık") } },
+            dismissButton = { TextButton(onClick = { askDiscard = false }) { Text("Vazgeç") } },
+        )
+    }
+}
+
+@Composable
+private fun ChipRow(label: String, content: @Composable () -> Unit) {
+    Row(Modifier.horizontalScroll(rememberScrollState()).padding(horizontal = 16.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+        Text(label, style = MetaText.small, color = Color.White.copy(alpha = 0.6f), modifier = Modifier.width(44.dp))
+        content()
+    }
+}
+
+/** Klip şeridi: küçük resim, sıra ve süre; sonda "klip ekle". */
+@Composable
+private fun ClipStrip(edit: VideoEdit, selected: Int, onSelect: (Int) -> Unit, onAdd: () -> Unit) {
+    LazyRow(contentPadding = androidx.compose.foundation.layout.PaddingValues(horizontal = 16.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        itemsIndexed(edit.clips) { i, c ->
+            val on = i == selected
+            Box(
+                Modifier.size(76.dp, 50.dp).clip(RoundedCornerShape(6.dp))
+                    .border(if (on) 2.dp else 1.dp, if (on) MaterialTheme.colorScheme.primary else Color.White.copy(alpha = 0.2f), RoundedCornerShape(6.dp))
+                    .clickable { onSelect(i) },
+            ) {
+                AsyncImage(VideoThumb(File(c.path)), null, Modifier.fillMaxSize(), contentScale = ContentScale.Crop)
+                Text("${i + 1}", style = MetaText.small, color = Color.White,
+                    modifier = Modifier.background(Color.Black.copy(alpha = 0.6f)).padding(horizontal = 4.dp))
+                Text(formatTime(c.lengthMs), style = MetaText.small, color = Color.White,
+                    modifier = Modifier.align(Alignment.BottomEnd).background(Color.Black.copy(alpha = 0.6f)).padding(horizontal = 3.dp))
+            }
+        }
+        item {
+            Box(
+                Modifier.size(50.dp).clip(RoundedCornerShape(6.dp)).border(1.dp, Color.White.copy(alpha = 0.3f), RoundedCornerShape(6.dp)).clickable(onClick = onAdd),
+                contentAlignment = Alignment.Center,
+            ) { Icon(Icons.Rounded.Add, "Klip ekle", tint = Color.White) }
+        }
+    }
+}

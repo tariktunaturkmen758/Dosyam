@@ -1,0 +1,3 @@
+/* Belge görüntüleyici ortak görünüm: koyu zemin üzerinde beyaz "kâğıt". */
+html, body { margin: 0; padding: 0; background: #111; color: #222; font-family: sans-serif; }
+#hata { display: none; color: #ffb4ab; padding: 24px; font-size: 18px; }

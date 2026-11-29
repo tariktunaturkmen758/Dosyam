@@ -1,0 +1,322 @@
+package com.dosyam.app.ui.analysis
+
+import androidx.activity.compose.BackHandler
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.navigationBarsPadding
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.statusBarsPadding
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.rounded.KeyboardArrowRight
+import androidx.compose.material.icons.rounded.Android
+import androidx.compose.material.icons.rounded.ContentCopy
+import androidx.compose.material.icons.rounded.Delete
+import androidx.compose.material.icons.rounded.FolderOff
+import androidx.compose.material.icons.rounded.Refresh
+import androidx.compose.material.icons.rounded.Straighten
+import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.Button
+import androidx.compose.material3.Checkbox
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
+import androidx.compose.material3.LinearProgressIndicator
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Surface
+import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateListOf
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.dp
+import com.dosyam.app.core.analysis.DuplicateGroup
+import com.dosyam.app.core.analysis.FileEntry
+import com.dosyam.app.core.model.FileItem
+import com.dosyam.app.core.model.FileKind
+import com.dosyam.app.core.util.formatDate
+import com.dosyam.app.core.util.formatSize
+import com.dosyam.app.ui.files.FileThumbnail
+import com.dosyam.app.ui.theme.BarSegment
+import com.dosyam.app.ui.theme.DosyamColors
+import com.dosyam.app.ui.theme.FolderGlyph
+import com.dosyam.app.ui.theme.Hairline
+import com.dosyam.app.ui.theme.MetaText
+import com.dosyam.app.ui.theme.ScreenHeader
+import com.dosyam.app.ui.theme.SectionLabel
+import com.dosyam.app.ui.theme.StackedBar
+import com.dosyam.app.ui.theme.Swatch
+import java.io.File
+
+private enum class Section(val title: String) { DUPLICATES("Kopya dosyalar"), LARGE("Büyük dosyalar"), APKS("APK kurulum dosyaları"), EMPTY("Boş klasörler") }
+
+fun kindLabel(kind: FileKind): String = when (kind) {
+    FileKind.IMAGE -> "Görseller"
+    FileKind.VIDEO -> "Videolar"
+    FileKind.AUDIO -> "Sesler"
+    FileKind.DOCUMENT -> "Belgeler"
+    FileKind.PDF -> "PDF'ler"
+    FileKind.APK -> "APK'lar"
+    FileKind.ARCHIVE -> "Arşivler"
+    FileKind.FOLDER -> "Klasörler"
+    FileKind.OTHER -> "Diğer dosyalar"
+}
+
+private fun percent(part: Long, whole: Long): String = if (whole <= 0) "" else "%" + (part * 100 / whole)
+
+@Composable
+fun StorageAnalysisScreen(vm: StorageAnalysisViewModel, useTrash: Boolean, onBack: () -> Unit, openTrash: () -> Unit) {
+    val s by vm.state.collectAsState()
+    LaunchedEffect(Unit) { vm.start() }
+    var section by rememberSaveable { mutableStateOf<Section?>(null) }
+    BackHandler(section != null) { section = null }
+    Column(Modifier.fillMaxSize().statusBarsPadding()) {
+        val open = section
+        if (open != null && s.result != null) Detail(open, s, useTrash, vm::delete) { section = null }
+        else Overview(s, onBack, vm::rescan, openTrash) { section = it }
+    }
+}
+
+@Composable
+private fun Overview(s: AnalysisState, onBack: () -> Unit, rescan: () -> Unit, openTrash: () -> Unit, open: (Section) -> Unit) {
+    val r = s.result
+    val total = s.volumes.sumOf { it.totalBytes }
+    val used = s.volumes.sumOf { it.totalBytes - it.freeBytes }
+    LazyColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(bottom = 32.dp)) {
+        item {
+            ScreenHeader(
+                "Depolama", onBack,
+                subtitle = if (s.scanning) "taranıyor, ${s.scannedFiles} dosya" else r?.let { "${it.fileCount} dosya tarandı" },
+            ) { IconButton(onClick = rescan, enabled = !s.scanning) { Icon(Icons.Rounded.Refresh, "Yeniden tara") } }
+        }
+        item {
+            Column(Modifier.padding(horizontal = 20.dp, vertical = 8.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                Row(verticalAlignment = Alignment.Bottom) {
+                    Text(formatSize(used), style = MetaText.large)
+                    Text("  / ${formatSize(total)} dolu", style = MetaText.body, color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        modifier = Modifier.padding(bottom = 4.dp))
+                }
+                val kinds = r?.bytesByKind?.entries?.filter { it.key != FileKind.FOLDER && it.value > 0 }?.sortedByDescending { it.value }.orEmpty()
+                val system = (used - (r?.totalBytes ?: 0)).coerceAtLeast(0)
+                StackedBar(
+                    kinds.map { BarSegment(DosyamColors.categoryColor(it.key), it.value) } +
+                        if (r != null) listOf(BarSegment(MaterialTheme.colorScheme.outline, system)) else emptyList(),
+                    total,
+                    height = 14.dp,
+                )
+                if (s.scanning) {
+                    LinearProgressIndicator(Modifier.fillMaxWidth().height(2.dp))
+                    Text(s.currentDir, style = MetaText.small, color = MaterialTheme.colorScheme.onSurfaceVariant, maxLines = 1, overflow = TextOverflow.MiddleEllipsis)
+                }
+                kinds.forEach { (kind, bytes) -> LegendRow(DosyamColors.categoryColor(kind), kindLabel(kind), bytes, used) }
+                if (r != null) LegendRow(MaterialTheme.colorScheme.outline, "Sistem ve uygulamalar", system, used)
+            }
+        }
+        if (r != null) {
+            item { Spacer(Modifier.height(8.dp)); SectionLabel("Temizlik") }
+            item { Hairline() }
+            item {
+                val d = s.duplicates?.filter { g -> g.files.count { it.file.path !in s.removed } >= 2 }
+                CleanRow(
+                    Icons.Rounded.ContentCopy, "Kopya dosyalar",
+                    when {
+                        d == null -> "içerikler karşılaştırılıyor, %${(s.duplicateProgress * 100).toInt()}"
+                        d.isEmpty() -> "kopya bulunamadı"
+                        else -> "${d.size} grup, ${formatSize(d.sumOf { it.wastedBytes })} boşaltılabilir"
+                    },
+                    enabled = !d.isNullOrEmpty(),
+                ) { open(Section.DUPLICATES) }
+            }
+            item {
+                val l = r.largeFiles.filter { it.file.path !in s.removed }
+                CleanRow(Icons.Rounded.Straighten, "Büyük dosyalar", if (l.isEmpty()) "25 MB üstü dosya yok" else "${l.size} dosya, ${formatSize(l.sumOf { it.size })}", enabled = l.isNotEmpty()) { open(Section.LARGE) }
+            }
+            item {
+                val a = r.apks.filter { it.file.path !in s.removed }
+                CleanRow(Icons.Rounded.Android, "APK kurulum dosyaları", if (a.isEmpty()) "yok" else "${a.size} dosya, ${formatSize(a.sumOf { it.size })}", enabled = a.isNotEmpty()) { open(Section.APKS) }
+            }
+            item {
+                val e = r.emptyDirs.filter { it.path !in s.removed }
+                CleanRow(Icons.Rounded.FolderOff, "Boş klasörler", if (e.isEmpty()) "yok" else "${e.size} klasör", enabled = e.isNotEmpty()) { open(Section.EMPTY) }
+            }
+            item { CleanRow(Icons.Rounded.Delete, "Çöp kutusu", if (s.trashBytes == 0L) "boş" else formatSize(s.trashBytes) + ", 30 gün sonra kendiliğinden silinir", enabled = true, onClick = openTrash) }
+        }
+    }
+}
+
+@Composable
+private fun LegendRow(color: androidx.compose.ui.graphics.Color, label: String, bytes: Long, used: Long) {
+    Row(verticalAlignment = Alignment.CenterVertically) {
+        Swatch(color)
+        Spacer(Modifier.width(10.dp))
+        Text(label, style = MaterialTheme.typography.bodyMedium, modifier = Modifier.weight(1f))
+        Text(formatSize(bytes), style = MetaText.body)
+        Text(percent(bytes, used), style = MetaText.small, color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.width(48.dp).padding(start = 8.dp))
+    }
+}
+
+@Composable
+private fun CleanRow(icon: ImageVector, title: String, detail: String, enabled: Boolean, onClick: () -> Unit) {
+    Column {
+        Row(
+            Modifier.fillMaxWidth().clickable(enabled = enabled, onClick = onClick).padding(horizontal = 20.dp, vertical = 14.dp),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            Icon(icon, null, tint = if (enabled) MaterialTheme.colorScheme.onSurface else MaterialTheme.colorScheme.onSurfaceVariant)
+            Spacer(Modifier.width(16.dp))
+            Column(Modifier.weight(1f)) {
+                Text(title, style = MaterialTheme.typography.titleMedium)
+                Text(detail, style = MetaText.small, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            }
+            if (enabled) Icon(Icons.AutoMirrored.Rounded.KeyboardArrowRight, null, tint = MaterialTheme.colorScheme.onSurfaceVariant)
+        }
+        Hairline()
+    }
+}
+
+/** Seçilebilir liste satırı verisi; [group] kopya grubunun sırası. */
+private data class PickRow(val file: File, val size: Long, val modified: Long, val isDir: Boolean, val group: Int? = null)
+
+@Composable
+private fun Detail(section: Section, s: AnalysisState, useTrash: Boolean, delete: (List<File>, Boolean) -> Unit, onClose: () -> Unit) {
+    val r = s.result!!
+    val groups: List<DuplicateGroup> = remember(s.duplicates, s.removed) {
+        s.duplicates.orEmpty().map { g -> g.copy(files = g.files.filter { it.file.path !in s.removed }) }.filter { it.files.size >= 2 }
+    }
+    val rows: List<PickRow> = remember(section, groups, s.removed) {
+        fun FileEntry.row(group: Int? = null) = PickRow(file, size, lastModified, false, group)
+        when (section) {
+            Section.DUPLICATES -> groups.flatMapIndexed { i, g -> g.files.sortedBy { it.lastModified }.map { it.row(i) } }
+            Section.LARGE -> r.largeFiles.filter { it.file.path !in s.removed }.map { it.row() }
+            Section.APKS -> r.apks.filter { it.file.path !in s.removed }.map { it.row() }
+            Section.EMPTY -> r.emptyDirs.filter { it.path !in s.removed }.map { PickRow(it, 0, it.lastModified(), true) }
+        }
+    }
+    // Kopyalarda öneri: her gruptan en eski hariç hepsi seçili.
+    val selected = remember(section, groups) {
+        mutableStateListOf<String>().apply {
+            if (section == Section.DUPLICATES) groups.forEach { g -> addAll(g.files.filter { it != g.suggestedKeep }.map { it.file.path }) }
+        }
+    }
+    var confirm by remember { mutableStateOf(false) }
+    val chosen = rows.filter { it.file.path in selected }
+    val chosenBytes = chosen.sumOf { it.size }
+    // Bütün kopyaları seçili gruplar: silinebilir, ama dosyanın hiçbir kopyası kalmayacağı açıkça söylenir.
+    val wipedGroups = if (section == Section.DUPLICATES) groups.count { g -> g.files.all { it.file.path in selected } } else 0
+
+    Column(Modifier.fillMaxSize()) {
+        ScreenHeader(section.title, onClose, subtitle = "${rows.size} öğe") {
+            TextButton(onClick = {
+                if (selected.isNotEmpty()) selected.clear()
+                else if (section == Section.DUPLICATES) groups.forEach { g -> selected.addAll(g.files.filter { it != g.suggestedKeep }.map { it.file.path }) }
+                else selected.addAll(rows.map { it.file.path })
+            }) { Text(if (selected.isNotEmpty()) "Hiçbiri" else if (section == Section.DUPLICATES) "Önerilen" else "Tümü") }
+        }
+        Hairline()
+        LazyColumn(Modifier.weight(1f)) {
+            var lastGroup: Int? = null
+            rows.forEach { row ->
+                if (row.group != null && row.group != lastGroup) {
+                    lastGroup = row.group
+                    val g = groups[row.group]
+                    item(key = "g${row.group}") {
+                        SectionLabel(
+                            if (g.similar) "${g.files.size} kopya fotoğraf (adları/boyutları farklı)" else "${g.files.size} kopya, ${formatSize(g.size)}",
+                            Modifier.padding(top = 10.dp),
+                            trailing = if (g.files.all { it.file.path in selected }) "HEPSİ SEÇİLİ" else null)
+                    }
+                }
+                item(key = row.file.path) {
+                    val on = row.file.path in selected
+                    FileCheckRow(row, on, keepHint = row.group != null && !on) { if (on) selected.remove(row.file.path) else selected.add(row.file.path) }
+                }
+            }
+        }
+        Surface(color = MaterialTheme.colorScheme.surfaceContainer) {
+            Column(Modifier.navigationBarsPadding()) {
+                Hairline()
+                Row(Modifier.fillMaxWidth().padding(horizontal = 20.dp, vertical = 12.dp), verticalAlignment = Alignment.CenterVertically) {
+                    Column(Modifier.weight(1f)) {
+                        Text("${chosen.size} seçili", style = MaterialTheme.typography.titleMedium)
+                        Text(
+                            if (wipedGroups > 0) "${formatSize(chosenBytes)} | $wipedGroups grubun tüm kopyaları seçili" else formatSize(chosenBytes),
+                            style = MetaText.small,
+                            color = if (wipedGroups > 0) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.onSurfaceVariant,
+                        )
+                    }
+                    Button(shape = androidx.compose.material3.MaterialTheme.shapes.small, onClick = { confirm = true }, enabled = chosen.isNotEmpty()) {
+                        Text(if (useTrash && section != Section.EMPTY) "Çöp'e taşı" else "Sil")
+                    }
+                }
+            }
+        }
+    }
+
+    if (confirm) {
+        val permanent = !useTrash || section == Section.EMPTY
+        AlertDialog(
+            onDismissRequest = { confirm = false },
+            title = { Text("${chosen.size} öğe silinsin mi?") },
+            text = {
+                Text(
+                    when {
+                        section == Section.EMPTY -> "Boş klasörler kalıcı olarak silinir; içlerinde dosya yok."
+                        permanent -> "${formatSize(chosenBytes)} kalıcı olarak silinir. Geri alınamaz."
+                        else -> "${formatSize(chosenBytes)} Çöp kutusuna taşınır; 30 gün içinde geri getirebilirsin."
+                    } + if (wipedGroups > 0) "\n\n$wipedGroups grupta bütün kopyalar seçili: bu dosyaların hiçbir kopyası kalmayacak." else "",
+                )
+            },
+            confirmButton = {
+                TextButton(onClick = {
+                    confirm = false
+                    delete(chosen.map { it.file }, section == Section.EMPTY)
+                    selected.clear()
+                }) { Text(if (permanent) "Sil" else "Çöp'e taşı") }
+            },
+            dismissButton = { TextButton(onClick = { confirm = false }) { Text("Vazgeç") } },
+        )
+    }
+}
+
+@Composable
+private fun FileCheckRow(row: PickRow, checked: Boolean, keepHint: Boolean, onToggle: () -> Unit) {
+    val pathLabel = com.dosyam.app.ui.files.rememberPathLabel()
+    Row(Modifier.fillMaxWidth().clickable(onClick = onToggle).padding(start = 8.dp, end = 20.dp, top = 6.dp, bottom = 6.dp), verticalAlignment = Alignment.CenterVertically) {
+        Checkbox(checked, { onToggle() })
+        Box(Modifier.size(44.dp).clip(RoundedCornerShape(8.dp)), contentAlignment = Alignment.Center) {
+            if (row.isDir) FolderGlyph(Modifier.size(36.dp))
+            else FileThumbnail(FileItem(row.file, row.file.name, false, row.size, row.modified), Modifier.size(44.dp), iconModifier = Modifier.size(28.dp))
+        }
+        Spacer(Modifier.width(12.dp))
+        Column(Modifier.weight(1f)) {
+            Text(row.file.name, style = MaterialTheme.typography.bodyLarge, maxLines = 1, overflow = TextOverflow.MiddleEllipsis)
+            Text(pathLabel(row.file.parent ?: ""), style = MetaText.small, color = MaterialTheme.colorScheme.onSurfaceVariant, maxLines = 1, overflow = TextOverflow.MiddleEllipsis)
+            Row {
+                if (!row.isDir) Text("${formatSize(row.size)} | ${formatDate(row.modified)}", style = MetaText.small, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                if (keepHint) Text("  saklanacak", style = MetaText.small, color = MaterialTheme.colorScheme.primary)
+            }
+        }
+    }
+}
