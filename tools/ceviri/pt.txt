@@ -250,7 +250,7 @@ scanning_files|verificando, %1$s arquivos
 files_scanned#one|%1$s arquivo verificado
 files_scanned#other|%1$s arquivos verificados
 rescan|Verificar de novo
-of_total_used|  / %1$s usados
+of_total_used|/ %1$s usados
 system_and_apps|Sistema e apps
 cleanup|Limpeza
 comparing_contents|comparando conteúdos, %1$s%%
@@ -280,7 +280,7 @@ delete_n_items#other|Excluir %1$s itens?
 empty_dirs_delete_note|Pastas vazias são excluídas permanentemente; elas não contêm arquivos.
 size_delete_permanent|%1$s serão excluídos permanentemente. Não é possível desfazer.
 size_to_trash|%1$s serão movidos para a lixeira; você pode restaurá-los em até 30 dias.
-will_keep_suffix|  manter
+will_keep_suffix|manter
 close|Fechar
 will_delete|Excluir
 will_keep|Manter

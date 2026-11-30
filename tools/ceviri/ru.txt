@@ -294,7 +294,7 @@ files_scanned#few|Просканировано %1$s файла
 files_scanned#many|Просканировано %1$s файлов
 files_scanned#other|Просканировано %1$s файла
 rescan|Сканировать снова
-of_total_used|  / %1$s занято
+of_total_used|/ %1$s занято
 system_and_apps|Система и приложения
 cleanup|Очистка
 comparing_contents|сравнение содержимого, %1$s%%
@@ -338,7 +338,7 @@ delete_n_items#other|Удалить %1$s объекта?
 empty_dirs_delete_note|Пустые папки удаляются навсегда; в них нет файлов.
 size_delete_permanent|%1$s будет удалено навсегда. Это действие нельзя отменить.
 size_to_trash|%1$s будет перемещено в корзину; восстановить можно в течение 30 дней.
-will_keep_suffix|  оставить
+will_keep_suffix|оставить
 close|Закрыть
 will_delete|Удалить
 will_keep|Оставить

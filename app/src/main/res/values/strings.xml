@@ -303,7 +303,7 @@
         <item quantity="other">%1$s files scanned</item>
     </plurals>
     <string name="rescan">Scan again</string>
-    <string name="of_total_used">  / %1$s used</string>
+    <string name="of_total_used">/ %1$s used</string>
     <string name="system_and_apps">System and apps</string>
     <string name="cleanup">Cleanup</string>
     <string name="comparing_contents">comparing contents, %1$s%%</string>
@@ -347,7 +347,7 @@
     <string name="empty_dirs_delete_note">Empty folders are deleted permanently; they contain no files.</string>
     <string name="size_delete_permanent">%1$s will be permanently deleted. This can\'t be undone.</string>
     <string name="size_to_trash">%1$s will be moved to trash; you can restore it within 30 days.</string>
-    <string name="will_keep_suffix">  keep</string>
+    <string name="will_keep_suffix">keep</string>
     <string name="close">Close</string>
     <string name="will_delete">Delete</string>
     <string name="will_keep">Keep</string>

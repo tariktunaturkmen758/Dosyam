@@ -250,7 +250,7 @@ scanning_files|analizando, %1$s archivos
 files_scanned#one|%1$s archivo analizado
 files_scanned#other|%1$s archivos analizados
 rescan|Volver a analizar
-of_total_used|  / %1$s usados
+of_total_used|/ %1$s usados
 system_and_apps|Sistema y apps
 cleanup|Limpieza
 comparing_contents|comparando contenidos, %1$s %%
@@ -280,7 +280,7 @@ delete_n_items#other|¿Eliminar %1$s elementos?
 empty_dirs_delete_note|Las carpetas vacías se eliminan definitivamente; no contienen archivos.
 size_delete_permanent|Se eliminarán definitivamente %1$s. No se puede deshacer.
 size_to_trash|Se moverán %1$s a la papelera; puedes restaurarlos en 30 días.
-will_keep_suffix|  conservar
+will_keep_suffix|conservar
 close|Cerrar
 will_delete|Eliminar
 will_keep|Conservar

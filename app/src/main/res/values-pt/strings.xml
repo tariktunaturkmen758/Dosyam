@@ -209,7 +209,7 @@
     <string name="storage">Armazenamento</string>
     <string name="scanning_files">verificando, %1$s arquivos</string>
     <string name="rescan">Verificar de novo</string>
-    <string name="of_total_used">  / %1$s usados</string>
+    <string name="of_total_used">/ %1$s usados</string>
     <string name="system_and_apps">Sistema e apps</string>
     <string name="cleanup">Limpeza</string>
     <string name="comparing_contents">comparando conteúdos, %1$s%%</string>
@@ -225,7 +225,7 @@
     <string name="empty_dirs_delete_note">Pastas vazias são excluídas permanentemente; elas não contêm arquivos.</string>
     <string name="size_delete_permanent">%1$s serão excluídos permanentemente. Não é possível desfazer.</string>
     <string name="size_to_trash">%1$s serão movidos para a lixeira; você pode restaurá-los em até 30 dias.</string>
-    <string name="will_keep_suffix">  manter</string>
+    <string name="will_keep_suffix">manter</string>
     <string name="close">Fechar</string>
     <string name="will_delete">Excluir</string>
     <string name="will_keep">Manter</string>

@@ -69,6 +69,8 @@ def main():
         problems += [f"fazla: {k}" for k in tr_s if k not in strings]
         problems += [f"eksik çoğul: {k}" for k in plurals if k not in tr_p]
         problems += [f"fazla çoğul: {k}" for k in tr_p if k not in plurals]
+        # Android metnin başındaki/sonundaki boşluğu siler: boşluk gerekiyorsa kodda eklenmeli.
+        problems += [f"baş/son boşluk: {k}" for k, v in {**tr_s, **strings}.items() if v != v.strip()]
         for k, v in tr_s.items():
             if k in strings and tokens(v) != tokens(strings[k]):
                 problems.append(f"biçim uyuşmuyor: {k}: {tokens(v)} / {tokens(strings[k])}")

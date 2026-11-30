@@ -209,7 +209,7 @@
     <string name="storage">Память</string>
     <string name="scanning_files">сканирование, файлов: %1$s</string>
     <string name="rescan">Сканировать снова</string>
-    <string name="of_total_used">  / %1$s занято</string>
+    <string name="of_total_used">/ %1$s занято</string>
     <string name="system_and_apps">Система и приложения</string>
     <string name="cleanup">Очистка</string>
     <string name="comparing_contents">сравнение содержимого, %1$s%%</string>
@@ -225,7 +225,7 @@
     <string name="empty_dirs_delete_note">Пустые папки удаляются навсегда; в них нет файлов.</string>
     <string name="size_delete_permanent">%1$s будет удалено навсегда. Это действие нельзя отменить.</string>
     <string name="size_to_trash">%1$s будет перемещено в корзину; восстановить можно в течение 30 дней.</string>
-    <string name="will_keep_suffix">  оставить</string>
+    <string name="will_keep_suffix">оставить</string>
     <string name="close">Закрыть</string>
     <string name="will_delete">Удалить</string>
     <string name="will_keep">Оставить</string>

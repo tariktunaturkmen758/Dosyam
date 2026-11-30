@@ -228,7 +228,7 @@ storage|存储
 scanning_files|正在扫描，%1$s 个文件
 files_scanned#other|已扫描 %1$s 个文件
 rescan|重新扫描
-of_total_used|  / %1$s 已用
+of_total_used|/ %1$s 已用
 system_and_apps|系统和应用
 cleanup|清理
 comparing_contents|正在比较内容，%1$s%%
@@ -251,7 +251,7 @@ delete_n_items#other|删除 %1$s 项？
 empty_dirs_delete_note|空文件夹将被永久删除；其中没有文件。
 size_delete_permanent|%1$s 将被永久删除。此操作无法撤消。
 size_to_trash|%1$s 将被移至回收站；你可以在 30 天内恢复。
-will_keep_suffix|  保留
+will_keep_suffix|保留
 close|关闭
 will_delete|删除
 will_keep|保留

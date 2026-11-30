@@ -135,7 +135,7 @@ private fun Overview(s: AnalysisState, onBack: () -> Unit, rescan: () -> Unit, o
             Column(Modifier.padding(horizontal = 20.dp, vertical = 8.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
                 Row(verticalAlignment = Alignment.Bottom) {
                     Text(formatSize(used), style = MetaText.large)
-                    Text(str(R.string.of_total_used, formatSize(total)), style = MetaText.body, color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    Text("  " + str(R.string.of_total_used, formatSize(total)), style = MetaText.body, color = MaterialTheme.colorScheme.onSurfaceVariant,
                         modifier = Modifier.padding(bottom = 4.dp))
                 }
                 val kinds = r?.bytesByKind?.entries?.filter { it.key != FileKind.FOLDER && it.value > 0 }?.sortedByDescending { it.value }.orEmpty()
@@ -360,7 +360,7 @@ private fun FileCheckRow(row: PickRow, checked: Boolean, keepHint: Boolean, onPr
             Text(pathLabel(row.file.parent ?: ""), style = MetaText.small, color = MaterialTheme.colorScheme.onSurfaceVariant, maxLines = 1, overflow = TextOverflow.MiddleEllipsis)
             Row {
                 if (!row.isDir) Text("${formatSize(row.size)} | ${formatDate(row.modified)}", style = MetaText.small, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                if (keepHint) Text(str(R.string.will_keep_suffix), style = MetaText.small, color = MaterialTheme.colorScheme.primary)
+                if (keepHint) Text("  " + str(R.string.will_keep_suffix), style = MetaText.small, color = MaterialTheme.colorScheme.primary)
             }
         }
     }

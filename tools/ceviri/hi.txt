@@ -250,7 +250,7 @@ scanning_files|स्कैन हो रहा है, %1$s फ़ाइले�
 files_scanned#one|%1$s फ़ाइल स्कैन हुई
 files_scanned#other|%1$s फ़ाइलें स्कैन हुईं
 rescan|फिर से स्कैन करें
-of_total_used|  / %1$s इस्तेमाल
+of_total_used|/ %1$s इस्तेमाल
 system_and_apps|सिस्टम और ऐप
 cleanup|सफ़ाई
 comparing_contents|सामग्री की तुलना हो रही है, %1$s%%
@@ -280,7 +280,7 @@ delete_n_items#other|%1$s आइटम मिटाएँ?
 empty_dirs_delete_note|खाली फ़ोल्डर हमेशा के लिए मिटाए जाते हैं; उनमें कोई फ़ाइल नहीं है।
 size_delete_permanent|%1$s हमेशा के लिए मिटाया जाएगा। इसे पहले जैसा नहीं किया जा सकता।
 size_to_trash|%1$s ट्रैश में ले जाया जाएगा; आप इसे 30 दिनों के अंदर वापस ला सकते हैं।
-will_keep_suffix|  रखें
+will_keep_suffix|रखें
 close|बंद करें
 will_delete|मिटाएँ
 will_keep|रखें

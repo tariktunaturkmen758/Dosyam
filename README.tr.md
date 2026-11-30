@@ -22,9 +22,16 @@ uygulamada toplar. **İnternet izni yoktur**: dosyaların, verilerin ve kullanı
 > Xiaomi, Redmi ve POCO telefonlarda (HyperOS, MIUI) yerleşik dosya, galeri ve video uygulamalarına reklamsız bir
 > alternatif olarak günlük kullanılarak geliştirildi; Android 11 ve üstü her telefonda çalışır.
 
-| Ana sayfa | PDF araçları | Gizli kasa |
-|---|---|---|
-| ![Ana sayfa](docs/ekran/ana-sayfa.png) | ![PDF araçları](docs/ekran/pdf-araclari.png) | ![Gizli kasa](docs/ekran/gizli-kasa.png) |
+<p align="center">
+  <img src="docs/ekran/tr/ana-sayfa.png" width="31%" alt="Ana sayfa">
+  <img src="docs/ekran/tr/kopyalar.png" width="31%" alt="Kopya dosyalar">
+  <img src="docs/ekran/tr/benzer-cekimler.png" width="31%" alt="Benzer çekimler">
+</p>
+<p align="center">
+  <img src="docs/ekran/tr/depolama.png" width="31%" alt="Depolama">
+  <img src="docs/ekran/tr/pdf-araclari.png" width="31%" alt="PDF araçları">
+  <img src="docs/ekran/tr/ayarlar.png" width="31%" alt="Ayarlar: simgeler ve vurgu renkleri">
+</p>
 
 ## ✨ Öne çıkanlar
 

@@ -228,7 +228,7 @@ storage|Penyimpanan
 scanning_files|memindai, %1$s file
 files_scanned#other|%1$s file dipindai
 rescan|Pindai lagi
-of_total_used|  / %1$s terpakai
+of_total_used|/ %1$s terpakai
 system_and_apps|Sistem dan aplikasi
 cleanup|Pembersihan
 comparing_contents|membandingkan isi, %1$s%%
@@ -251,7 +251,7 @@ delete_n_items#other|Hapus %1$s item?
 empty_dirs_delete_note|Folder kosong dihapus permanen; isinya tidak ada file.
 size_delete_permanent|%1$s akan dihapus permanen. Tindakan ini tidak bisa dibatalkan.
 size_to_trash|%1$s akan dipindahkan ke sampah; Anda bisa memulihkannya dalam 30 hari.
-will_keep_suffix|  simpan
+will_keep_suffix|simpan
 close|Tutup
 will_delete|Hapus
 will_keep|Simpan

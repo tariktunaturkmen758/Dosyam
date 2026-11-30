@@ -209,7 +209,7 @@
     <string name="storage">Almacenamiento</string>
     <string name="scanning_files">analizando, %1$s archivos</string>
     <string name="rescan">Volver a analizar</string>
-    <string name="of_total_used">  / %1$s usados</string>
+    <string name="of_total_used">/ %1$s usados</string>
     <string name="system_and_apps">Sistema y apps</string>
     <string name="cleanup">Limpieza</string>
     <string name="comparing_contents">comparando contenidos, %1$s %%</string>
@@ -225,7 +225,7 @@
     <string name="empty_dirs_delete_note">Las carpetas vacías se eliminan definitivamente; no contienen archivos.</string>
     <string name="size_delete_permanent">Se eliminarán definitivamente %1$s. No se puede deshacer.</string>
     <string name="size_to_trash">Se moverán %1$s a la papelera; puedes restaurarlos en 30 días.</string>
-    <string name="will_keep_suffix">  conservar</string>
+    <string name="will_keep_suffix">conservar</string>
     <string name="close">Cerrar</string>
     <string name="will_delete">Eliminar</string>
     <string name="will_keep">Conservar</string>

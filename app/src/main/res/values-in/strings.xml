@@ -209,7 +209,7 @@
     <string name="storage">Penyimpanan</string>
     <string name="scanning_files">memindai, %1$s file</string>
     <string name="rescan">Pindai lagi</string>
-    <string name="of_total_used">  / %1$s terpakai</string>
+    <string name="of_total_used">/ %1$s terpakai</string>
     <string name="system_and_apps">Sistem dan aplikasi</string>
     <string name="cleanup">Pembersihan</string>
     <string name="comparing_contents">membandingkan isi, %1$s%%</string>
@@ -225,7 +225,7 @@
     <string name="empty_dirs_delete_note">Folder kosong dihapus permanen; isinya tidak ada file.</string>
     <string name="size_delete_permanent">%1$s akan dihapus permanen. Tindakan ini tidak bisa dibatalkan.</string>
     <string name="size_to_trash">%1$s akan dipindahkan ke sampah; Anda bisa memulihkannya dalam 30 hari.</string>
-    <string name="will_keep_suffix">  simpan</string>
+    <string name="will_keep_suffix">simpan</string>
     <string name="close">Tutup</string>
     <string name="will_delete">Hapus</string>
     <string name="will_keep">Simpan</string>

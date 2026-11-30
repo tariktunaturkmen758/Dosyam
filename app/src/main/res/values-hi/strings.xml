@@ -209,7 +209,7 @@
     <string name="storage">स्टोरेज</string>
     <string name="scanning_files">स्कैन हो रहा है, %1$s फ़ाइलें</string>
     <string name="rescan">फिर से स्कैन करें</string>
-    <string name="of_total_used">  / %1$s इस्तेमाल</string>
+    <string name="of_total_used">/ %1$s इस्तेमाल</string>
     <string name="system_and_apps">सिस्टम और ऐप</string>
     <string name="cleanup">सफ़ाई</string>
     <string name="comparing_contents">सामग्री की तुलना हो रही है, %1$s%%</string>
@@ -225,7 +225,7 @@
     <string name="empty_dirs_delete_note">खाली फ़ोल्डर हमेशा के लिए मिटाए जाते हैं; उनमें कोई फ़ाइल नहीं है।</string>
     <string name="size_delete_permanent">%1$s हमेशा के लिए मिटाया जाएगा। इसे पहले जैसा नहीं किया जा सकता।</string>
     <string name="size_to_trash">%1$s ट्रैश में ले जाया जाएगा; आप इसे 30 दिनों के अंदर वापस ला सकते हैं।</string>
-    <string name="will_keep_suffix">  रखें</string>
+    <string name="will_keep_suffix">रखें</string>
     <string name="close">बंद करें</string>
     <string name="will_delete">मिटाएँ</string>
     <string name="will_keep">रखें</string>

@@ -300,7 +300,7 @@
         <item quantity="other">%1$s dosya tarandı</item>
     </plurals>
     <string name="rescan">Yeniden tara</string>
-    <string name="of_total_used">  / %1$s dolu</string>
+    <string name="of_total_used">/ %1$s dolu</string>
     <string name="system_and_apps">Sistem ve uygulamalar</string>
     <string name="cleanup">Temizlik</string>
     <string name="comparing_contents">içerikler karşılaştırılıyor, %%%1$s</string>
@@ -344,7 +344,7 @@
     <string name="empty_dirs_delete_note">Boş klasörler kalıcı olarak silinir; içlerinde dosya yok.</string>
     <string name="size_delete_permanent">%1$s kalıcı olarak silinir. Geri alınamaz.</string>
     <string name="size_to_trash">%1$s Çöp kutusuna taşınır; 30 gün içinde geri getirebilirsin.</string>
-    <string name="will_keep_suffix">  saklanacak</string>
+    <string name="will_keep_suffix">saklanacak</string>
     <string name="close">Kapat</string>
     <string name="will_delete">Silinecek</string>
     <string name="will_keep">Saklanacak</string>

@@ -22,9 +22,18 @@ It has **no internet permission**: your files, data and usage never leave your p
 > Built for everyday use on Xiaomi, Redmi and POCO phones (HyperOS, MIUI) as an ad-free alternative to the built-in
 > file manager, gallery and video player — and it works on any Android 11+ phone.
 
-| Home | PDF tools | Private vault |
-|---|---|---|
-| ![Home](docs/ekran/ana-sayfa.png) | ![PDF tools](docs/ekran/pdf-araclari.png) | ![Private vault](docs/ekran/gizli-kasa.png) |
+<p align="center">
+  <img src="docs/ekran/en/home.png" width="23%" alt="Home">
+  <img src="docs/ekran/en/duplicates.png" width="23%" alt="Duplicate files">
+  <img src="docs/ekran/en/similar-shots.png" width="23%" alt="Similar shots">
+  <img src="docs/ekran/en/gallery.png" width="23%" alt="Gallery">
+</p>
+<p align="center">
+  <img src="docs/ekran/en/player.png" width="23%" alt="Video player">
+  <img src="docs/ekran/en/pdf-tools.png" width="23%" alt="PDF tools">
+  <img src="docs/ekran/en/vault.png" width="23%" alt="Private vault">
+  <img src="docs/ekran/en/settings.png" width="23%" alt="Settings: app icons and accent colors">
+</p>
 
 ## ✨ Highlights
 
