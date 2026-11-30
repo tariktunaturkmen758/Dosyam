@@ -1,5 +1,7 @@
 package com.dosyam.app.ui.pdf
 
+import com.dosyam.app.R
+import com.dosyam.app.core.i18n.str
 import android.os.Environment
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
@@ -63,21 +65,21 @@ class PdfToolsViewModel(private val c: AppContainer) : ViewModel() {
                 throw e
             } catch (e: Exception) {
                 // PdfBox bozuk dosyalarda çalışma zamanı hataları da atabiliyor: kartta okunur bir mesaj olsun.
-                throw IOException("İşlem başarısız: ${e.message ?: e.javaClass.simpleName}", e)
+                throw IOException(str(R.string.op_failed, e.message ?: e.javaClass.simpleName), e)
             }
         }
         pending = task
         c.queue.enqueue(task)
     }
 
-    fun imagesToPdf(images: List<File>, name: String, document: Boolean) = run("PDF oluşturuluyor", "PDF oluşturuldu") { cancelled, progress ->
+    fun imagesToPdf(images: List<File>, name: String, document: Boolean) = run(str(R.string.pdf_creating), str(R.string.pdf_created)) { cancelled, progress ->
         docsDir.mkdirs()
         val out = target(docsDir, name)
         tools.imagesToPdf(images, out, document, cancelled, progress)
         listOf(out)
     }
 
-    fun merge(pdfs: List<File>, name: String) = run("PDF'ler birleştiriliyor", "PDF'ler birleştirildi") { cancelled, progress ->
+    fun merge(pdfs: List<File>, name: String) = run(str(R.string.pdf_merging), str(R.string.pdf_merged)) { cancelled, progress ->
         val out = target(pdfs.first().parentFile ?: docsDir, name)
         tools.merge(pdfs, out, cancelled, progress)
         listOf(out)
@@ -89,10 +91,10 @@ class PdfToolsViewModel(private val c: AppContainer) : ViewModel() {
         listOf(out)
     }
 
-    fun splitAll(pdf: File) = run("PDF bölünüyor", "Her sayfa ayrı PDF yapıldı") { cancelled, progress ->
+    fun splitAll(pdf: File) = run(str(R.string.pdf_splitting_all), str(R.string.pdf_split_all_done)) { cancelled, progress ->
         val dir = pdf.parentFile ?: docsDir
-        val folder = File(dir, uniqueName("${pdf.nameWithoutExtension} sayfaları", true) { File(dir, it).exists() })
-        if (!folder.mkdirs()) throw IOException("Klasör oluşturulamadı: ${folder.name}")
+        val folder = File(dir, uniqueName(str(R.string.pdf_pages_folder, pdf.nameWithoutExtension), true) { File(dir, it).exists() })
+        if (!folder.mkdirs()) throw IOException(str(R.string.err_mkdir, folder.name))
         try {
             tools.splitAll(pdf, folder, cancelled, progress) + folder
         } catch (e: Throwable) {
@@ -101,9 +103,9 @@ class PdfToolsViewModel(private val c: AppContainer) : ViewModel() {
         }
     }
 
-    fun toImages(pdf: File) = run("Sayfalar resme çevriliyor", "Sayfalar resim olarak kaydedildi") { cancelled, progress ->
+    fun toImages(pdf: File) = run(str(R.string.pdf_rendering), str(R.string.pdf_rendered)) { cancelled, progress ->
         val dir = pdf.parentFile ?: docsDir
-        val folder = File(dir, uniqueName("${pdf.nameWithoutExtension} resimleri", true) { File(dir, it).exists() })
+        val folder = File(dir, uniqueName(str(R.string.pdf_images_folder, pdf.nameWithoutExtension), true) { File(dir, it).exists() })
         try {
             tools.pdfToImages(pdf, folder, cancelled, progress) + folder
         } catch (e: Throwable) {

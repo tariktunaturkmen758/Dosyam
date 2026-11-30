@@ -1,5 +1,7 @@
 package com.dosyam.app.player
 
+import com.dosyam.app.R
+import com.dosyam.app.core.i18n.str
 import android.app.Activity
 import android.content.Context
 import android.media.AudioManager
@@ -15,10 +17,13 @@ import androidx.media3.ui.AspectRatioFrameLayout
 import kotlin.math.abs
 
 /** Görüntü sığdırma modları: iki parmakla sırayla değişir. */
-enum class FitMode(val label: String, val resizeMode: Int) {
-    FIT("Sığdır", AspectRatioFrameLayout.RESIZE_MODE_FIT),
-    FILL("Doldur", AspectRatioFrameLayout.RESIZE_MODE_FILL),
-    ZOOM("Yakınlaştır", AspectRatioFrameLayout.RESIZE_MODE_ZOOM),
+enum class FitMode(val labelRes: Int, val resizeMode: Int) {
+    FIT(R.string.fit_fit, AspectRatioFrameLayout.RESIZE_MODE_FIT),
+    FILL(R.string.fit_fill, AspectRatioFrameLayout.RESIZE_MODE_FILL),
+    ZOOM(R.string.fit_zoom, AspectRatioFrameLayout.RESIZE_MODE_ZOOM),
+    ;
+
+    val label: String get() = str(labelRes)
 }
 
 /** Hareketlerin dışarıya bildirdikleri: göstergeler için kısa metin ve eylemler. */

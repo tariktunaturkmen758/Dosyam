@@ -1,5 +1,8 @@
 package com.dosyam.app.ui.vault
 
+import com.dosyam.app.R
+import com.dosyam.app.core.i18n.str
+import com.dosyam.app.core.i18n.plural
 import android.graphics.BitmapFactory
 import android.os.Environment
 import androidx.compose.ui.graphics.ImageBitmap
@@ -37,8 +40,8 @@ const val MIN_PIN = 4
 
 /** PIN kurallarına uymuyorsa Türkçe hata, uyuyorsa null. */
 fun pinProblem(pin: String, repeat: String): String? = when {
-    pin.length < MIN_PIN -> "PIN en az $MIN_PIN karakter olmalı"
-    pin != repeat -> "İki PIN aynı değil"
+    pin.length < MIN_PIN -> str(R.string.pin_too_short, MIN_PIN)
+    pin != repeat -> str(R.string.pin_mismatch)
     else -> null
 }
 
@@ -91,7 +94,7 @@ class VaultViewModel(private val c: AppContainer) : ViewModel() {
 
     fun unlock(pin: String) = work {
         val key = withContext(Dispatchers.IO) { session.vault.unlock(pin) }
-        if (key == null) "PIN yanlış" else { session.opened(key); null }
+        if (key == null) str(R.string.pin_wrong) else { session.opened(key); null }
     }
 
     fun unlockWithBiometric() {
@@ -102,7 +105,7 @@ class VaultViewModel(private val c: AppContainer) : ViewModel() {
                     if (ok) session.opened(key)
                     else {
                         session.biometric.disable()
-                        _state.update { it.copy(error = "Parmak izi kaydı bu kasaya ait değil, PIN ile aç", biometricEnabled = false) }
+                        _state.update { it.copy(error = str(R.string.bio_wrong_vault), biometricEnabled = false) }
                     }
                 }
             },
@@ -126,7 +129,7 @@ class VaultViewModel(private val c: AppContainer) : ViewModel() {
         pinProblem(pin, repeat)?.let { return onDone(it) }
         viewModelScope.launch {
             val r = runCatching { withContext(Dispatchers.IO) { session.vault.changePin(key, pin) } }
-            onDone(r.exceptionOrNull()?.let { "PIN değiştirilemedi: ${it.message}" })
+            onDone(r.exceptionOrNull()?.let { str(R.string.pin_change_failed, it.message) })
         }
     }
 
@@ -158,7 +161,7 @@ class VaultViewModel(private val c: AppContainer) : ViewModel() {
         work {
             val failed = withContext(Dispatchers.IO) { items.count { runCatching { session.vault.delete(it) }.isFailure } }
             refresh(session.key.value)
-            if (failed > 0) "$failed öğe silinemedi" else null
+            if (failed > 0) plural(R.plurals.items_not_deleted, failed, failed) else null
         }
     }
 
@@ -186,7 +189,7 @@ class VaultViewModel(private val c: AppContainer) : ViewModel() {
                     }
                 }
             }
-            if (r.isSuccess) { onReady(target); null } else r.exceptionOrNull()?.message ?: "Açılamadı"
+            if (r.isSuccess) { onReady(target); null } else r.exceptionOrNull()?.message ?: str(R.string.open_failed)
         }
     }
 }

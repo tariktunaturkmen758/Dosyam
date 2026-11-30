@@ -1,5 +1,8 @@
 package com.dosyam.app.ui.files
 
+import com.dosyam.app.core.i18n.plural
+import com.dosyam.app.R
+import com.dosyam.app.core.i18n.str
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -18,7 +21,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import com.dosyam.app.core.ops.ClipContent
 
-/** Kopyala/kes sonrası altta kalan çubuk; klasör ekranındayken "Buraya yapıştır" etkin. */
+/** Kopyala/kes sonrası altta kalan çubuk; klasör ekranındayken str(R.string.paste_here) etkin. */
 @Composable
 fun PasteBar(clip: ClipContent, canPaste: Boolean, onPaste: () -> Unit, onCancel: () -> Unit) {
     Card(
@@ -29,13 +32,13 @@ fun PasteBar(clip: ClipContent, canPaste: Boolean, onPaste: () -> Unit, onCancel
     ) {
         Row(Modifier.padding(start = 16.dp, end = 8.dp, top = 8.dp, bottom = 8.dp), verticalAlignment = Alignment.CenterVertically) {
             Column(Modifier.weight(1f)) {
-                Text("${clip.files.size} öğe ${if (clip.isCut) "taşınacak" else "kopyalanacak"}", style = MaterialTheme.typography.titleSmall)
+                Text(plural(if (clip.isCut) R.plurals.paste_will_move else R.plurals.paste_will_copy, clip.files.size, clip.files.size), style = MaterialTheme.typography.titleSmall)
                 if (!canPaste) {
-                    Text("Hedef klasöre gidin", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    Text(str(R.string.paste_go_to_target), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                 }
             }
-            TextButton(onClick = onCancel) { Text("İptal") }
-            Button(shape = androidx.compose.material3.MaterialTheme.shapes.small, onClick = onPaste, enabled = canPaste) { Text("Buraya yapıştır") }
+            TextButton(onClick = onCancel) { Text(str(R.string.cancel)) }
+            Button(shape = androidx.compose.material3.MaterialTheme.shapes.small, onClick = onPaste, enabled = canPaste) { Text(str(R.string.paste_here)) }
         }
     }
 }

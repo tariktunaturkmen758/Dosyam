@@ -1,5 +1,7 @@
 package com.dosyam.app.core.open
 
+import com.dosyam.app.R
+import com.dosyam.app.core.i18n.str
 import android.content.ActivityNotFoundException
 import android.content.ClipData
 import android.content.Context
@@ -57,12 +59,12 @@ class FileOpener(private val context: Context) {
         }
         intent.clipData = ClipData.newRawUri(null, uris[0]).apply { uris.drop(1).forEach { addItem(ClipData.Item(it)) } }
         intent.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
-        start(Intent.createChooser(intent, "Paylaş"))
+        start(Intent.createChooser(intent, str(R.string.share)))
     }
 
     fun installApk(file: File) {
         if (!context.packageManager.canRequestPackageInstalls()) {
-            toast("APK kurmak için Dosyam'a izin verin")
+            toast(str(R.string.apk_install_permission))
             start(Intent(Settings.ACTION_MANAGE_UNKNOWN_APP_SOURCES, Uri.parse("package:${context.packageName}")))
             return
         }
@@ -80,7 +82,7 @@ class FileOpener(private val context: Context) {
         val intent = Intent(Intent.ACTION_VIEW)
             .setDataAndType(uriOf(file), mimeTypeOf(file))
             .addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
-        start(if (chooser) Intent.createChooser(intent, "Birlikte aç") else intent)
+        start(if (chooser) Intent.createChooser(intent, str(R.string.open_with)) else intent)
     }
 
     private fun uriOf(file: File): Uri = FileProvider.getUriForFile(context, "${context.packageName}.files", file)
@@ -89,7 +91,7 @@ class FileOpener(private val context: Context) {
         try {
             context.startActivity(intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
         } catch (e: ActivityNotFoundException) {
-            toast("Bu dosyayı açabilecek uygulama yok")
+            toast(str(R.string.no_app_to_open))
         }
     }
 

@@ -1,5 +1,7 @@
 package com.dosyam.app.edit
 
+import com.dosyam.app.core.i18n.str
+import com.dosyam.app.R
 import android.graphics.Bitmap
 import android.widget.Toast
 import androidx.activity.compose.BackHandler
@@ -87,12 +89,20 @@ import java.io.File
 import kotlin.math.hypot
 import kotlin.math.min
 
-private enum class Tool(val label: String, val icon: ImageVector) {
-    CROP("Kırp", Icons.Rounded.Crop), ADJUST("Ayarla", Icons.Rounded.Tune), FILTER("Filtre", Icons.Rounded.AutoAwesome),
-    DRAW("Çiz", Icons.Rounded.Brush), TEXT("Yazı", Icons.Rounded.TextFields),
+private enum class Tool(val labelRes: Int, val icon: ImageVector) {
+    CROP(R.string.tool_crop, Icons.Rounded.Crop), ADJUST(R.string.tool_adjust, Icons.Rounded.Tune), FILTER(R.string.tool_filter, Icons.Rounded.AutoAwesome),
+    DRAW(R.string.tool_draw, Icons.Rounded.Brush), TEXT(R.string.tool_text, Icons.Rounded.TextFields),
+    ;
+
+    val label: String get() = str(labelRes)
 }
 
-private enum class AdjustKind(val label: String) { BRIGHTNESS("Parlaklık"), CONTRAST("Kontrast"), SATURATION("Doygunluk"), WARMTH("Sıcaklık") }
+private enum class AdjustKind(val labelRes: Int) {
+    BRIGHTNESS(R.string.adj_brightness), CONTRAST(R.string.adj_contrast), SATURATION(R.string.adj_saturation), WARMTH(R.string.adj_warmth),
+    ;
+
+    val label: String get() = str(labelRes)
+}
 
 private val PALETTE = listOf(0xFFFFFFFF, 0xFF000000, 0xFFE53935, 0xFFFB8C00, 0xFFFDD835, 0xFF43A047, 0xFF1E88E5, 0xFF8E24AA)
 
@@ -133,7 +143,7 @@ fun PhotoEditorScreen(file: File, useTrash: Boolean, container: AppContainer, on
                     val full = PhotoRenderer.decode(file, SAVE_PIXELS)
                     val out = PhotoRenderer.render(full, edits)
                     full.recycle()
-                    val dir = file.parentFile ?: error("Klasör yok")
+                    val dir = file.parentFile ?: error(str(R.string.no_folder))
                     var target = if (overwrite) File(dir, "${file.nameWithoutExtension}.${savedExtension(file.name)}")
                     else File(dir, editedName(file.name) { File(dir, it).exists() })
                     // Uzantı değişiyorsa (HEIC → JPG) başka bir dosyanın üzerine yazma.
@@ -144,39 +154,39 @@ fun PhotoEditorScreen(file: File, useTrash: Boolean, container: AppContainer, on
                     if (overwrite) {
                         if (useTrash) container.trash.moveToTrash(file) else file.delete()
                     }
-                    check(tmp.renameTo(target)) { "Kaydedilemedi" }
+                    check(tmp.renameTo(target)) { str(R.string.save_failed) }
                     target
                 }
             }
             saving = false
             result.onSuccess {
                 container.notifyChanged(listOf(it, file))
-                Toast.makeText(context, "Kaydedildi: ${it.name}", Toast.LENGTH_SHORT).show()
+                Toast.makeText(context, str(R.string.saved_as, it.name), Toast.LENGTH_SHORT).show()
                 onClose()
             }.onFailure {
-                Toast.makeText(context, "Kaydedilemedi", Toast.LENGTH_LONG).show()
+                Toast.makeText(context, str(R.string.save_failed), Toast.LENGTH_LONG).show()
             }
         }
     }
 
     Column(Modifier.fillMaxSize().background(Color.Black).systemBarsPadding()) {
         Row(Modifier.fillMaxWidth().padding(4.dp), verticalAlignment = Alignment.CenterVertically) {
-            IconButton(onClick = { if (dirty) askDiscard = true else onClose() }) { Icon(Icons.Rounded.Close, "Kapat", tint = Color.White) }
+            IconButton(onClick = { if (dirty) askDiscard = true else onClose() }) { Icon(Icons.Rounded.Close, str(R.string.close), tint = Color.White) }
             Box(Modifier.weight(1f))
             IconButton(onClick = { if (history.undo()) state = history.current }, enabled = history.canUndo) {
-                Icon(Icons.AutoMirrored.Rounded.Undo, "Geri al", tint = if (history.canUndo) Color.White else Color.Gray)
+                Icon(Icons.AutoMirrored.Rounded.Undo, str(R.string.undo), tint = if (history.canUndo) Color.White else Color.Gray)
             }
             IconButton(onClick = { if (history.redo()) state = history.current }, enabled = history.canRedo) {
-                Icon(Icons.AutoMirrored.Rounded.Redo, "Yinele", tint = if (history.canRedo) Color.White else Color.Gray)
+                Icon(Icons.AutoMirrored.Rounded.Redo, str(R.string.redo), tint = if (history.canRedo) Color.White else Color.Gray)
             }
-            TextButton(onClick = { askSave = true }, enabled = dirty && !saving) { Text("Kaydet") }
+            TextButton(onClick = { askSave = true }, enabled = dirty && !saving) { Text(str(R.string.save)) }
         }
 
         val bitmap = loaded?.getOrNull()
         Box(Modifier.weight(1f).fillMaxWidth(), contentAlignment = Alignment.Center) {
             when {
                 loaded == null || saving -> CircularProgressIndicator()
-                bitmap == null -> Text("Bu resim açılamadı", color = Color.White)
+                bitmap == null -> Text(str(R.string.image_open_failed), color = Color.White)
                 else -> EditorCanvas(
                     bitmap, state, tool, cropRatio, brushColor, brushWidth, selectedText,
                     onLive = { state = it }, onCommit = ::commit, onSelectText = { selectedText = it },
@@ -191,7 +201,7 @@ fun PhotoEditorScreen(file: File, useTrash: Boolean, container: AppContainer, on
                     Tool.CROP -> CropPanel(
                         cropRatio,
                         onRatio = { label, r ->
-                            val ratio = if (label == "Orijinal") oriented.width.toFloat() / oriented.height else r
+                            val ratio = if (label == str(R.string.original)) oriented.width.toFloat() / oriented.height else r
                             cropRatio = ratio
                             commit(state.copy(crop = cropForAspect(oriented.width, oriented.height, ratio)))
                         },
@@ -204,7 +214,7 @@ fun PhotoEditorScreen(file: File, useTrash: Boolean, container: AppContainer, on
                     Tool.FILTER -> FilterPanel(bitmap, state.filter) { commit(state.copy(filter = it)) }
                     Tool.DRAW -> Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
                         Palette(brushColor) { brushColor = it }
-                        LabeledSlider("Kalınlık", brushWidth, 0.004f..0.04f, { brushWidth = it }, {})
+                        LabeledSlider(str(R.string.thickness), brushWidth, 0.004f..0.04f, { brushWidth = it }, {})
                     }
                     Tool.TEXT -> TextPanel(
                         selected = selectedText?.let { state.texts.getOrNull(it) },
@@ -234,8 +244,8 @@ fun PhotoEditorScreen(file: File, useTrash: Boolean, container: AppContainer, on
     }
 
     if (addingText) {
-        NameDialog("Yazı ekle", "", "Ekle", onConfirm = { text ->
-            if (text.isBlank()) "Bir şey yazın"
+        NameDialog(str(R.string.add_text), "", str(R.string.add), onConfirm = { text ->
+            if (text.isBlank()) str(R.string.type_something)
             else {
                 commit(state.copy(texts = state.texts + TextItem(text.trim(), 0.5f, 0.5f, 0xFFFFFFFF, 0.08f)))
                 selectedText = state.texts.lastIndex
@@ -246,25 +256,25 @@ fun PhotoEditorScreen(file: File, useTrash: Boolean, container: AppContainer, on
     if (askSave) {
         AlertDialog(
             onDismissRequest = { askSave = false },
-            title = { Text("Kaydet") },
+            title = { Text(str(R.string.save)) },
             text = {
                 Column {
-                    Text("Düzenlenmiş fotoğraf nasıl kaydedilsin?")
-                    if (useTrash) Text("Üzerine kaydedersen orijinali Çöp'e taşınır.", style = MaterialTheme.typography.bodySmall,
+                    Text(str(R.string.save_photo_how))
+                    if (useTrash) Text(str(R.string.overwrite_note), style = MaterialTheme.typography.bodySmall,
                         modifier = Modifier.padding(top = 8.dp))
                 }
             },
-            confirmButton = { TextButton(onClick = { askSave = false; save(overwrite = false) }) { Text("Kopya olarak kaydet") } },
-            dismissButton = { TextButton(onClick = { askSave = false; save(overwrite = true) }) { Text("Üzerine kaydet") } },
+            confirmButton = { TextButton(onClick = { askSave = false; save(overwrite = false) }) { Text(str(R.string.save_as_copy)) } },
+            dismissButton = { TextButton(onClick = { askSave = false; save(overwrite = true) }) { Text(str(R.string.overwrite)) } },
         )
     }
     if (askDiscard) {
         AlertDialog(
             onDismissRequest = { askDiscard = false },
-            title = { Text("Değişiklikler kaydedilmedi") },
-            text = { Text("Çıkarsan yaptığın düzenlemeler kaybolur.") },
-            confirmButton = { TextButton(onClick = { askDiscard = false; onClose() }) { Text("Çık") } },
-            dismissButton = { TextButton(onClick = { askDiscard = false }) { Text("Vazgeç") } },
+            title = { Text(str(R.string.unsaved_title)) },
+            text = { Text(str(R.string.unsaved_text)) },
+            confirmButton = { TextButton(onClick = { askDiscard = false; onClose() }) { Text(str(R.string.leave)) } },
+            dismissButton = { TextButton(onClick = { askDiscard = false }) { Text(str(R.string.cancel_vazgec)) } },
         )
     }
 }
@@ -348,17 +358,17 @@ private fun nearestText(texts: List<TextItem>, o: Offset, w: Float, h: Float): I
 
 @Composable
 private fun CropPanel(ratio: Float?, onRatio: (String, Float?) -> Unit, onRotateLeft: () -> Unit, onRotateRight: () -> Unit, onFlip: () -> Unit) {
-    var label by remember { mutableStateOf("Serbest") }
+    var label by remember { mutableStateOf(str(R.string.crop_free)) }
     Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
         Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            listOf("Serbest" to null, "Orijinal" to null, "1:1" to 1f, "4:3" to 4f / 3, "16:9" to 16f / 9, "9:16" to 9f / 16).forEach { (l, r) ->
+            listOf(str(R.string.crop_free) to null, str(R.string.original) to null, "1:1" to 1f, "4:3" to 4f / 3, "16:9" to 16f / 9, "9:16" to 9f / 16).forEach { (l, r) ->
                 FilterChip(selected = label == l, onClick = { label = l; onRatio(l, r) }, label = { Text(l) })
             }
         }
         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceEvenly) {
-            IconButton(onClick = onRotateLeft) { Icon(Icons.Rounded.RotateLeft, "Sola döndür", tint = Color.White) }
-            IconButton(onClick = onRotateRight) { Icon(Icons.Rounded.RotateRight, "Sağa döndür", tint = Color.White) }
-            IconButton(onClick = onFlip) { Icon(Icons.Rounded.Flip, "Aynala", tint = Color.White) }
+            IconButton(onClick = onRotateLeft) { Icon(Icons.Rounded.RotateLeft, str(R.string.rotate_left), tint = Color.White) }
+            IconButton(onClick = onRotateRight) { Icon(Icons.Rounded.RotateRight, str(R.string.rotate_right), tint = Color.White) }
+            IconButton(onClick = onFlip) { Icon(Icons.Rounded.Flip, str(R.string.mirror), tint = Color.White) }
         }
     }
 }
@@ -414,13 +424,13 @@ private fun FilterPanel(bitmap: Bitmap, current: Filter, onPick: (Filter) -> Uni
 private fun TextPanel(selected: TextItem?, onAdd: () -> Unit, onColor: (Long) -> Unit, onSize: (Float) -> Unit, onSizeDone: () -> Unit, onDelete: () -> Unit) {
     Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            Button(shape = androidx.compose.material3.MaterialTheme.shapes.small, onClick = onAdd) { Text("Yazı ekle") }
-            if (selected != null) IconButton(onClick = onDelete) { Icon(Icons.Rounded.Delete, "Yazıyı sil", tint = Color.White) }
-            else Text("Taşımak ya da değiştirmek için yazıya dokun", color = Color.White.copy(alpha = 0.6f), style = MaterialTheme.typography.bodySmall)
+            Button(shape = androidx.compose.material3.MaterialTheme.shapes.small, onClick = onAdd) { Text(str(R.string.add_text)) }
+            if (selected != null) IconButton(onClick = onDelete) { Icon(Icons.Rounded.Delete, str(R.string.delete_text), tint = Color.White) }
+            else Text(str(R.string.text_tap_hint), color = Color.White.copy(alpha = 0.6f), style = MaterialTheme.typography.bodySmall)
         }
         if (selected != null) {
             Palette(selected.color, onColor)
-            LabeledSlider("Boyut", selected.size, 0.03f..0.2f, onSize, onSizeDone)
+            LabeledSlider(str(R.string.prop_size), selected.size, 0.03f..0.2f, onSize, onSizeDone)
         }
     }
 }

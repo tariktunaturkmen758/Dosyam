@@ -1,5 +1,8 @@
 package com.dosyam.app.ui.files
 
+import com.dosyam.app.R
+import com.dosyam.app.core.i18n.str
+import com.dosyam.app.core.i18n.plural
 import com.dosyam.app.ui.theme.groupSlice
 import androidx.compose.foundation.border
 import androidx.compose.foundation.lazy.rememberLazyListState
@@ -78,10 +81,10 @@ import com.dosyam.app.core.util.SortField
 import com.dosyam.app.ui.nav.bottomContentPadding
 
 private fun SortField.label() = when (this) {
-    SortField.NAME -> "Ad"
-    SortField.DATE -> "Tarih"
-    SortField.SIZE -> "Boyut"
-    SortField.TYPE -> "Tür"
+    SortField.NAME -> str(R.string.sort_name)
+    SortField.DATE -> str(R.string.sort_date)
+    SortField.SIZE -> str(R.string.prop_size)
+    SortField.TYPE -> str(R.string.prop_type)
 }
 
 private sealed interface ListDialog {
@@ -159,7 +162,7 @@ fun FileListScreen(
             PullToRefreshBox(isRefreshing = false, onRefresh = vm::refresh, modifier = Modifier.weight(1f)) {
                 when {
                     s.error != null -> Message(s.error!!)
-                    !s.loading && s.items.isEmpty() -> Message(if (s.source is ListSource.Folder) "Bu klasör boş" else "Burada dosya yok")
+                    !s.loading && s.items.isEmpty() -> Message(if (s.source is ListSource.Folder) str(R.string.folder_empty) else str(R.string.no_files_here))
                     s.viewMode == ViewMode.LIST -> LazyColumn(
                         Modifier.fillMaxSize(),
                         state = vm.listState,
@@ -191,17 +194,17 @@ fun FileListScreen(
                 containerColor = com.dosyam.app.ui.theme.DosyamColors.accentFill,
                 contentColor = com.dosyam.app.ui.theme.DosyamColors.onAccentFill,
                 shape = RoundedCornerShape(12.dp),
-            ) { Icon(Icons.Rounded.CreateNewFolder, "Yeni klasör") }
+            ) { Icon(Icons.Rounded.CreateNewFolder, str(R.string.new_folder)) }
         }
     }
 
     when (val d = dialog) {
-        is ListDialog.Rename -> NameDialog("Yeniden adlandır", d.file.name, "Kaydet", { vm.rename(d.file, it) }) { dialog = null }
-        ListDialog.NewFolder -> NameDialog("Yeni klasör", "Yeni klasör", "Oluştur", vm::createFolder) { dialog = null }
+        is ListDialog.Rename -> NameDialog(str(R.string.rename), d.file.name, str(R.string.save), { vm.rename(d.file, it) }) { dialog = null }
+        ListDialog.NewFolder -> NameDialog(str(R.string.new_folder), str(R.string.new_folder), str(R.string.create), vm::createFolder) { dialog = null }
         ListDialog.Compress -> NameDialog(
-            "ZIP olarak sıkıştır",
-            (s.selection.singleOrNull()?.nameWithoutExtension ?: "Arşiv") + ".zip",
-            "Sıkıştır",
+            str(R.string.compress_zip),
+            (s.selection.singleOrNull()?.nameWithoutExtension ?: str(R.string.archive_default_name)) + ".zip",
+            str(R.string.compress),
             { name -> nameProblem(name) { false } ?: run { vm.compressSelection(name); null } },
         ) { dialog = null }
         ListDialog.Delete -> DeleteDialog(s.selection.size, s.useTrash, vm::deleteSelection) { dialog = null }
@@ -226,11 +229,11 @@ private fun TopBar(s: FileListUiState, vm: FileListViewModel, onBack: () -> Unit
     var volumesOpen by remember { mutableStateOf(false) }
     var menuOpen by remember { mutableStateOf(false) }
     Row(Modifier.fillMaxWidth().padding(horizontal = 4.dp, vertical = 8.dp), verticalAlignment = Alignment.CenterVertically) {
-        IconButton(onClick = onBack) { Icon(Icons.AutoMirrored.Rounded.ArrowBack, "Geri") }
+        IconButton(onClick = onBack) { Icon(Icons.AutoMirrored.Rounded.ArrowBack, str(R.string.back)) }
         Text(s.title, style = MaterialTheme.typography.titleLarge, maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.weight(1f))
         if (s.source is ListSource.Folder) {
             Box {
-                IconButton(onClick = { volumesOpen = true }) { Icon(Icons.Rounded.SdStorage, "Depolama birimi") }
+                IconButton(onClick = { volumesOpen = true }) { Icon(Icons.Rounded.SdStorage, str(R.string.storage_volume)) }
                 DropdownMenu(volumesOpen, onDismissRequest = { volumesOpen = false }) {
                     storageVolumes(context).forEach { v ->
                         DropdownMenuItem(
@@ -243,16 +246,16 @@ private fun TopBar(s: FileListUiState, vm: FileListViewModel, onBack: () -> Unit
             }
         }
         Box {
-            IconButton(onClick = { menuOpen = true }) { Icon(Icons.Rounded.MoreVert, "Diğer") }
+            IconButton(onClick = { menuOpen = true }) { Icon(Icons.Rounded.MoreVert, str(R.string.more)) }
             DropdownMenu(menuOpen, onDismissRequest = { menuOpen = false }) {
                 DropdownMenuItem(
-                    text = { Text(if (s.showHidden) "Gizli dosyaları gizle" else "Gizli dosyaları göster") },
+                    text = { Text(if (s.showHidden) str(R.string.hide_hidden) else str(R.string.show_hidden)) },
                     onClick = { menuOpen = false; vm.toggleHidden() },
                 )
-                DropdownMenuItem(text = { Text("Yenile") }, onClick = { menuOpen = false; vm.refresh() })
+                DropdownMenuItem(text = { Text(str(R.string.refresh)) }, onClick = { menuOpen = false; vm.refresh() })
                 (s.source as? ListSource.Folder)?.let { src ->
                     DropdownMenuItem(
-                        text = { Text(if (s.isFavorite) "Sık kullanılanlardan çıkar" else "Sık kullanılanlara ekle") },
+                        text = { Text(if (s.isFavorite) str(R.string.fav_remove) else str(R.string.fav_add)) },
                         onClick = { menuOpen = false; vm.toggleFavorite(src.dir) },
                     )
                 }
@@ -294,12 +297,12 @@ private fun Controls(s: FileListUiState, vm: FileListViewModel) {
     val frame = MaterialTheme.colorScheme.outlineVariant
     Row(Modifier.fillMaxWidth().padding(horizontal = 20.dp, vertical = 8.dp), verticalAlignment = Alignment.CenterVertically) {
         Row(Modifier.clip(MaterialTheme.shapes.small).border(1.dp, frame, MaterialTheme.shapes.small)) {
-            ModeButton(Icons.AutoMirrored.Rounded.ViewList, "Liste", s.viewMode == ViewMode.LIST) { vm.setViewMode(ViewMode.LIST) }
-            ModeButton(Icons.Rounded.GridView, "Izgara", s.viewMode == ViewMode.GRID) { vm.setViewMode(ViewMode.GRID) }
-            ModeButton(Icons.Rounded.PhotoLibrary, "Galeri", s.viewMode == ViewMode.GALLERY) { vm.setViewMode(ViewMode.GALLERY) }
+            ModeButton(Icons.AutoMirrored.Rounded.ViewList, str(R.string.view_list), s.viewMode == ViewMode.LIST) { vm.setViewMode(ViewMode.LIST) }
+            ModeButton(Icons.Rounded.GridView, str(R.string.view_grid), s.viewMode == ViewMode.GRID) { vm.setViewMode(ViewMode.GRID) }
+            ModeButton(Icons.Rounded.PhotoLibrary, str(R.string.view_gallery), s.viewMode == ViewMode.GALLERY) { vm.setViewMode(ViewMode.GALLERY) }
         }
         Spacer(Modifier.weight(1f))
-        Text("${s.items.size} öğe", style = MetaText.small, color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.padding(end = 12.dp))
+        Text(plural(R.plurals.item_count, s.items.size, s.items.size), style = MetaText.small, color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.padding(end = 12.dp))
         if (s.source is ListSource.Folder) {
             Row(Modifier.clip(MaterialTheme.shapes.small).border(1.dp, frame, MaterialTheme.shapes.small), verticalAlignment = Alignment.CenterVertically) {
                 Box {
@@ -318,7 +321,7 @@ private fun Controls(s: FileListUiState, vm: FileListViewModel) {
                 IconButton(onClick = { vm.setSort(s.sort.copy(ascending = !s.sort.ascending)) }, modifier = Modifier.size(40.dp)) {
                     Icon(
                         if (s.sort.ascending) Icons.Rounded.ArrowUpward else Icons.Rounded.ArrowDownward,
-                        if (s.sort.ascending) "Artan" else "Azalan",
+                        if (s.sort.ascending) str(R.string.sort_asc) else str(R.string.sort_desc),
                         Modifier.size(18.dp),
                     )
                 }

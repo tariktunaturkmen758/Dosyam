@@ -1,5 +1,7 @@
 package com.dosyam.app.ui.files
 
+import com.dosyam.app.R
+import com.dosyam.app.core.i18n.str
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -26,7 +28,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 
-/** "Diğer" menüsündeki eylemler; null olanlar gösterilmez. */
+/** str(R.string.more) menüsündeki eylemler; null olanlar gösterilmez. */
 data class MoreActions(
     val share: (() -> Unit)?,
     val rename: (() -> Unit)?,
@@ -37,7 +39,7 @@ data class MoreActions(
     val vault: (() -> Unit)? = null,
 )
 
-/** Seçim modunda üst çubuk: sayı, hepsini seç, kopyala, taşı, sil ve "Diğer". */
+/** Seçim modunda üst çubuk: sayı, hepsini seç, kopyala, taşı, sil ve str(R.string.more). */
 @Composable
 fun SelectionBar(
     count: Int,
@@ -50,23 +52,23 @@ fun SelectionBar(
 ) {
     var open by remember { mutableStateOf(false) }
     Row(Modifier.fillMaxWidth().padding(horizontal = 4.dp, vertical = 8.dp), verticalAlignment = Alignment.CenterVertically) {
-        IconButton(onClick = onClose) { Icon(Icons.Rounded.Close, "Seçimi kapat") }
-        Text("$count seçili", style = MaterialTheme.typography.titleLarge, modifier = Modifier.weight(1f))
-        IconButton(onClick = onSelectAll) { Icon(Icons.Rounded.SelectAll, "Hepsini seç") }
-        IconButton(onClick = onCopy) { Icon(Icons.Rounded.ContentCopy, "Kopyala") }
-        IconButton(onClick = onCut) { Icon(Icons.Rounded.ContentCut, "Taşı") }
-        IconButton(onClick = onDelete) { Icon(Icons.Rounded.Delete, "Sil") }
+        IconButton(onClick = onClose) { Icon(Icons.Rounded.Close, str(R.string.close_selection)) }
+        Text(str(R.string.selected_count, count), style = MaterialTheme.typography.titleLarge, modifier = Modifier.weight(1f))
+        IconButton(onClick = onSelectAll) { Icon(Icons.Rounded.SelectAll, str(R.string.select_all)) }
+        IconButton(onClick = onCopy) { Icon(Icons.Rounded.ContentCopy, str(R.string.copy)) }
+        IconButton(onClick = onCut) { Icon(Icons.Rounded.ContentCut, str(R.string.move)) }
+        IconButton(onClick = onDelete) { Icon(Icons.Rounded.Delete, str(R.string.delete)) }
         Box {
-            IconButton(onClick = { open = true }) { Icon(Icons.Rounded.MoreVert, "Diğer") }
+            IconButton(onClick = { open = true }) { Icon(Icons.Rounded.MoreVert, str(R.string.more)) }
             DropdownMenu(open, onDismissRequest = { open = false }) {
                 val entries = listOf(
-                    "Paylaş" to more.share,
-                    "Yeniden adlandır" to more.rename,
-                    "ZIP olarak sıkıştır" to more.compress,
-                    "Ayrıntılar" to more.details,
-                    "Birlikte aç" to more.openWith,
-                    "Sık kullanılanlara ekle/çıkar" to more.favorite,
-                    "Kasaya taşı" to more.vault,
+                    str(R.string.share) to more.share,
+                    str(R.string.rename) to more.rename,
+                    str(R.string.compress_zip) to more.compress,
+                    str(R.string.details) to more.details,
+                    str(R.string.open_with) to more.openWith,
+                    str(R.string.fav_toggle) to more.favorite,
+                    str(R.string.move_to_vault) to more.vault,
                 )
                 for ((label, action) in entries) {
                     if (action != null) DropdownMenuItem(text = { Text(label) }, onClick = { open = false; action() })

@@ -1,5 +1,6 @@
 package com.dosyam.app.service
 
+import com.dosyam.app.core.i18n.str
 import android.app.Notification
 import android.app.NotificationChannel
 import android.app.NotificationManager
@@ -31,7 +32,7 @@ class FileOperationService : Service() {
     override fun onCreate() {
         super.onCreate()
         nm = getSystemService(NotificationManager::class.java)
-        nm.createNotificationChannel(NotificationChannel(CHANNEL, "Dosya işlemleri", NotificationManager.IMPORTANCE_LOW))
+        nm.createNotificationChannel(NotificationChannel(CHANNEL, str(R.string.notif_channel_ops), NotificationManager.IMPORTANCE_LOW))
         scope.launch {
             queue.state.collect { state ->
                 when (state) {
@@ -61,7 +62,7 @@ class FileOperationService : Service() {
             queue.cancelCurrent()
         } else {
             ensureForeground()
-            // Kısa bir işlem servis ayağa kalkmadan bitmiş olabilir: o durumda "Hazırlanıyor…" bildirimi takılı kalmasın.
+            // Kısa bir işlem servis ayağa kalkmadan bitmiş olabilir: o durumda str(R.string.op_preparing) bildirimi takılı kalmasın.
             if (queue.state.value !is OpState.Running) finish()
         }
         return START_NOT_STICKY
@@ -75,7 +76,7 @@ class FileOperationService : Service() {
 
     private fun ensureForeground() {
         if (isForeground) return
-        startForeground(PROGRESS_ID, build("Hazırlanıyor…", null, ongoing = true), ServiceInfo.FOREGROUND_SERVICE_TYPE_DATA_SYNC)
+        startForeground(PROGRESS_ID, build(str(R.string.op_preparing), null, ongoing = true), ServiceInfo.FOREGROUND_SERVICE_TYPE_DATA_SYNC)
         isForeground = true
         running = true
     }
@@ -114,7 +115,7 @@ class FileOperationService : Service() {
                 this, 1, Intent(this, FileOperationService::class.java).setAction(ACTION_CANCEL),
                 PendingIntent.FLAG_IMMUTABLE,
             )
-            b.addAction(Notification.Action.Builder(null, "İptal", cancel).build())
+            b.addAction(Notification.Action.Builder(null, str(R.string.cancel), cancel).build())
         } else {
             b.setAutoCancel(true)
         }

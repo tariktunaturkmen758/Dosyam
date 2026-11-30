@@ -1,5 +1,7 @@
 package com.dosyam.app.ui.theme
 
+import com.dosyam.app.R
+import com.dosyam.app.core.i18n.str
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
@@ -115,7 +117,7 @@ fun FolderGlyph(modifier: Modifier = Modifier) =
 fun ScreenHeader(title: String, onBack: (() -> Unit)?, modifier: Modifier = Modifier, subtitle: String? = null, actions: @Composable RowScope.() -> Unit = {}) {
     Row(modifier.fillMaxWidth().padding(start = if (onBack == null) 20.dp else 4.dp, end = 4.dp, top = 8.dp, bottom = 8.dp), verticalAlignment = Alignment.CenterVertically) {
         if (onBack != null) {
-            IconButton(onClick = onBack) { Icon(Icons.AutoMirrored.Rounded.ArrowBack, "Geri") }
+            IconButton(onClick = onBack) { Icon(Icons.AutoMirrored.Rounded.ArrowBack, str(R.string.back)) }
             Spacer(Modifier.width(4.dp))
         }
         Column(Modifier.weight(1f)) {

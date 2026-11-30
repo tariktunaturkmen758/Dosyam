@@ -1,5 +1,7 @@
 package com.dosyam.app.docs
 
+import com.dosyam.app.R
+import com.dosyam.app.core.i18n.str
 import android.content.ActivityNotFoundException
 import android.content.ComponentName
 import android.content.Context
@@ -62,6 +64,10 @@ import java.io.File
 
 /** PDF, Word, Excel, PowerPoint ve metin dosyalarını uygulama içinde gösterir. */
 class DocumentViewerActivity : ComponentActivity() {
+    override fun attachBaseContext(newBase: android.content.Context) {
+        super.attachBaseContext(com.dosyam.app.core.i18n.AppLanguage.wrap(newBase))
+    }
+
     override fun onCreate(savedInstanceState: Bundle?) {
         enableEdgeToEdge()
         super.onCreate(savedInstanceState)
@@ -70,7 +76,7 @@ class DocumentViewerActivity : ComponentActivity() {
             DosyamTheme(ThemeMode.DARK) {
                 if (source == null) {
                     Box(Modifier.fillMaxSize().background(MaterialTheme.colorScheme.background), contentAlignment = Alignment.Center) {
-                        Text("Belge bulunamadı")
+                        Text(str(R.string.doc_not_found))
                     }
                 } else {
                     DocumentScreen(source, onBack = ::finish, onShare = { share(source) }, onOpenWith = { openWith(source) })
@@ -108,7 +114,7 @@ class DocumentViewerActivity : ComponentActivity() {
         Intent.createChooser(
             Intent(Intent.ACTION_VIEW).setDataAndType(uriOf(source), source.mime ?: contentResolver.getType(uriOf(source)) ?: "*/*")
                 .addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION),
-            "Birlikte aç",
+            str(R.string.open_with),
         ).putExtra(Intent.EXTRA_EXCLUDE_COMPONENTS, arrayOf(ComponentName(this, ALIAS))), // kendimizi önermeyelim
     )
 
@@ -116,19 +122,19 @@ class DocumentViewerActivity : ComponentActivity() {
         Intent.createChooser(
             Intent(Intent.ACTION_SEND).putExtra(Intent.EXTRA_STREAM, uriOf(source)).setType(contentResolver.getType(uriOf(source)) ?: "*/*")
                 .addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION),
-            "Paylaş",
+            str(R.string.share),
         ),
     )
 
     private fun start(intent: Intent) = try {
         startActivity(intent)
     } catch (e: ActivityNotFoundException) {
-        Toast.makeText(this, "Bu belgeyi açabilecek uygulama yok", Toast.LENGTH_SHORT).show()
+        Toast.makeText(this, str(R.string.no_app_for_doc), Toast.LENGTH_SHORT).show()
     }
 
     companion object {
         private const val EXTRA_FILE = "file"
-        /** Manifest'teki dışa açık takma ad (dış uygulamaların "Birlikte aç" girişi). */
+        /** Manifest'teki dışa açık takma ad (dış uygulamaların str(R.string.open_with) girişi). */
         private const val ALIAS = "com.dosyam.app.docs.BelgeAc"
 
         fun intent(context: Context, file: File): Intent =
@@ -143,8 +149,8 @@ private fun DocumentScreen(source: DocumentSource, onBack: () -> Unit, onShare: 
     var error by remember {
         mutableStateOf(
             when {
-                type == null -> "Bu belge türü uygulama içinde açılamıyor"
-                office && (source.size ?: 0) > OFFICE_SIZE_LIMIT -> "Bu belge uygulama içinde açmak için çok büyük"
+                type == null -> str(R.string.doc_type_unsupported)
+                office && (source.size ?: 0) > OFFICE_SIZE_LIMIT -> str(R.string.doc_too_big)
                 else -> null
             },
         )
@@ -154,7 +160,7 @@ private fun DocumentScreen(source: DocumentSource, onBack: () -> Unit, onShare: 
         // Kütüphane hiç yanıt vermezse sonsuza dek "hazırlanıyor" kalmasın.
         LaunchedEffect(Unit) {
             delay(60_000)
-            if (loading && error == null) error = "Belge hazırlanamadı (çok büyük ya da desteklenmeyen içerik)"
+            if (loading && error == null) error = str(R.string.doc_prepare_failed)
         }
     }
     var pageCount by remember { mutableIntStateOf(0) }
@@ -166,7 +172,7 @@ private fun DocumentScreen(source: DocumentSource, onBack: () -> Unit, onShare: 
 
     Column(Modifier.fillMaxSize().background(MaterialTheme.colorScheme.background).safeDrawingPadding()) {
         Row(Modifier.fillMaxWidth().padding(horizontal = 4.dp, vertical = 4.dp), verticalAlignment = Alignment.CenterVertically) {
-            IconButton(onClick = onBack) { Icon(Icons.AutoMirrored.Rounded.ArrowBack, "Geri") }
+            IconButton(onClick = onBack) { Icon(Icons.AutoMirrored.Rounded.ArrowBack, str(R.string.back)) }
             Column(Modifier.weight(1f)) {
                 Text(source.name, style = MaterialTheme.typography.titleMedium, maxLines = 1, overflow = TextOverflow.MiddleEllipsis)
                 if (type == DocType.PDF && pageCount > 0) {
@@ -177,9 +183,9 @@ private fun DocumentScreen(source: DocumentSource, onBack: () -> Unit, onShare: 
                     )
                 }
             }
-            if (type == DocType.PDF && pageCount > 1) TextButton(onClick = { goToPage = true }) { Text("Sayfaya git") }
-            IconButton(onClick = onShare) { Icon(Icons.Rounded.Share, "Paylaş") }
-            IconButton(onClick = onOpenWith) { Icon(Icons.AutoMirrored.Rounded.OpenInNew, "Birlikte aç") }
+            if (type == DocType.PDF && pageCount > 1) TextButton(onClick = { goToPage = true }) { Text(str(R.string.go_to_page)) }
+            IconButton(onClick = onShare) { Icon(Icons.Rounded.Share, str(R.string.share)) }
+            IconButton(onClick = onOpenWith) { Icon(Icons.AutoMirrored.Rounded.OpenInNew, str(R.string.open_with)) }
         }
         Box(Modifier.weight(1f).fillMaxWidth()) {
             val message = error
@@ -197,7 +203,7 @@ private fun DocumentScreen(source: DocumentSource, onBack: () -> Unit, onShare: 
                         } catch (e: CancellationException) {
                             throw e
                         } catch (e: Exception) {
-                            error = if (e is SecurityException) "Bu belgeye erişim izni yok" else "Dosya okunamadı"
+                            error = if (e is SecurityException) str(R.string.doc_no_access) else str(R.string.file_unreadable)
                             null
                         }
                     }
@@ -206,23 +212,23 @@ private fun DocumentScreen(source: DocumentSource, onBack: () -> Unit, onShare: 
                 type != null -> OfficeViewer(
                     source, type,
                     onReady = { loading = false },
-                    onError = { if (error == null) error = "Bu belge uygulama içinde açılamadı" },
+                    onError = { if (error == null) error = str(R.string.doc_open_in_app_failed) },
                     modifier = Modifier.fillMaxSize(),
                 )
             }
             if (loading && error == null && type != DocType.TEXT) {
                 Column(Modifier.align(Alignment.Center), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(12.dp)) {
                     CircularProgressIndicator()
-                    Text("Belge hazırlanıyor…", color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    Text(str(R.string.doc_preparing), color = MaterialTheme.colorScheme.onSurfaceVariant)
                 }
             }
         }
     }
 
     if (goToPage) {
-        NameDialog("Sayfaya git", "", "Git", onConfirm = { text ->
+        NameDialog(str(R.string.go_to_page), "", str(R.string.go), onConfirm = { text ->
             val n = text.trim().toIntOrNull()
-            if (n == null || n < 1 || n > pageCount) "1 ile $pageCount arasında bir sayı girin"
+            if (n == null || n < 1 || n > pageCount) str(R.string.page_range_hint, pageCount)
             else { scope.launch { listState.scrollToItem(n - 1) }; null }
         }) { goToPage = false }
     }
@@ -232,6 +238,6 @@ private fun DocumentScreen(source: DocumentSource, onBack: () -> Unit, onShare: 
 private fun ErrorBox(message: String, onOpenWith: () -> Unit) {
     Column(Modifier.fillMaxSize().padding(32.dp), verticalArrangement = Arrangement.spacedBy(16.dp, Alignment.CenterVertically), horizontalAlignment = Alignment.CenterHorizontally) {
         Text(message, style = MaterialTheme.typography.titleMedium, textAlign = TextAlign.Center)
-        Button(shape = androidx.compose.material3.MaterialTheme.shapes.small, onClick = onOpenWith) { Text("Başka uygulamayla aç") }
+        Button(shape = androidx.compose.material3.MaterialTheme.shapes.small, onClick = onOpenWith) { Text(str(R.string.open_in_other_app)) }
     }
 }

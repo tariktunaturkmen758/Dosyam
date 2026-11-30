@@ -1,5 +1,7 @@
 package com.dosyam.app.ui.files
 
+import com.dosyam.app.R
+import com.dosyam.app.core.i18n.str
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -58,7 +60,7 @@ private fun Running(state: OpState.Running, onCancel: () -> Unit) {
     val p = state.progress
     Row(verticalAlignment = Alignment.CenterVertically) {
         Text(state.op.title(), style = MaterialTheme.typography.titleMedium, modifier = Modifier.weight(1f))
-        TextButton(onClick = onCancel) { Text("İptal") }
+        TextButton(onClick = onCancel) { Text(str(R.string.cancel)) }
     }
     if (p.currentName.isNotEmpty()) {
         Text(p.currentName, style = com.dosyam.app.ui.theme.MetaText.small, maxLines = 1, overflow = TextOverflow.MiddleEllipsis,
@@ -85,8 +87,8 @@ private fun Finished(state: OpState.Finished, onDismiss: () -> Unit) {
     }
     Row(verticalAlignment = Alignment.CenterVertically) {
         Text(state.result.summary(state.op), style = MaterialTheme.typography.titleMedium, modifier = Modifier.weight(1f))
-        if (failures.isNotEmpty()) TextButton(onClick = { showDetails = !showDetails }) { Text("Ayrıntılar") }
-        TextButton(onClick = onDismiss) { Text("Tamam") }
+        if (failures.isNotEmpty()) TextButton(onClick = { showDetails = !showDetails }) { Text(str(R.string.details)) }
+        TextButton(onClick = onDismiss) { Text(str(R.string.ok)) }
     }
     if (showDetails) {
         Spacer(Modifier.padding(2.dp))

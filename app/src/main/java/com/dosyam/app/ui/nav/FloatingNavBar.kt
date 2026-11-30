@@ -1,5 +1,7 @@
 package com.dosyam.app.ui.nav
 
+import com.dosyam.app.R
+import com.dosyam.app.core.i18n.str
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -41,9 +43,9 @@ fun bottomContentPadding(): Dp = BottomBarSpace + WindowInsets.navigationBars.as
 private data class Tab(val screen: Screen, val label: String, val icon: ImageVector)
 
 private val tabs = listOf(
-    Tab(Screen.Home, "Ana sayfa", Icons.Rounded.Home),
-    Tab(Screen.Browse(), "Gözat", Icons.Rounded.Folder),
-    Tab(Screen.Search, "Ara", Icons.Rounded.Search),
+    Tab(Screen.Home, str(R.string.nav_home), Icons.Rounded.Home),
+    Tab(Screen.Browse(), str(R.string.nav_browse), Icons.Rounded.Folder),
+    Tab(Screen.Search, str(R.string.ks_ara), Icons.Rounded.Search),
 )
 
 /** Düz alt çubuk: üstte ince çizgi, etkin sekme mavi; sistem gezinme çubuğunun altına kadar uzanır. */

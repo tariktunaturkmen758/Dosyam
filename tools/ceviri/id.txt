@@ -1,0 +1,513 @@
+ks_depolama|Pembersihan penyimpanan
+ks_ara|Cari
+ks_cop|Sampah
+ks_kasa|Brankas
+bos_alan|%1$s kosong
+dolu_alan|%1$s dari %2$s terpakai
+widget_temizle|Bersihkan
+widget_aciklama|Pemakaian penyimpanan dan pembersihan sekali ketuk
+tanitim_atla|Lewati
+tanitim_ileri|Berikutnya
+izin_ver|Izinkan
+tanitim_hosgeldin|Selamat datang di Dosyam
+tanitim_hosgeldin_metin|Pengelola file sederhana tanpa iklan. Tanpa izin internet: file Anda tidak pernah keluar dari ponsel.
+tanitim_neler|Apa yang bisa Anda lakukan?
+tanitim_temizlik|Pembersihan penyimpanan
+tanitim_temizlik_metin|Temukan foto dan video duplikat, foto beruntun yang mirip, dan file besar.
+tanitim_kasa|Brankas
+tanitim_kasa_metin|Enkripsi file pribadi dan buka dengan sidik jari.
+tanitim_oynatici|Pemutar dan penampil
+tanitim_oynatici_metin|Video, musik, foto, PDF, dan dokumen Office terbuka langsung di dalam aplikasi.
+tanitim_pdf|Alat PDF
+tanitim_pdf_metin|Gabungkan, pisahkan, susun ulang halaman, ubah menjadi gambar.
+tanitim_izin|Perlu satu izin
+tanitim_izin_metin|Untuk menampilkan dan mengelola file Anda, Android memerlukan izin "Akses semua file". Di layar berikutnya, cari Dosyam, aktifkan izinnya, lalu kembali.
+op_copying|Menyalin
+op_moving|Memindahkan
+op_trashing|Memindahkan ke sampah
+op_deleting|Menghapus
+op_restoring|Memulihkan
+op_emptying_trash|Mengosongkan sampah
+op_compressing|Mengompres
+op_extracting|Mengekstrak
+op_to_vault|Memindahkan ke brankas
+op_from_vault|Mengeluarkan dari brankas
+op_cancelled|Operasi dibatalkan
+op_preparing|Menyiapkan…
+op_percent|%1$d%%
+op_time_left|%1$s lagi
+op_with_errors|%1$s, %2$s
+op_errors#other|%d error
+op_done_copy#other|%d item disalin
+op_done_move#other|%d item dipindahkan
+op_done_trash#other|%d item dipindahkan ke sampah
+op_done_delete#other|%d item dihapus
+op_done_restore#other|%d item dipulihkan
+op_done_purge#other|%d item dihapus permanen
+op_done_compress#other|%d item dikompres
+op_done_extract#other|%d item diekstrak
+op_done_to_vault#other|%d item dipindahkan ke brankas
+op_done_from_vault#other|%d item dikeluarkan dari brankas
+time_sec|%1$d dtk
+time_min_sec|%1$d mnt %2$02d dtk
+time_hour_min|%1$d jam %2$02d mnt
+audio_fallback_title|Audio
+share|Bagikan
+apk_install_permission|Izinkan Dosyam memasang APK
+open_with|Buka dengan
+no_app_to_open|Tidak ada aplikasi yang bisa membuka file ini
+err_source_missing|Sumber tidak ditemukan
+err_copy_into_self|Folder tidak bisa disalin ke dalam dirinya sendiri
+err_unknown|Error tidak diketahui
+err_no_access|Akses ditolak
+err_mkdir|Tidak dapat membuat folder: %1$s
+err_read_dir|Tidak dapat membaca folder: %1$s
+err_bad_target_path|Tujuan tidak valid: %1$s
+err_copy_incomplete|Salinan tidak lengkap: %1$s
+err_write_target|Tidak dapat menulis ke tujuan: %1$s
+err_delete_src_dir|Tidak dapat menghapus folder sumber: %1$s
+err_delete_src|Tidak dapat menghapus sumber: %1$s
+err_no_space|Ruang kosong tidak cukup (perlu %1$s, kosong %2$s)
+err_unexpected|Error tak terduga: %1$s
+err_delete|Tidak dapat menghapus: %1$s
+err_bad_target|Tujuan tidak valid
+err_vault_unavailable|Brankas tidak tersedia
+err_file_missing|File tidak ditemukan: %1$s
+err_to_trash|Tidak dapat memindahkan ke sampah: %1$s
+err_bad_location|Lokasi tidak valid: %1$s
+err_restore|Tidak dapat memulihkan: %1$s
+err_trash_dir|Tidak dapat membuat folder sampah
+err_bad_source|Sumber tidak valid: %1$s
+pdf_err_merge_two|Pilih setidaknya dua PDF untuk digabung
+pdf_err_one_page|Pilih setidaknya satu halaman
+pdf_err_one_image|Pilih setidaknya satu gambar
+pdf_err_encrypted_name|PDF terenkripsi tidak didukung: %1$s
+pdf_err_encrypted|PDF terenkripsi tidak didukung
+pdf_err_read|Tidak dapat membaca PDF: %1$s
+err_target_exists|File tujuan sudah ada: %1$s
+err_read_image|Tidak dapat membaca gambar: %1$s
+internal_storage|Penyimpanan internal
+bio_unavailable|Sidik jari tidak tersedia: %1$s
+bio_enable|Aktifkan sidik jari
+bio_no_record|Data sidik jari tidak ditemukan, buka dengan PIN
+bio_changed|Sidik jari telah berubah. Buka dengan PIN, lalu aktifkan sidik jari lagi.
+vault_unlock|Buka brankas
+bio_use_pin|Gunakan PIN
+bio_failed|Autentikasi gagal
+vault_err_exists|Brankas sudah disiapkan
+vault_err_verify|Tidak dapat memverifikasi salinan terenkripsi: %1$s
+vault_err_delete_original|Tidak dapat menghapus file asli: %1$s
+vault_err_decrypt|Tidak dapat mendekripsi: %1$s
+vault_err_dir|Tidak dapat membuat folder brankas
+vault_err_write_header|Tidak dapat menyimpan info brankas
+vault_err_header|Info brankas rusak
+notif_channel_ops|Operasi file
+cancel|Batal
+cat_images|Gambar
+cat_videos|Video
+cat_audio|Audio
+cat_documents|Dokumen
+cat_pdfs|PDF
+cat_apks|APK
+cat_archives|Arsip
+conflict_title|Sudah ada item dengan nama ini
+conflict_text|"%1$s" sudah ada di tujuan.
+apply_to_all|Terapkan ke semua
+skip|Lewati
+keep_both|Simpan keduanya
+replace|Ganti
+confirm_trash_title|Pindahkan ke sampah?
+confirm_delete_title|Hapus permanen?
+confirm_trash_text#other|%1$s item akan dipindahkan ke sampah. Anda bisa memulihkannya dalam 30 hari.
+confirm_delete_text#other|%1$s item akan dihapus permanen. Tindakan ini tidak bisa dibatalkan.
+delete_permanently|Hapus permanen
+move_to_trash|Pindahkan ke sampah
+delete|Hapus
+prop_location|Lokasi
+prop_size|Ukuran
+calculating|Menghitung…
+prop_modified|Diubah
+prop_type|Jenis
+folder|Folder
+unknown|Tidak diketahui
+ok|OK
+folder_size_detail|%1$s, %2$s file, %3$s folder
+extract_text|Arsip akan diekstrak ke folder baru bernama "%1$s".
+extract|Ekstrak
+sort_name|Nama
+sort_date|Tanggal
+folder_empty|Folder ini kosong
+no_files_here|Tidak ada file di sini
+new_folder|Folder baru
+rename|Ganti nama
+save|Simpan
+create|Buat
+compress_zip|Kompres sebagai ZIP
+archive_default_name|Arsip
+compress|Kompres
+back|Kembali
+storage_volume|Unit penyimpanan
+more|Lainnya
+hide_hidden|Sembunyikan file tersembunyi
+show_hidden|Tampilkan file tersembunyi
+refresh|Muat ulang
+fav_remove|Hapus dari favorit
+fav_add|Tambahkan ke favorit
+view_list|Daftar
+view_grid|Kisi
+view_gallery|Galeri
+sort_asc|Naik
+sort_desc|Turun
+item_count#other|%1$s item
+name_empty|Nama tidak boleh kosong
+name_slash|Nama tidak boleh berisi '/'
+name_reserved|Nama ini tidak bisa dipakai
+name_too_long|Nama terlalu panjang
+name_taken|Sudah ada item dengan nama ini
+pin_wrong|PIN salah
+invalid_location|Lokasi tidak valid
+rename_failed|Tidak dapat mengganti nama
+mkdir_not_here|Folder tidak bisa dibuat di sini
+mkdir_failed|Tidak dapat membuat folder
+folder_unreadable|Folder ini tidak bisa dibuka
+all_files|Semua file
+selected|Dipilih
+details|Detail
+paste_go_to_target|Buka folder tujuan
+paste_here|Tempel di sini
+close_selection|Tutup pilihan
+selected_count|%1$s dipilih
+select_all|Pilih semua
+copy|Salin
+move|Pindahkan
+fav_toggle|Tambahkan ke / hapus dari favorit
+move_to_vault|Pindahkan ke brankas
+settings|Setelan
+downloads|Unduhan
+pdf_tools|Alat PDF
+secret_vault|Brankas pribadi
+trash|Sampah
+recently_added|Baru ditambahkan
+search_files|Cari file
+system_and_other|Sistem dan lainnya
+analyze|Analisis
+battery_hint_title|Tips untuk operasi panjang
+open_settings|Buka setelan
+later|Nanti
+nav_home|Beranda
+nav_browse|Jelajahi
+search_hint|Cari file dan folder
+clear|Hapus
+no_results|Tidak ada hasil
+open_location|Buka lokasi
+empty_trash|Kosongkan sampah
+restore|Pulihkan
+trash_empty|Sampah kosong
+empty_trash_title|Kosongkan sampah?
+empty_action|Kosongkan
+battery_hint_text|Agar penyalinan panjang tidak terputus, atur baterai Dosyam ke "Tanpa batasan": Info aplikasi → Penghemat baterai → Tanpa batasan.
+paste_will_move#other|%1$d item akan dipindahkan
+paste_will_copy#other|%1$d item akan disalin
+trash_deleted_today|Dihapus hari ini
+trash_purge_soon|akan segera dihapus permanen
+trash_deleted_days_ago#other|Dihapus %1$d hari lalu
+trash_purge_in_days#other|akan dihapus permanen dalam %1$d hari
+sec_duplicates|File duplikat
+sec_shots|Foto mirip
+sec_large|File besar
+sec_apks|File instalasi APK
+sec_empty_dirs|Folder kosong
+cat_folders|Folder
+cat_other|File lainnya
+trash_empty_short|kosong
+trash_size_detail|%1$s, terhapus otomatis setelah 30 hari
+wiped_groups_warning#other|Di %1$d grup semua salinan dipilih: tidak akan ada salinan file ini yang tersisa.
+group_similar_photos#other|%1$d foto duplikat (nama/ukuran berbeda)
+group_similar_videos#other|%1$d video duplikat (nama/ukuran berbeda)
+storage|Penyimpanan
+scanning_files|memindai, %1$s file
+files_scanned#other|%1$s file dipindai
+rescan|Pindai lagi
+of_total_used|  / %1$s terpakai
+system_and_apps|Sistem dan aplikasi
+cleanup|Pembersihan
+comparing_contents|membandingkan isi, %1$s%%
+no_duplicates|tidak ditemukan duplikat
+groups_reclaimable#other|%1$s grup, %2$s bisa dibebaskan
+shots_searching|dicari bersama duplikat
+no_shots|tidak ada foto beruntun yang mirip
+no_large_files|tidak ada file di atas 25 MB
+files_with_size#other|%1$s file, %2$s
+none|tidak ada
+folder_count#other|%1$s folder
+select_none|Tidak ada
+select_suggested|Disarankan
+select_all_short|Semua
+group_shots#other|%1$s foto mirip
+group_copies#other|%1$s salinan, %2$s
+all_selected_caps|SEMUA DIPILIH
+wiped_groups_short#other|%1$s | semua salinan dipilih di %2$s grup
+delete_n_items#other|Hapus %1$s item?
+empty_dirs_delete_note|Folder kosong dihapus permanen; isinya tidak ada file.
+size_delete_permanent|%1$s akan dihapus permanen. Tindakan ini tidak bisa dibatalkan.
+size_to_trash|%1$s akan dipindahkan ke sampah; Anda bisa memulihkannya dalam 30 hari.
+will_keep_suffix|  simpan
+close|Tutup
+will_delete|Hapus
+will_keep|Simpan
+theme|Tema
+theme_dark|Gelap
+theme_light|Terang
+theme_system|Sistem
+app_icon|Ikon aplikasi
+app_icon_note|Ikon di layar utama berubah dalam beberapa detik. Warna aksen mengikuti ikon; Anda juga bisa memilihnya di bawah.
+accent_color|Warna aksen
+default_view|Tampilan bawaan
+default_sort|Urutan bawaan
+files_section|File
+show_hidden_note|File dan folder yang namanya diawali titik
+use_trash|Gunakan sampah saat menghapus
+use_trash_note|Item yang dihapus bisa dipulihkan selama 30 hari
+video_section|Video
+autoplay_next|Putar video berikutnya setelah selesai
+autoplay_next_note|Video berikutnya di folder diputar otomatis
+battery|Baterai
+battery_unrestrict|Hapus batasan baterai
+battery_unrestrict_note|Agar penyalinan panjang tidak terputus: Info aplikasi → Penghemat baterai → Tanpa batasan
+about|Tentang
+about_text|Dosyam %1$s. Tanpa iklan, tanpa izin internet.
+icon_navy|Biru dongker
+icon_sunset|Senja
+icon_forest|Hutan
+icon_night|Malam
+icon_amber|Amber
+accent_blue|Biru
+accent_coral|Koral
+accent_green|Hijau
+accent_orange|Oranye
+accent_amber|Amber
+accent_wallpaper|Dari wallpaper (warna ponsel Anda)
+play_video|Putar video
+unmute|Bunyikan
+mute|Bisukan
+edit|Edit
+now_playing|Sedang diputar
+previous|Sebelumnya
+pause|Jeda
+play|Putar
+next|Berikutnya
+up_next|Berikutnya (%1$s)
+pdf_manage_pages|Kelola halaman
+pdf_split|Pisahkan PDF
+pdf_open_failed|PDF ini tidak bisa dibuka (mungkin terenkripsi atau rusak).
+page_n|Halaman %1$s
+move_earlier|Pindah ke depan
+rotate|Putar
+delete_page|Hapus halaman
+move_later|Pindah ke belakang
+pdf_pages_original_kept#other|%1$s halaman; file asli tidak berubah
+pdf_pages_hint|Susun ulang, putar, atau hapus halaman
+pdf_save_new|Simpan PDF baru
+pdf_each_page|Setiap halaman terpisah
+select_pages|Pilih halaman
+pdf_from_n_pages#other|Buat PDF dari %1$s halaman
+clear_selection|Hapus pilihan
+pdf_name|Nama PDF
+pdf_default_images|Gambar
+pdf_merged_name|Nama PDF gabungan
+pdf_merged_file|%1$s (gabungan).pdf
+scan_name|Nama pindaian
+scan_default|Pindaian
+pdf_new_name|Nama PDF baru
+pdf_edited_file|%1$s (diedit).pdf
+pdf_saving|Menyimpan PDF
+pdf_saved|PDF yang diedit disimpan
+pdf_split_file|%1$s (%2$s halaman).pdf
+pdf_splitting|Memisahkan halaman
+pdf_split_done|Halaman yang dipilih menjadi PDF baru
+pdf_tools_note|Semuanya berjalan di ponsel Anda; file Anda tidak pernah dikirim ke mana pun
+pdf_create_convert|Buat dan konversi
+pdf_edit_manage|Edit dan kelola
+pdf_tools_footer|Menggabungkan, memisahkan, dan mengedit halaman tidak mengubah halaman menjadi gambar: teks tetap bisa dipilih. File asli tidak pernah ditimpa; hasilnya selalu file baru.
+pick_images_in_order|Pilih gambar sesuai urutan halaman
+pick_pdfs_in_order|Pilih PDF sesuai urutan penggabungan
+pick_one_pdf|Pilih satu PDF
+no_images|Tidak ada gambar
+no_pdfs|Tidak ada PDF
+continue_|Lanjutkan
+pdf_scan|Pindai ke PDF
+scan_hint|Letakkan kertas di permukaan datar dan penuhi bingkai
+page_count#other|%1$s halaman
+scan_first_page|Foto halaman pertama
+remove_page|Hapus halaman
+document_mode|Mode dokumen
+document_mode_note|Hitam putih, kontras tinggi
+take_photo|Ambil foto
+add_page|Tambah halaman
+make_pdf|Buat PDF
+no_camera_app|Tidak ada aplikasi kamera di ponsel ini.
+ready|Selesai
+files_saved_to_folder#other|%1$s file disimpan ke folder "%2$s".
+files_created#other|%1$s file dibuat.
+open_folder|Buka folder
+open|Buka
+op_failed|Operasi gagal: %1$s
+pdf_creating|Membuat PDF
+pdf_created|PDF dibuat
+pdf_merging|Menggabungkan PDF
+pdf_merged|PDF digabungkan
+pdf_splitting_all|Memisahkan PDF
+pdf_split_all_done|Setiap halaman disimpan sebagai PDF terpisah
+pdf_pages_folder|Halaman %1$s
+pdf_rendering|Mengubah halaman menjadi gambar
+pdf_rendered|Halaman disimpan sebagai gambar
+pdf_images_folder|Gambar %1$s
+vault_setup|Siapkan brankas
+vault_setup_text|File yang Anda pindahkan ke brankas dienkripsi; file tidak muncul di galeri atau aplikasi lain. Tidak bisa dibuka bahkan dari komputer.
+vault_pin_hint|PIN atau sandi (minimal %1$s karakter)
+repeat_pin|Ulangi
+vault_pin_warning|Penting: jika Anda lupa PIN, file di brankas tidak bisa dipulihkan dengan cara apa pun. Agar lebih aman, pilih sandi lebih dari 6 karakter.
+vault_locked|Brankas terkunci
+vault_enter_pin|Masukkan PIN untuk membuka.
+unlock_fingerprint|Buka dengan sidik jari
+lock|Kunci
+change_pin|Ganti PIN
+bio_disable|Nonaktifkan sidik jari
+bio_enable_unlock|Aktifkan buka dengan sidik jari
+move_out_of_vault|Keluarkan dari brankas
+vault_empty|Brankas kosong.\n\nUntuk menambahkan file, pilih file di Jelajahi, lalu ⋮ → Pindahkan ke brankas.
+vault_delete_title#other|Hapus permanen %1$s file?
+vault_delete_text|File yang dihapus dari brankas tidak masuk ke sampah dan tidak bisa dipulihkan. Untuk menyimpan file, gunakan "Keluarkan dari brankas" terlebih dahulu.
+cancel_vazgec|Batal
+new_pin|PIN baru
+vault_not_setup|Brankas belum disiapkan. Buka Beranda → Brankas pribadi, pilih PIN, lalu siapkan.
+vault_pin|PIN brankas
+vault_move_text#other|%1$s item akan dienkripsi dan dipindahkan ke brankas; item akan dihapus dari lokasi aslinya.
+pin_too_short|PIN minimal %1$s karakter
+pin_mismatch|Kedua PIN tidak sama
+bio_wrong_vault|Data sidik jari bukan milik brankas ini, buka dengan PIN
+pin_change_failed|Tidak dapat mengganti PIN: %1$s
+items_not_deleted#other|%1$s item tidak bisa dihapus
+open_failed|Tidak dapat membuka
+pdf_from_images|Gambar ke PDF
+pdf_to_images|PDF ke gambar
+pdf_merge|Gabungkan PDF
+pdf_old_page|(sebelumnya %1$d)
+filter_none|Tidak ada
+filter_mono|Hitam putih
+filter_sepia|Sepia
+filter_vivid|Cerah
+filter_warm|Hangat
+filter_cool|Sejuk
+filter_fade|Pudar
+filter_vintage|Vintage
+filter_drama|Drama
+tool_crop|Pangkas
+tool_adjust|Sesuaikan
+tool_filter|Filter
+tool_draw|Gambar
+tool_text|Teks
+adj_brightness|Kecerahan
+adj_contrast|Kontras
+adj_saturation|Saturasi
+adj_warmth|Kehangatan
+fit_fit|Pas
+fit_fill|Penuh
+fit_zoom|Perbesar
+indicator_brightness|Kecerahan %1$d%%
+indicator_volume|Volume %1$d%%
+doc_open_failed|Tidak dapat membuka dokumen
+doc_not_found|Dokumen tidak ditemukan
+no_app_for_doc|Tidak ada aplikasi yang bisa membuka dokumen ini
+doc_type_unsupported|Jenis dokumen ini tidak bisa dibuka di aplikasi
+doc_too_big|Dokumen ini terlalu besar untuk dibuka di aplikasi
+doc_prepare_failed|Tidak dapat menyiapkan dokumen (terlalu besar atau isi tidak didukung)
+go_to_page|Buka halaman
+doc_no_access|Tidak ada izin untuk mengakses dokumen ini
+file_unreadable|Tidak dapat membaca file
+doc_open_in_app_failed|Dokumen ini tidak bisa dibuka di aplikasi
+doc_preparing|Menyiapkan dokumen…
+go|Buka
+page_range_hint|Masukkan angka antara 1 dan %1$s
+open_in_other_app|Buka di aplikasi lain
+blocked|Diblokir
+doc_too_complex|Dokumen terlalu besar atau rumit
+pdf_closed|PDF ditutup
+doc_no_access_reopen|Tidak ada izin untuk mengakses dokumen ini; buka lagi dari aplikasi yang mengirimnya
+pdf_encrypted|PDF ini terenkripsi; tidak bisa dibuka di aplikasi
+pdf_damaged|PDF ini tidak bisa dibuka (file mungkin rusak)
+page_render_failed|Tidak dapat menampilkan halaman %1$s
+text_truncated|File terlalu besar: menampilkan 5 MB pertama
+not_found|Tidak ada yang ditemukan
+no_folder|Tidak ada folder
+save_failed|Tidak dapat menyimpan
+saved_as|Disimpan: %1$s
+undo|Urungkan
+redo|Ulangi
+image_open_failed|Gambar ini tidak bisa dibuka
+original|Asli
+thickness|Ketebalan
+add_text|Tambah teks
+add|Tambah
+type_something|Ketik sesuatu
+save_photo_how|Bagaimana foto yang diedit disimpan?
+overwrite_note|Jika ditimpa, foto asli dipindahkan ke sampah.
+save_as_copy|Simpan sebagai salinan
+overwrite|Timpa
+unsaved_title|Perubahan belum disimpan
+unsaved_text|Jika keluar, hasil edit Anda akan hilang.
+leave|Keluar
+crop_free|Bebas
+rotate_left|Putar ke kiri
+rotate_right|Putar ke kanan
+mirror|Cerminkan
+delete_text|Hapus teks
+text_tap_hint|Ketuk teks untuk memindahkan atau mengubahnya
+image_open_failed_short|Tidak dapat membuka gambar
+video_open_failed|Tidak dapat membuka video
+clips_duration#other|%1$s klip, %2$s
+video_save_failed|Tidak dapat menyimpan video
+clip_n|Klip %1$s
+move_left|Geser ke kiri
+move_right|Geser ke kanan
+remove|Hapus
+duration_selected|%1$s dipilih
+video_unmute|Bunyikan video
+video_mute|Bisukan video
+add_music|Tambah musik
+remove_music|Hapus musik
+speed|Kecepatan
+pick_music|Pilih musik
+add_clip|Tambah klip
+clip_add_failed|Video ini tidak bisa ditambahkan
+video_saving|Menyimpan video
+seek_back_10_short|−10 dtk
+seek_fwd_10_short|+10 dtk
+speed_2x|Kecepatan 2×
+unlock|Buka kunci
+resume_from|Lanjutkan dari %1$s
+start_over|Mulai dari awal
+next_video|Video berikutnya
+previous_video|Video sebelumnya
+seek_back_10|Mundur 10 detik
+seek_fwd_10|Maju 10 detik
+subs_and_audio|Subtitel dan audio
+pip|Gambar dalam gambar
+playback_speed|Kecepatan putar
+subtitles|Subtitel
+off|Nonaktif
+no_subtitles|Video ini tidak punya subtitel
+folder_subtitles|Subtitel lain di folder
+subtitle_size|Ukuran subtitel
+size_small|Kecil
+size_normal|Normal
+size_large|Besar
+size_xlarge|Sangat besar
+audio_track|Trek audio
+video_cant_play|Video ini tidak bisa diputar
+video_format_unsupported|Format video ini tidak didukung
+track_n|Trek %1$s
+play_v|Putar
+language|Bahasa
+language_system|Bahasa ponsel
+language_note|Berlaku untuk seluruh aplikasi. Di Android 13 dan yang lebih baru, Anda juga bisa mengubahnya di setelan aplikasi ponsel.

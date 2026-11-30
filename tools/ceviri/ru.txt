@@ -1,0 +1,627 @@
+ks_depolama|Очистка памяти
+ks_ara|Поиск
+ks_cop|Корзина
+ks_kasa|Сейф
+bos_alan|Свободно %1$s
+dolu_alan|Занято %1$s из %2$s
+widget_temizle|Очистить
+widget_aciklama|Заполненность памяти и очистка одним касанием
+tanitim_atla|Пропустить
+tanitim_ileri|Далее
+izin_ver|Разрешить
+tanitim_hosgeldin|Добро пожаловать в Dosyam
+tanitim_hosgeldin_metin|Простой файловый менеджер без рекламы. Нет доступа к интернету: ваши файлы никогда не покидают телефон.
+tanitim_neler|Что можно делать?
+tanitim_temizlik|Очистка памяти
+tanitim_temizlik_metin|Находите дубликаты фото и видео, похожие серийные снимки и большие файлы.
+tanitim_kasa|Сейф
+tanitim_kasa_metin|Шифруйте личные файлы и открывайте их отпечатком пальца.
+tanitim_oynatici|Плеер и просмотр
+tanitim_oynatici_metin|Видео, музыка, фото, PDF и документы Office открываются прямо в приложении.
+tanitim_pdf|Инструменты PDF
+tanitim_pdf_metin|Объединяйте, разделяйте, меняйте порядок страниц, превращайте в изображения.
+tanitim_izin|Нужно одно разрешение
+tanitim_izin_metin|Чтобы показывать файлы и управлять ими, Android требует разрешение «Доступ ко всем файлам». На следующем экране найдите Dosyam, включите разрешение и вернитесь.
+op_copying|Копирование
+op_moving|Перемещение
+op_trashing|Перемещение в корзину
+op_deleting|Удаление
+op_restoring|Восстановление
+op_emptying_trash|Очистка корзины
+op_compressing|Сжатие
+op_extracting|Распаковка
+op_to_vault|Перемещение в сейф
+op_from_vault|Извлечение из сейфа
+op_cancelled|Операция отменена
+op_preparing|Подготовка…
+op_percent|%1$d%%
+op_time_left|осталось %1$s
+op_with_errors|%1$s, %2$s
+op_errors#one|%d ошибка
+op_errors#few|%d ошибки
+op_errors#many|%d ошибок
+op_errors#other|%d ошибки
+op_done_copy#one|Скопирован %d объект
+op_done_copy#few|Скопировано %d объекта
+op_done_copy#many|Скопировано %d объектов
+op_done_copy#other|Скопировано %d объекта
+op_done_move#one|Перемещён %d объект
+op_done_move#few|Перемещено %d объекта
+op_done_move#many|Перемещено %d объектов
+op_done_move#other|Перемещено %d объекта
+op_done_trash#one|%d объект перемещён в корзину
+op_done_trash#few|%d объекта перемещено в корзину
+op_done_trash#many|%d объектов перемещено в корзину
+op_done_trash#other|%d объекта перемещено в корзину
+op_done_delete#one|Удалён %d объект
+op_done_delete#few|Удалено %d объекта
+op_done_delete#many|Удалено %d объектов
+op_done_delete#other|Удалено %d объекта
+op_done_restore#one|Восстановлен %d объект
+op_done_restore#few|Восстановлено %d объекта
+op_done_restore#many|Восстановлено %d объектов
+op_done_restore#other|Восстановлено %d объекта
+op_done_purge#one|%d объект удалён навсегда
+op_done_purge#few|%d объекта удалено навсегда
+op_done_purge#many|%d объектов удалено навсегда
+op_done_purge#other|%d объекта удалено навсегда
+op_done_compress#one|Сжат %d объект
+op_done_compress#few|Сжато %d объекта
+op_done_compress#many|Сжато %d объектов
+op_done_compress#other|Сжато %d объекта
+op_done_extract#one|Распакован %d объект
+op_done_extract#few|Распаковано %d объекта
+op_done_extract#many|Распаковано %d объектов
+op_done_extract#other|Распаковано %d объекта
+op_done_to_vault#one|%d объект перемещён в сейф
+op_done_to_vault#few|%d объекта перемещено в сейф
+op_done_to_vault#many|%d объектов перемещено в сейф
+op_done_to_vault#other|%d объекта перемещено в сейф
+op_done_from_vault#one|%d объект извлечён из сейфа
+op_done_from_vault#few|%d объекта извлечено из сейфа
+op_done_from_vault#many|%d объектов извлечено из сейфа
+op_done_from_vault#other|%d объекта извлечено из сейфа
+time_sec|%1$d с
+time_min_sec|%1$d мин %2$02d с
+time_hour_min|%1$d ч %2$02d мин
+audio_fallback_title|Аудио
+share|Поделиться
+apk_install_permission|Разрешите Dosyam устанавливать APK
+open_with|Открыть с помощью
+no_app_to_open|Нет приложения, которое может открыть этот файл
+err_source_missing|Источник не найден
+err_copy_into_self|Нельзя скопировать папку внутрь самой себя
+err_unknown|Неизвестная ошибка
+err_no_access|Доступ запрещён
+err_mkdir|Не удалось создать папку: %1$s
+err_read_dir|Не удалось прочитать папку: %1$s
+err_bad_target_path|Недопустимое место назначения: %1$s
+err_copy_incomplete|Копия неполная: %1$s
+err_write_target|Не удалось записать в место назначения: %1$s
+err_delete_src_dir|Не удалось удалить исходную папку: %1$s
+err_delete_src|Не удалось удалить источник: %1$s
+err_no_space|Недостаточно места (нужно %1$s, свободно %2$s)
+err_unexpected|Непредвиденная ошибка: %1$s
+err_delete|Не удалось удалить: %1$s
+err_bad_target|Недопустимое место назначения
+err_vault_unavailable|Сейф недоступен
+err_file_missing|Файл не найден: %1$s
+err_to_trash|Не удалось переместить в корзину: %1$s
+err_bad_location|Недопустимое расположение: %1$s
+err_restore|Не удалось восстановить: %1$s
+err_trash_dir|Не удалось создать папку корзины
+err_bad_source|Недопустимый источник: %1$s
+pdf_err_merge_two|Выберите хотя бы два PDF для объединения
+pdf_err_one_page|Выберите хотя бы одну страницу
+pdf_err_one_image|Выберите хотя бы одно изображение
+pdf_err_encrypted_name|Зашифрованные PDF не поддерживаются: %1$s
+pdf_err_encrypted|Зашифрованные PDF не поддерживаются
+pdf_err_read|Не удалось прочитать PDF: %1$s
+err_target_exists|Файл назначения уже существует: %1$s
+err_read_image|Не удалось прочитать изображение: %1$s
+internal_storage|Внутренняя память
+bio_unavailable|Отпечаток пальца недоступен: %1$s
+bio_enable|Включить отпечаток пальца
+bio_no_record|Запись отпечатка не найдена, разблокируйте PIN-кодом
+bio_changed|Отпечатки изменились. Разблокируйте PIN-кодом, затем снова включите отпечаток.
+vault_unlock|Открыть сейф
+bio_use_pin|Использовать PIN-код
+bio_failed|Ошибка проверки
+vault_err_exists|Сейф уже настроен
+vault_err_verify|Не удалось проверить зашифрованную копию: %1$s
+vault_err_delete_original|Не удалось удалить исходный файл: %1$s
+vault_err_decrypt|Не удалось расшифровать: %1$s
+vault_err_dir|Не удалось создать папку сейфа
+vault_err_write_header|Не удалось сохранить данные сейфа
+vault_err_header|Данные сейфа повреждены
+notif_channel_ops|Операции с файлами
+cancel|Отмена
+cat_images|Изображения
+cat_videos|Видео
+cat_audio|Аудио
+cat_documents|Документы
+cat_pdfs|PDF
+cat_apks|APK
+cat_archives|Архивы
+conflict_title|Объект с таким именем уже есть
+conflict_text|«%1$s» уже есть в месте назначения.
+apply_to_all|Применить ко всем
+skip|Пропустить
+keep_both|Оставить оба
+replace|Заменить
+confirm_trash_title|Переместить в корзину?
+confirm_delete_title|Удалить навсегда?
+confirm_trash_text#one|%1$s объект будет перемещён в корзину. Его можно восстановить в течение 30 дней.
+confirm_trash_text#few|%1$s объекта будут перемещены в корзину. Их можно восстановить в течение 30 дней.
+confirm_trash_text#many|%1$s объектов будут перемещены в корзину. Их можно восстановить в течение 30 дней.
+confirm_trash_text#other|%1$s объекта будут перемещены в корзину. Их можно восстановить в течение 30 дней.
+confirm_delete_text#one|%1$s объект будет удалён навсегда. Это действие нельзя отменить.
+confirm_delete_text#few|%1$s объекта будут удалены навсегда. Это действие нельзя отменить.
+confirm_delete_text#many|%1$s объектов будут удалены навсегда. Это действие нельзя отменить.
+confirm_delete_text#other|%1$s объекта будут удалены навсегда. Это действие нельзя отменить.
+delete_permanently|Удалить навсегда
+move_to_trash|В корзину
+delete|Удалить
+prop_location|Расположение
+prop_size|Размер
+calculating|Вычисление…
+prop_modified|Изменён
+prop_type|Тип
+folder|Папка
+unknown|Неизвестно
+ok|ОК
+folder_size_detail|%1$s, файлов: %2$s, папок: %3$s
+extract_text|Архив будет распакован в новую папку «%1$s».
+extract|Распаковать
+sort_name|Имя
+sort_date|Дата
+folder_empty|Эта папка пуста
+no_files_here|Здесь нет файлов
+new_folder|Новая папка
+rename|Переименовать
+save|Сохранить
+create|Создать
+compress_zip|Сжать в ZIP
+archive_default_name|Архив
+compress|Сжать
+back|Назад
+storage_volume|Хранилище
+more|Ещё
+hide_hidden|Не показывать скрытые файлы
+show_hidden|Показывать скрытые файлы
+refresh|Обновить
+fav_remove|Удалить из избранного
+fav_add|Добавить в избранное
+view_list|Список
+view_grid|Сетка
+view_gallery|Галерея
+sort_asc|По возрастанию
+sort_desc|По убыванию
+item_count#one|%1$s объект
+item_count#few|%1$s объекта
+item_count#many|%1$s объектов
+item_count#other|%1$s объекта
+name_empty|Имя не может быть пустым
+name_slash|Имя не может содержать «/»
+name_reserved|Это имя использовать нельзя
+name_too_long|Слишком длинное имя
+name_taken|Объект с таким именем уже существует
+pin_wrong|Неверный PIN-код
+invalid_location|Недопустимое расположение
+rename_failed|Не удалось переименовать
+mkdir_not_here|Здесь нельзя создавать папки
+mkdir_failed|Не удалось создать папку
+folder_unreadable|Эту папку нельзя открыть
+all_files|Все файлы
+selected|Выбрано
+details|Свойства
+paste_go_to_target|Перейдите в папку назначения
+paste_here|Вставить сюда
+close_selection|Закрыть выбор
+selected_count|Выбрано: %1$s
+select_all|Выбрать все
+copy|Копировать
+move|Переместить
+fav_toggle|Добавить в избранное или удалить из него
+move_to_vault|В сейф
+settings|Настройки
+downloads|Загрузки
+pdf_tools|Инструменты PDF
+secret_vault|Личный сейф
+trash|Корзина
+recently_added|Недавно добавленные
+search_files|Поиск файлов
+system_and_other|Система и прочее
+analyze|Анализ
+battery_hint_title|Совет для долгих операций
+open_settings|Открыть настройки
+later|Позже
+nav_home|Главная
+nav_browse|Обзор
+search_hint|Поиск файлов и папок
+clear|Очистить
+no_results|Ничего не найдено
+open_location|Открыть расположение
+empty_trash|Очистить корзину
+restore|Восстановить
+trash_empty|Корзина пуста
+empty_trash_title|Очистить корзину?
+empty_action|Очистить
+battery_hint_text|Чтобы долгое копирование не прерывалось, установите для Dosyam режим батареи «Нет ограничений»: О приложении → Экономия заряда → Нет ограничений.
+paste_will_move#one|Будет перемещён %1$d объект
+paste_will_move#few|Будет перемещено %1$d объекта
+paste_will_move#many|Будет перемещено %1$d объектов
+paste_will_move#other|Будет перемещено %1$d объекта
+paste_will_copy#one|Будет скопирован %1$d объект
+paste_will_copy#few|Будет скопировано %1$d объекта
+paste_will_copy#many|Будет скопировано %1$d объектов
+paste_will_copy#other|Будет скопировано %1$d объекта
+trash_deleted_today|Удалено сегодня
+trash_purge_soon|скоро будет удалено навсегда
+trash_deleted_days_ago#one|Удалено %1$d день назад
+trash_deleted_days_ago#few|Удалено %1$d дня назад
+trash_deleted_days_ago#many|Удалено %1$d дней назад
+trash_deleted_days_ago#other|Удалено %1$d дня назад
+trash_purge_in_days#one|будет удалено навсегда через %1$d день
+trash_purge_in_days#few|будет удалено навсегда через %1$d дня
+trash_purge_in_days#many|будет удалено навсегда через %1$d дней
+trash_purge_in_days#other|будет удалено навсегда через %1$d дня
+sec_duplicates|Дубликаты файлов
+sec_shots|Похожие снимки
+sec_large|Большие файлы
+sec_apks|Установочные файлы APK
+sec_empty_dirs|Пустые папки
+cat_folders|Папки
+cat_other|Прочие файлы
+trash_empty_short|пусто
+trash_size_detail|%1$s, удаляется автоматически через 30 дней
+wiped_groups_warning#one|В %1$d группе выбраны все копии: от этих файлов не останется ни одной копии.
+wiped_groups_warning#few|В %1$d группах выбраны все копии: от этих файлов не останется ни одной копии.
+wiped_groups_warning#many|В %1$d группах выбраны все копии: от этих файлов не останется ни одной копии.
+wiped_groups_warning#other|В %1$d группах выбраны все копии: от этих файлов не останется ни одной копии.
+group_similar_photos#one|%1$d дубликат фото (разные имена/размеры)
+group_similar_photos#few|%1$d дубликата фото (разные имена/размеры)
+group_similar_photos#many|%1$d дубликатов фото (разные имена/размеры)
+group_similar_photos#other|%1$d дубликата фото (разные имена/размеры)
+group_similar_videos#one|%1$d дубликат видео (разные имена/размеры)
+group_similar_videos#few|%1$d дубликата видео (разные имена/размеры)
+group_similar_videos#many|%1$d дубликатов видео (разные имена/размеры)
+group_similar_videos#other|%1$d дубликата видео (разные имена/размеры)
+storage|Память
+scanning_files|сканирование, файлов: %1$s
+files_scanned#one|Просканирован %1$s файл
+files_scanned#few|Просканировано %1$s файла
+files_scanned#many|Просканировано %1$s файлов
+files_scanned#other|Просканировано %1$s файла
+rescan|Сканировать снова
+of_total_used|  / %1$s занято
+system_and_apps|Система и приложения
+cleanup|Очистка
+comparing_contents|сравнение содержимого, %1$s%%
+no_duplicates|дубликаты не найдены
+groups_reclaimable#one|%1$s группа, можно освободить %2$s
+groups_reclaimable#few|%1$s группы, можно освободить %2$s
+groups_reclaimable#many|%1$s групп, можно освободить %2$s
+groups_reclaimable#other|%1$s группы, можно освободить %2$s
+shots_searching|ищутся вместе с дубликатами
+no_shots|похожих серийных снимков нет
+no_large_files|нет файлов больше 25 МБ
+files_with_size#one|%1$s файл, %2$s
+files_with_size#few|%1$s файла, %2$s
+files_with_size#many|%1$s файлов, %2$s
+files_with_size#other|%1$s файла, %2$s
+none|нет
+folder_count#one|%1$s папка
+folder_count#few|%1$s папки
+folder_count#many|%1$s папок
+folder_count#other|%1$s папки
+select_none|Ничего
+select_suggested|Рекомендуемые
+select_all_short|Все
+group_shots#one|%1$s похожий снимок
+group_shots#few|%1$s похожих снимка
+group_shots#many|%1$s похожих снимков
+group_shots#other|%1$s похожих снимка
+group_copies#one|%1$s копия, %2$s
+group_copies#few|%1$s копии, %2$s
+group_copies#many|%1$s копий, %2$s
+group_copies#other|%1$s копии, %2$s
+all_selected_caps|ВСЕ ВЫБРАНЫ
+wiped_groups_short#one|%1$s | все копии выбраны в %2$s группе
+wiped_groups_short#few|%1$s | все копии выбраны в %2$s группах
+wiped_groups_short#many|%1$s | все копии выбраны в %2$s группах
+wiped_groups_short#other|%1$s | все копии выбраны в %2$s группах
+delete_n_items#one|Удалить %1$s объект?
+delete_n_items#few|Удалить %1$s объекта?
+delete_n_items#many|Удалить %1$s объектов?
+delete_n_items#other|Удалить %1$s объекта?
+empty_dirs_delete_note|Пустые папки удаляются навсегда; в них нет файлов.
+size_delete_permanent|%1$s будет удалено навсегда. Это действие нельзя отменить.
+size_to_trash|%1$s будет перемещено в корзину; восстановить можно в течение 30 дней.
+will_keep_suffix|  оставить
+close|Закрыть
+will_delete|Удалить
+will_keep|Оставить
+theme|Тема
+theme_dark|Тёмная
+theme_light|Светлая
+theme_system|Системная
+app_icon|Значок приложения
+app_icon_note|Значок на главном экране меняется через несколько секунд. Цвет акцента следует за значком; его также можно выбрать ниже.
+accent_color|Цвет акцента
+default_view|Вид по умолчанию
+default_sort|Сортировка по умолчанию
+files_section|Файлы
+show_hidden_note|Файлы и папки, имя которых начинается с точки
+use_trash|Удалять в корзину
+use_trash_note|Удалённое можно восстановить в течение 30 дней
+video_section|Видео
+autoplay_next|Воспроизводить следующее видео
+autoplay_next_note|Следующее видео в папке запускается автоматически
+battery|Батарея
+battery_unrestrict|Снять ограничение батареи
+battery_unrestrict_note|Чтобы долгое копирование не прерывалось: О приложении → Экономия заряда → Нет ограничений
+about|О приложении
+about_text|Dosyam %1$s. Без рекламы, без доступа к интернету.
+icon_navy|Тёмно-синий
+icon_sunset|Закат
+icon_forest|Лес
+icon_night|Ночь
+icon_amber|Янтарь
+accent_blue|Синий
+accent_coral|Коралловый
+accent_green|Зелёный
+accent_orange|Оранжевый
+accent_amber|Янтарный
+accent_wallpaper|Из обоев (цвета телефона)
+play_video|Воспроизвести видео
+unmute|Включить звук
+mute|Выключить звук
+edit|Изменить
+now_playing|Сейчас играет
+previous|Предыдущий
+pause|Пауза
+play|Воспроизвести
+next|Следующий
+up_next|Далее в очереди (%1$s)
+pdf_manage_pages|Управление страницами
+pdf_split|Разделить PDF
+pdf_open_failed|Не удалось открыть этот PDF (он может быть зашифрован или повреждён).
+page_n|Страница %1$s
+move_earlier|Переместить раньше
+rotate|Повернуть
+delete_page|Удалить страницу
+move_later|Переместить позже
+pdf_pages_original_kept#one|%1$s страница; исходный файл не меняется
+pdf_pages_original_kept#few|%1$s страницы; исходный файл не меняется
+pdf_pages_original_kept#many|%1$s страниц; исходный файл не меняется
+pdf_pages_original_kept#other|%1$s страницы; исходный файл не меняется
+pdf_pages_hint|Меняйте порядок, поворачивайте или удаляйте страницы
+pdf_save_new|Сохранить новый PDF
+pdf_each_page|Каждая страница отдельно
+select_pages|Выбрать страницы
+pdf_from_n_pages#one|Создать PDF из %1$s страницы
+pdf_from_n_pages#few|Создать PDF из %1$s страниц
+pdf_from_n_pages#many|Создать PDF из %1$s страниц
+pdf_from_n_pages#other|Создать PDF из %1$s страницы
+clear_selection|Снять выбор
+pdf_name|Имя PDF
+pdf_default_images|Изображения
+pdf_merged_name|Имя объединённого PDF
+pdf_merged_file|%1$s (объединённый).pdf
+scan_name|Имя скана
+scan_default|Скан
+pdf_new_name|Имя нового PDF
+pdf_edited_file|%1$s (изменённый).pdf
+pdf_saving|Сохранение PDF
+pdf_saved|Изменённый PDF сохранён
+pdf_split_file|%1$s (страниц: %2$s).pdf
+pdf_splitting|Разделение страниц
+pdf_split_done|Выбранные страницы стали новым PDF
+pdf_tools_note|Всё работает на телефоне; ваши файлы никуда не отправляются
+pdf_create_convert|Создание и преобразование
+pdf_edit_manage|Изменение и управление
+pdf_tools_footer|Объединение, разделение и правка страниц не превращают страницы в изображения: текст остаётся выделяемым. Исходный файл никогда не перезаписывается; результат всегда новый файл.
+pick_images_in_order|Выберите изображения в порядке страниц
+pick_pdfs_in_order|Выберите PDF в порядке объединения
+pick_one_pdf|Выберите PDF
+no_images|Изображения не найдены
+no_pdfs|PDF не найдены
+continue_|Продолжить
+pdf_scan|Сканировать в PDF
+scan_hint|Положите лист на ровную поверхность и заполните им кадр
+page_count#one|%1$s страница
+page_count#few|%1$s страницы
+page_count#many|%1$s страниц
+page_count#other|%1$s страницы
+scan_first_page|Снимите первую страницу
+remove_page|Убрать страницу
+document_mode|Режим документа
+document_mode_note|Чёрно-белый, высокий контраст
+take_photo|Снять
+add_page|Добавить страницу
+make_pdf|Создать PDF
+no_camera_app|На телефоне не найдено приложение камеры.
+ready|Готово
+files_saved_to_folder#one|%1$s файл сохранён в папку «%2$s».
+files_saved_to_folder#few|%1$s файла сохранено в папку «%2$s».
+files_saved_to_folder#many|%1$s файлов сохранено в папку «%2$s».
+files_saved_to_folder#other|%1$s файла сохранено в папку «%2$s».
+files_created#one|Создан %1$s файл.
+files_created#few|Создано %1$s файла.
+files_created#many|Создано %1$s файлов.
+files_created#other|Создано %1$s файла.
+open_folder|Открыть папку
+open|Открыть
+op_failed|Операция не удалась: %1$s
+pdf_creating|Создание PDF
+pdf_created|PDF создан
+pdf_merging|Объединение PDF
+pdf_merged|PDF объединены
+pdf_splitting_all|Разделение PDF
+pdf_split_all_done|Каждая страница сохранена отдельным PDF
+pdf_pages_folder|%1$s — страницы
+pdf_rendering|Преобразование страниц в изображения
+pdf_rendered|Страницы сохранены как изображения
+pdf_images_folder|%1$s — изображения
+vault_setup|Настроить сейф
+vault_setup_text|Файлы, перемещённые в сейф, шифруются; они не видны в галерее и других приложениях. Их нельзя открыть даже с компьютера.
+vault_pin_hint|PIN-код или пароль (не менее %1$s символов)
+repeat_pin|Повторите
+vault_pin_warning|Важно: если вы забудете PIN-код, файлы из сейфа восстановить будет невозможно. Для большей надёжности выберите пароль длиннее 6 символов.
+vault_locked|Сейф заблокирован
+vault_enter_pin|Введите PIN-код, чтобы открыть.
+unlock_fingerprint|Открыть отпечатком пальца
+lock|Заблокировать
+change_pin|Сменить PIN-код
+bio_disable|Отключить отпечаток пальца
+bio_enable_unlock|Включить разблокировку отпечатком
+move_out_of_vault|Извлечь из сейфа
+vault_empty|Сейф пуст.\n\nЧтобы добавить файлы, выберите их в «Обзоре», затем ⋮ → В сейф.
+vault_delete_title#one|Удалить навсегда %1$s файл?
+vault_delete_title#few|Удалить навсегда %1$s файла?
+vault_delete_title#many|Удалить навсегда %1$s файлов?
+vault_delete_title#other|Удалить навсегда %1$s файла?
+vault_delete_text|Файлы, удалённые из сейфа, не попадают в корзину и не восстанавливаются. Чтобы сохранить файл, сначала используйте «Извлечь из сейфа».
+cancel_vazgec|Отмена
+new_pin|Новый PIN-код
+vault_not_setup|Сейф ещё не настроен. Откройте Главная → Личный сейф, задайте PIN-код и настройте его.
+vault_pin|PIN-код сейфа
+vault_move_text#one|%1$s объект будет зашифрован и перемещён в сейф; из исходного места он будет удалён.
+vault_move_text#few|%1$s объекта будут зашифрованы и перемещены в сейф; из исходных мест они будут удалены.
+vault_move_text#many|%1$s объектов будут зашифрованы и перемещены в сейф; из исходных мест они будут удалены.
+vault_move_text#other|%1$s объекта будут зашифрованы и перемещены в сейф; из исходных мест они будут удалены.
+pin_too_short|PIN-код должен содержать не менее %1$s символов
+pin_mismatch|PIN-коды не совпадают
+bio_wrong_vault|Запись отпечатка не относится к этому сейфу, разблокируйте PIN-кодом
+pin_change_failed|Не удалось сменить PIN-код: %1$s
+items_not_deleted#one|Не удалось удалить %1$s объект
+items_not_deleted#few|Не удалось удалить %1$s объекта
+items_not_deleted#many|Не удалось удалить %1$s объектов
+items_not_deleted#other|Не удалось удалить %1$s объекта
+open_failed|Не удалось открыть
+pdf_from_images|Изображения в PDF
+pdf_to_images|PDF в изображения
+pdf_merge|Объединить PDF
+pdf_old_page|(была %1$d)
+filter_none|Нет
+filter_mono|Чёрно-белый
+filter_sepia|Сепия
+filter_vivid|Яркий
+filter_warm|Тёплый
+filter_cool|Холодный
+filter_fade|Выцветший
+filter_vintage|Винтаж
+filter_drama|Драма
+tool_crop|Обрезка
+tool_adjust|Настройка
+tool_filter|Фильтр
+tool_draw|Рисование
+tool_text|Текст
+adj_brightness|Яркость
+adj_contrast|Контраст
+adj_saturation|Насыщенность
+adj_warmth|Теплота
+fit_fit|Вписать
+fit_fill|Заполнить
+fit_zoom|Увеличить
+indicator_brightness|Яркость %1$d%%
+indicator_volume|Громкость %1$d%%
+doc_open_failed|Не удалось открыть документ
+doc_not_found|Документ не найден
+no_app_for_doc|Нет приложения, которое может открыть этот документ
+doc_type_unsupported|Этот тип документа нельзя открыть в приложении
+doc_too_big|Документ слишком большой для открытия в приложении
+doc_prepare_failed|Не удалось подготовить документ (слишком большой или неподдерживаемое содержимое)
+go_to_page|Перейти к странице
+doc_no_access|Нет доступа к этому документу
+file_unreadable|Не удалось прочитать файл
+doc_open_in_app_failed|Не удалось открыть этот документ в приложении
+doc_preparing|Подготовка документа…
+go|Перейти
+page_range_hint|Введите число от 1 до %1$s
+open_in_other_app|Открыть в другом приложении
+blocked|Заблокировано
+doc_too_complex|Документ слишком большой или сложный
+pdf_closed|PDF закрыт
+doc_no_access_reopen|Нет доступа к этому документу; откройте его снова из приложения, которое его отправило
+pdf_encrypted|Этот PDF зашифрован; его нельзя открыть в приложении
+pdf_damaged|Не удалось открыть этот PDF (файл может быть повреждён)
+page_render_failed|Не удалось отрисовать страницу %1$s
+text_truncated|Файл слишком большой: показаны первые 5 МБ
+not_found|Ничего не найдено
+no_folder|Нет папки
+save_failed|Не удалось сохранить
+saved_as|Сохранено: %1$s
+undo|Отменить
+redo|Повторить
+image_open_failed|Не удалось открыть это изображение
+original|Оригинал
+thickness|Толщина
+add_text|Добавить текст
+add|Добавить
+type_something|Введите текст
+save_photo_how|Как сохранить изменённое фото?
+overwrite_note|Если перезаписать, оригинал будет перемещён в корзину.
+save_as_copy|Сохранить как копию
+overwrite|Перезаписать
+unsaved_title|Изменения не сохранены
+unsaved_text|Если выйти, изменения будут потеряны.
+leave|Выйти
+crop_free|Свободно
+rotate_left|Повернуть влево
+rotate_right|Повернуть вправо
+mirror|Отразить
+delete_text|Удалить текст
+text_tap_hint|Коснитесь текста, чтобы переместить или изменить его
+image_open_failed_short|Не удалось открыть изображение
+video_open_failed|Не удалось открыть видео
+clips_duration#one|%1$s клип, %2$s
+clips_duration#few|%1$s клипа, %2$s
+clips_duration#many|%1$s клипов, %2$s
+clips_duration#other|%1$s клипа, %2$s
+video_save_failed|Не удалось сохранить видео
+clip_n|Клип %1$s
+move_left|Сдвинуть влево
+move_right|Сдвинуть вправо
+remove|Убрать
+duration_selected|Выбрано: %1$s
+video_unmute|Включить звук видео
+video_mute|Выключить звук видео
+add_music|Добавить музыку
+remove_music|Убрать музыку
+speed|Скорость
+pick_music|Выбрать музыку
+add_clip|Добавить клип
+clip_add_failed|Не удалось добавить это видео
+video_saving|Сохранение видео
+seek_back_10_short|−10 с
+seek_fwd_10_short|+10 с
+speed_2x|Скорость 2×
+unlock|Разблокировать
+resume_from|Продолжить с %1$s
+start_over|Начать сначала
+next_video|Следующее видео
+previous_video|Предыдущее видео
+seek_back_10|Назад на 10 секунд
+seek_fwd_10|Вперёд на 10 секунд
+subs_and_audio|Субтитры и звук
+pip|Картинка в картинке
+playback_speed|Скорость воспроизведения
+subtitles|Субтитры
+off|Выкл.
+no_subtitles|В этом видео нет субтитров
+folder_subtitles|Другие субтитры в папке
+subtitle_size|Размер субтитров
+size_small|Маленький
+size_normal|Обычный
+size_large|Большой
+size_xlarge|Очень большой
+audio_track|Звуковая дорожка
+video_cant_play|Это видео нельзя воспроизвести
+video_format_unsupported|Формат этого видео не поддерживается
+track_n|Дорожка %1$s
+play_v|Воспроизвести
+language|Язык
+language_system|Язык телефона
+language_note|Применяется ко всему приложению. На Android 13 и новее язык можно также изменить в настройках приложений телефона.

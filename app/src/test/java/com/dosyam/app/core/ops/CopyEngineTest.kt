@@ -12,6 +12,8 @@ import java.io.File
 import kotlin.random.Random
 
 class CopyEngineTest {
+    @get:org.junit.Rule val turkish = com.dosyam.app.TurkishStrings()
+
     @get:Rule val tmp = TemporaryFolder()
 
     private val engine = CopyEngine(ChannelCopier())

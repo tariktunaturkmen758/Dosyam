@@ -1,11 +1,13 @@
 package com.dosyam.app.core.util
 
+import com.dosyam.app.R
+import com.dosyam.app.core.i18n.str
 import java.time.Instant
 import java.time.ZoneId
 import java.time.format.DateTimeFormatter
+import java.time.format.FormatStyle
 import java.util.Locale
 
-private val TR = Locale.forLanguageTag("tr-TR")
 private val UNITS = arrayOf("B", "KB", "MB", "GB", "TB", "PB")
 
 fun formatSize(bytes: Long): String {
@@ -16,18 +18,17 @@ fun formatSize(bytes: Long): String {
         value /= 1024
         unit++
     }
-    return String.format(TR, "%.1f %s", value, UNITS[unit])
+    return String.format(Locale.getDefault(), "%.1f %s", value, UNITS[unit])
 }
 
 fun formatSpeed(bytesPerSecond: Double): String = formatSize(bytesPerSecond.toLong()) + "/s"
 
 fun formatEta(seconds: Long): String = when {
-    seconds < 60 -> "$seconds sn"
-    seconds < 3600 -> String.format(TR, "%d dk %02d sn", seconds / 60, seconds % 60)
-    else -> String.format(TR, "%d sa %02d dk", seconds / 3600, (seconds % 3600) / 60)
+    seconds < 60 -> str(R.string.time_sec, seconds)
+    seconds < 3600 -> str(R.string.time_min_sec, seconds / 60, seconds % 60)
+    else -> str(R.string.time_hour_min, seconds / 3600, (seconds % 3600) / 60)
 }
 
-private val DATE_FORMAT = DateTimeFormatter.ofPattern("dd.MM.yyyy HH:mm", TR)
-
-fun formatDate(epochMs: Long, zone: ZoneId = ZoneId.systemDefault()): String =
-    DATE_FORMAT.format(Instant.ofEpochMilli(epochMs).atZone(zone))
+/** Kısa tarih ve saat, dilin alışılmış biçiminde (tr: 30.11.2026 14:05, en: 11/30/26, 2:05 PM). */
+fun formatDate(epochMs: Long, zone: ZoneId = ZoneId.systemDefault(), locale: Locale = Locale.getDefault()): String =
+    DateTimeFormatter.ofLocalizedDateTime(FormatStyle.SHORT).withLocale(locale).format(Instant.ofEpochMilli(epochMs).atZone(zone))

@@ -1,5 +1,7 @@
 package com.dosyam.app
 
+import com.dosyam.app.R
+import com.dosyam.app.core.i18n.str
 import android.content.Intent
 import com.dosyam.app.core.model.FileKind
 import com.dosyam.app.launcher.Entry
@@ -27,6 +29,10 @@ import com.dosyam.app.ui.permission.PermissionScreen
 import com.dosyam.app.ui.theme.DosyamTheme
 
 class MainActivity : ComponentActivity() {
+    override fun attachBaseContext(newBase: android.content.Context) {
+        super.attachBaseContext(com.dosyam.app.core.i18n.AppLanguage.wrap(newBase))
+    }
+
     companion object {
         const val EXTRA_OPEN_MUSIC = "open_music"
     }
@@ -80,7 +86,7 @@ class MainActivity : ComponentActivity() {
             val p = buildPlaylist(file, siblings, FileKind.AUDIO)
             return Screen.MusicPlayer(p.items.map { Uri.fromFile(it).toString() }, p.items.map { it.nameWithoutExtension }, p.index)
         }
-        return Screen.MusicPlayer(listOf(uri.toString()), listOf(uri.lastPathSegment ?: "Ses"), 0)
+        return Screen.MusicPlayer(listOf(uri.toString()), listOf(uri.lastPathSegment ?: str(R.string.audio_fallback_title)), 0)
     }
 
     override fun onStart() {

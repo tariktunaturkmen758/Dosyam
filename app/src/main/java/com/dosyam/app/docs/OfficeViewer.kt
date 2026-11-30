@@ -1,5 +1,7 @@
 package com.dosyam.app.docs
 
+import com.dosyam.app.R
+import com.dosyam.app.core.i18n.str
 import android.annotation.SuppressLint
 import android.webkit.JavascriptInterface
 import android.webkit.RenderProcessGoneDetail
@@ -59,7 +61,7 @@ fun OfficeViewer(source: DocumentSource, type: DocType, onReady: () -> Unit, onE
                 webViewClient = object : WebViewClient() {
                     override fun shouldInterceptRequest(view: WebView, request: WebResourceRequest): WebResourceResponse =
                         loader.shouldInterceptRequest(request.url)
-                            ?: WebResourceResponse("text/plain", "utf-8", 403, "Engellendi", emptyMap(), ByteArrayInputStream(ByteArray(0)))
+                            ?: WebResourceResponse("text/plain", "utf-8", 403, str(R.string.blocked), emptyMap(), ByteArrayInputStream(ByteArray(0)))
 
                     override fun shouldOverrideUrlLoading(view: WebView, request: WebResourceRequest): Boolean = true
 
@@ -74,7 +76,7 @@ fun OfficeViewer(source: DocumentSource, type: DocType, onReady: () -> Unit, onE
                     // Varsayılan (false) davranış: WebView işleyicisi çökerse uygulama da kapanır. Bunun yerine hata göster;
                     // hata ekranına geçince WebView kaldırılıp yok edilir.
                     override fun onRenderProcessGone(view: WebView, detail: RenderProcessGoneDetail): Boolean {
-                        onError("Belge çok büyük ya da karmaşık")
+                        onError(str(R.string.doc_too_complex))
                         return true
                     }
                 }

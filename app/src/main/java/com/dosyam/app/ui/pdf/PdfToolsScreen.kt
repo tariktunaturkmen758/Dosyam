@@ -1,5 +1,8 @@
 package com.dosyam.app.ui.pdf
 
+import com.dosyam.app.core.i18n.str
+import com.dosyam.app.core.i18n.plural
+import com.dosyam.app.R
 import android.net.Uri
 import androidx.activity.compose.BackHandler
 import androidx.activity.compose.rememberLauncherForActivityResult
@@ -87,13 +90,16 @@ import com.dosyam.app.ui.theme.ScreenHeader
 import com.dosyam.app.ui.theme.SectionLabel
 import java.io.File
 
-private enum class Tool(val title: String, val icon: ImageVector, val color: Color) {
-    IMAGES("Resimden PDF'e", Icons.Rounded.PictureAsPdf, Color(0xFFE5483B)),
-    SCAN("PDF'e tara", Icons.Rounded.DocumentScanner, Color(0xFF16A37A)),
-    TO_IMAGES("PDF'den resme", Icons.Rounded.Image, Color(0xFF2F7BF6)),
-    MERGE("PDF birleştir", Icons.AutoMirrored.Rounded.CallMerge, Color(0xFFF08A24)),
-    SPLIT("PDF böl", Icons.AutoMirrored.Rounded.CallSplit, Color(0xFF16A3B8)),
-    PAGES("Sayfaları yönet", Icons.Rounded.ViewModule, Color(0xFF7C5CE0)),
+private enum class Tool(val titleRes: Int, val icon: ImageVector, val color: Color) {
+    IMAGES(R.string.pdf_from_images, Icons.Rounded.PictureAsPdf, Color(0xFFE5483B)),
+    SCAN(R.string.pdf_scan, Icons.Rounded.DocumentScanner, Color(0xFF16A37A)),
+    TO_IMAGES(R.string.pdf_to_images, Icons.Rounded.Image, Color(0xFF2F7BF6)),
+    MERGE(R.string.pdf_merge, Icons.AutoMirrored.Rounded.CallMerge, Color(0xFFF08A24)),
+    SPLIT(R.string.pdf_split, Icons.AutoMirrored.Rounded.CallSplit, Color(0xFF16A3B8)),
+    PAGES(R.string.pdf_manage_pages, Icons.Rounded.ViewModule, Color(0xFF7C5CE0)),
+    ;
+
+    val title: String get() = str(titleRes)
 }
 
 private sealed interface Step {
@@ -118,8 +124,8 @@ fun PdfToolsScreen(vm: PdfToolsViewModel, onBack: () -> Unit, openFile: (File) -
             Step.Menu -> Menu(onBack) { tool -> step = if (tool == Tool.SCAN) Step.Scan else Step.Pick(tool) }
             is Step.Pick -> Picker(vm, s.tool, onBack = { step = Step.Menu }) { files ->
                 when (s.tool) {
-                    Tool.IMAGES -> naming = Naming("PDF'in adı", vm.defaultName("Resimler")) { n -> vm.imagesToPdf(files, n, document = false); step = Step.Menu }
-                    Tool.MERGE -> naming = Naming("Birleşik PDF'in adı", "${files.first().nameWithoutExtension} (birleşik).pdf") { n -> vm.merge(files, n); step = Step.Menu }
+                    Tool.IMAGES -> naming = Naming(str(R.string.pdf_name), vm.defaultName(str(R.string.pdf_default_images))) { n -> vm.imagesToPdf(files, n, document = false); step = Step.Menu }
+                    Tool.MERGE -> naming = Naming(str(R.string.pdf_merged_name), str(R.string.pdf_merged_file, files.first().nameWithoutExtension)) { n -> vm.merge(files, n); step = Step.Menu }
                     Tool.TO_IMAGES -> { vm.toImages(files.first()); step = Step.Menu }
                     Tool.SPLIT -> step = Step.Pages(files.first(), PagesMode.SPLIT)
                     Tool.PAGES -> step = Step.Pages(files.first(), PagesMode.MANAGE)
@@ -127,7 +133,7 @@ fun PdfToolsScreen(vm: PdfToolsViewModel, onBack: () -> Unit, openFile: (File) -
                 }
             }
             Step.Scan -> Scan(onBack = { step = Step.Menu }) { pages, document ->
-                naming = Naming("Taramanın adı", vm.defaultName("Tarama")) { n -> vm.imagesToPdf(pages, n, document); step = Step.Menu }
+                naming = Naming(str(R.string.scan_name), vm.defaultName(str(R.string.scan_default))) { n -> vm.imagesToPdf(pages, n, document); step = Step.Menu }
             }
             is Step.Pages -> PdfPagesEditor(
                 s.file, s.mode,
@@ -135,9 +141,9 @@ fun PdfToolsScreen(vm: PdfToolsViewModel, onBack: () -> Unit, openFile: (File) -
                 onSave = { pages ->
                     val base = s.file.nameWithoutExtension
                     naming = if (s.mode == PagesMode.MANAGE) {
-                        Naming("Yeni PDF'in adı", "$base (düzenlenmiş).pdf") { n -> vm.rebuild(s.file, pages, n, "PDF kaydediliyor", "Düzenlenen PDF kaydedildi"); step = Step.Menu }
+                        Naming(str(R.string.pdf_new_name), str(R.string.pdf_edited_file, base)) { n -> vm.rebuild(s.file, pages, n, str(R.string.pdf_saving), str(R.string.pdf_saved)); step = Step.Menu }
                     } else {
-                        Naming("Yeni PDF'in adı", "$base (${pages.size} sayfa).pdf") { n -> vm.rebuild(s.file, pages, n, "Sayfalar ayrılıyor", "Seçilen sayfalar yeni PDF oldu"); step = Step.Menu }
+                        Naming(str(R.string.pdf_new_name), str(R.string.pdf_split_file, base, pages.size)) { n -> vm.rebuild(s.file, pages, n, str(R.string.pdf_splitting), str(R.string.pdf_split_done)); step = Step.Menu }
                     }
                 },
                 onSplitAll = { vm.splitAll(s.file); step = Step.Menu },
@@ -146,7 +152,7 @@ fun PdfToolsScreen(vm: PdfToolsViewModel, onBack: () -> Unit, openFile: (File) -
     }
 
     naming?.let { n ->
-        NameDialog(n.title, n.initial, "Oluştur", { name -> nameProblem(name) { false } ?: run { n.start(name); null } }) { naming = null }
+        NameDialog(n.title, n.initial, str(R.string.create), { name -> nameProblem(name) { false } ?: run { n.start(name); null } }) { naming = null }
     }
     result?.let { files -> ResultDialog(files, vm::dismissResult, openFile, openFolder) }
 }
@@ -154,14 +160,14 @@ fun PdfToolsScreen(vm: PdfToolsViewModel, onBack: () -> Unit, openFile: (File) -
 @Composable
 private fun Menu(onBack: () -> Unit, open: (Tool) -> Unit) {
     LazyColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(bottom = bottomContentPadding())) {
-        item { ScreenHeader("PDF araçları", onBack, subtitle = "Hepsi telefonda çalışır; dosyaların hiçbir yere gönderilmez") }
-        item { SectionLabel("Oluştur ve dönüştür") }
+        item { ScreenHeader(str(R.string.pdf_tools), onBack, subtitle = str(R.string.pdf_tools_note)) }
+        item { SectionLabel(str(R.string.pdf_create_convert)) }
         item { ToolGrid(listOf(Tool.IMAGES, Tool.SCAN, Tool.TO_IMAGES), open) }
-        item { Spacer(Modifier.height(8.dp)); SectionLabel("Düzenle ve yönet") }
+        item { Spacer(Modifier.height(8.dp)); SectionLabel(str(R.string.pdf_edit_manage)) }
         item { ToolGrid(listOf(Tool.MERGE, Tool.SPLIT, Tool.PAGES), open) }
         item {
             Text(
-                "Birleştirme, bölme ve sayfa düzenleme sayfaları resme çevirmez: yazılar seçilebilir kalır. Asıl dosyanın üzerine hiç yazılmaz, sonuç her zaman yeni bir dosyadır.",
+                str(R.string.pdf_tools_footer),
                 style = MetaText.small, color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.padding(20.dp),
             )
         }
@@ -195,9 +201,9 @@ private fun Picker(vm: PdfToolsViewModel, tool: Tool, onBack: () -> Unit, onDone
     val chosen = remember(tool) { mutableStateListOf<File>() }
     Column(Modifier.fillMaxSize()) {
         ScreenHeader(tool.title, onBack, subtitle = when {
-            images -> "Resimleri sayfa sırasıyla seç"
-            multi -> "PDF'leri birleşecekleri sırayla seç"
-            else -> "Bir PDF seç"
+            images -> str(R.string.pick_images_in_order)
+            multi -> str(R.string.pick_pdfs_in_order)
+            else -> str(R.string.pick_one_pdf)
         })
         Hairline()
         val list = items
@@ -205,7 +211,7 @@ private fun Picker(vm: PdfToolsViewModel, tool: Tool, onBack: () -> Unit, onDone
             when {
                 list == null -> Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) { CircularProgressIndicator() }
                 list.isEmpty() -> Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
-                    Text(if (images) "Resim bulunamadı" else "PDF bulunamadı", color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    Text(if (images) str(R.string.no_images) else str(R.string.no_pdfs), color = MaterialTheme.colorScheme.onSurfaceVariant)
                 }
                 images -> LazyVerticalGrid(GridCells.Adaptive(100.dp), contentPadding = PaddingValues(8.dp), horizontalArrangement = Arrangement.spacedBy(4.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
                     itemsIndexed(list, key = { _, it -> it.file.path }) { _, item ->
@@ -250,9 +256,9 @@ private fun Picker(vm: PdfToolsViewModel, tool: Tool, onBack: () -> Unit, onDone
                 Column(Modifier.navigationBarsPadding()) {
                     Hairline()
                     Row(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 10.dp), verticalAlignment = Alignment.CenterVertically) {
-                        Text("${chosen.size} seçili", style = MaterialTheme.typography.titleMedium, modifier = Modifier.weight(1f))
-                        if (chosen.isNotEmpty()) TextButton(onClick = { chosen.clear() }) { Text("Temizle") }
-                        Button(onClick = { onDone(chosen.toList()) }, enabled = chosen.size >= (if (images) 1 else 2)) { Text("Devam") }
+                        Text(str(R.string.selected_count, chosen.size), style = MaterialTheme.typography.titleMedium, modifier = Modifier.weight(1f))
+                        if (chosen.isNotEmpty()) TextButton(onClick = { chosen.clear() }) { Text(str(R.string.clear)) }
+                        Button(onClick = { onDone(chosen.toList()) }, enabled = chosen.size >= (if (images) 1 else 2)) { Text(str(R.string.continue_)) }
                     }
                 }
             }
@@ -296,7 +302,7 @@ private fun Scan(onBack: () -> Unit, onDone: (List<File>, Boolean) -> Unit) {
         }
     }
     Column(Modifier.fillMaxSize()) {
-        ScreenHeader("PDF'e tara", onBack, subtitle = if (pages.isEmpty()) "Kâğıdı düz bir yere koy, kadrajı doldurarak çek" else "${pages.size} sayfa")
+        ScreenHeader(str(R.string.pdf_scan), onBack, subtitle = if (pages.isEmpty()) str(R.string.scan_hint) else plural(R.plurals.page_count, pages.size, pages.size))
         Hairline()
         Box(Modifier.weight(1f)) {
             if (pages.isEmpty()) {
@@ -304,17 +310,17 @@ private fun Scan(onBack: () -> Unit, onDone: (List<File>, Boolean) -> Unit) {
                     Button(onClick = ::shoot) {
                         Icon(Icons.Rounded.AddAPhoto, null)
                         Spacer(Modifier.width(8.dp))
-                        Text("İlk sayfayı çek")
+                        Text(str(R.string.scan_first_page))
                     }
                 }
             } else {
                 LazyVerticalGrid(GridCells.Adaptive(110.dp), contentPadding = PaddingValues(12.dp), horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                     itemsIndexed(pages, key = { _, f -> f.path }) { i, f ->
                         Box(Modifier.aspectRatio(0.75f).clip(RoundedCornerShape(8.dp)).background(MaterialTheme.colorScheme.surfaceContainerHigh)) {
-                            AsyncImage(f, "Sayfa ${i + 1}", Modifier.fillMaxSize(), contentScale = ContentScale.Crop)
+                            AsyncImage(f, str(R.string.page_n, i + 1), Modifier.fillMaxSize(), contentScale = ContentScale.Crop)
                             OrderBadge(i + 1, Modifier.align(Alignment.TopStart).padding(4.dp))
                             IconButton(onClick = { pages.removeAt(i); f.delete() }, modifier = Modifier.align(Alignment.TopEnd).size(32.dp)) {
-                                Icon(Icons.Rounded.Close, "Sayfayı çıkar", tint = Color.White, modifier = Modifier.background(Color.Black.copy(alpha = 0.5f), RoundedCornerShape(12.dp)))
+                                Icon(Icons.Rounded.Close, str(R.string.remove_page), tint = Color.White, modifier = Modifier.background(Color.Black.copy(alpha = 0.5f), RoundedCornerShape(12.dp)))
                             }
                         }
                     }
@@ -326,14 +332,14 @@ private fun Scan(onBack: () -> Unit, onDone: (List<File>, Boolean) -> Unit) {
                 Hairline()
                 Row(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 6.dp), verticalAlignment = Alignment.CenterVertically) {
                     Column(Modifier.weight(1f)) {
-                        Text("Belge modu", style = MaterialTheme.typography.bodyLarge)
-                        Text("Siyah-beyaz, yüksek karşıtlık", style = MetaText.small, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                        Text(str(R.string.document_mode), style = MaterialTheme.typography.bodyLarge)
+                        Text(str(R.string.document_mode_note), style = MetaText.small, color = MaterialTheme.colorScheme.onSurfaceVariant)
                     }
                     Switch(document, { document = it })
                 }
                 Row(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 8.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    OutlinedButton(onClick = ::shoot, modifier = Modifier.weight(1f)) { Text(if (pages.isEmpty()) "Çek" else "Sayfa ekle") }
-                    Button(onClick = { onDone(pages.toList(), document) }, enabled = pages.isNotEmpty(), modifier = Modifier.weight(1f)) { Text("PDF yap") }
+                    OutlinedButton(onClick = ::shoot, modifier = Modifier.weight(1f)) { Text(if (pages.isEmpty()) str(R.string.take_photo) else str(R.string.add_page)) }
+                    Button(onClick = { onDone(pages.toList(), document) }, enabled = pages.isNotEmpty(), modifier = Modifier.weight(1f)) { Text(str(R.string.make_pdf)) }
                 }
             }
         }
@@ -341,8 +347,8 @@ private fun Scan(onBack: () -> Unit, onDone: (List<File>, Boolean) -> Unit) {
     if (noCamera) {
         AlertDialog(
             onDismissRequest = { noCamera = false },
-            text = { Text("Telefonda kamera uygulaması bulunamadı.") },
-            confirmButton = { TextButton(onClick = { noCamera = false }) { Text("Tamam") } },
+            text = { Text(str(R.string.no_camera_app)) },
+            confirmButton = { TextButton(onClick = { noCamera = false }) { Text(str(R.string.ok)) } },
         )
     }
 }
@@ -353,23 +359,23 @@ private fun ResultDialog(files: List<File>, onDismiss: () -> Unit, openFile: (Fi
     val single = files.singleOrNull()?.takeIf { it.isFile }
     AlertDialog(
         onDismissRequest = onDismiss,
-        title = { Text("Hazır") },
+        title = { Text(str(R.string.ready)) },
         text = {
             Text(
                 when {
                     single != null -> "${single.name}\n${single.parent}"
-                    folder != null -> "${files.size - 1} dosya \"${folder.name}\" klasörüne kaydedildi."
-                    else -> "${files.size} dosya oluşturuldu."
+                    folder != null -> plural(R.plurals.files_saved_to_folder, files.size - 1, files.size - 1, folder.name)
+                    else -> plural(R.plurals.files_created, files.size, files.size)
                 },
             )
         },
         confirmButton = {
             Row {
                 val dir = folder ?: single?.parentFile
-                if (dir != null) TextButton(onClick = { onDismiss(); openFolder(dir) }) { Text("Klasörü aç") }
-                if (single != null) TextButton(onClick = { onDismiss(); openFile(single) }) { Text("Aç") }
+                if (dir != null) TextButton(onClick = { onDismiss(); openFolder(dir) }) { Text(str(R.string.open_folder)) }
+                if (single != null) TextButton(onClick = { onDismiss(); openFile(single) }) { Text(str(R.string.open)) }
             }
         },
-        dismissButton = { TextButton(onClick = onDismiss) { Text("Kapat") } },
+        dismissButton = { TextButton(onClick = onDismiss) { Text(str(R.string.close)) } },
     )
 }

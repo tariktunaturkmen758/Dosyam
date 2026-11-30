@@ -1,5 +1,8 @@
 package com.dosyam.app.ui.pdf
 
+import com.dosyam.app.core.i18n.plural
+import com.dosyam.app.core.i18n.str
+import com.dosyam.app.R
 import android.graphics.Bitmap
 import android.graphics.Color as AColor
 import android.graphics.pdf.PdfRenderer
@@ -114,11 +117,11 @@ fun PdfPagesEditor(
     DisposableEffect(renderer) { onDispose { renderer.getOrNull()?.close() } }
     val r = renderer.getOrNull()
     Column(Modifier.fillMaxSize()) {
-        ScreenHeader(if (mode == PagesMode.MANAGE) "Sayfaları yönet" else "PDF böl", onBack, subtitle = file.name)
+        ScreenHeader(if (mode == PagesMode.MANAGE) str(R.string.pdf_manage_pages) else str(R.string.pdf_split), onBack, subtitle = file.name)
         Hairline()
         if (r == null) {
             Box(Modifier.fillMaxSize().padding(32.dp), contentAlignment = Alignment.Center) {
-                Text("Bu PDF açılamadı (şifreli ya da bozuk olabilir).", color = MaterialTheme.colorScheme.onSurfaceVariant)
+                Text(str(R.string.pdf_open_failed), color = MaterialTheme.colorScheme.onSurfaceVariant)
             }
             return
         }
@@ -146,23 +149,23 @@ fun PdfPagesEditor(
                         val thumb by produceState<ImageBitmap?>(null, page.index) { value = r.render(page.index, 300) }
                         val t = thumb
                         if (t == null) CircularProgressIndicator(Modifier.size(24.dp), strokeWidth = 2.dp)
-                        else Image(t, "Sayfa ${page.index + 1}", Modifier.fillMaxSize().padding(6.dp).rotate(page.rotate.toFloat()), contentScale = ContentScale.Fit)
+                        else Image(t, str(R.string.page_n, page.index + 1), Modifier.fillMaxSize().padding(6.dp).rotate(page.rotate.toFloat()), contentScale = ContentScale.Fit)
                         if (isSel) {
                             Box(Modifier.align(Alignment.TopEnd).padding(6.dp).size(22.dp).background(DosyamColors.accentFill, RoundedCornerShape(6.dp)), contentAlignment = Alignment.Center) {
-                                Icon(Icons.Rounded.Check, "Seçili", Modifier.size(16.dp), tint = DosyamColors.onAccentFill)
+                                Icon(Icons.Rounded.Check, str(R.string.selected), Modifier.size(16.dp), tint = DosyamColors.onAccentFill)
                             }
                         }
                     }
-                    Text("${pos + 1}" + if (page.index != pos) "  (eski ${page.index + 1})" else "", style = MetaText.small, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    Text("${pos + 1}" + if (page.index != pos) "  " + str(R.string.pdf_old_page, page.index + 1) else "", style = MetaText.small, color = MaterialTheme.colorScheme.onSurfaceVariant)
                     if (mode == PagesMode.MANAGE) {
                         Row {
                             IconButton(onClick = { pages.add(pos - 1, pages.removeAt(pos)) }, enabled = pos > 0) {
-                                Icon(Icons.AutoMirrored.Rounded.KeyboardArrowLeft, "Öne al")
+                                Icon(Icons.AutoMirrored.Rounded.KeyboardArrowLeft, str(R.string.move_earlier))
                             }
-                            IconButton(onClick = { pages[pos] = page.copy(rotate = (page.rotate + 90) % 360) }) { Icon(Icons.Rounded.RotateRight, "Döndür") }
-                            IconButton(onClick = { pages.removeAt(pos) }, enabled = pages.size > 1) { Icon(Icons.Rounded.Delete, "Sayfayı sil") }
+                            IconButton(onClick = { pages[pos] = page.copy(rotate = (page.rotate + 90) % 360) }) { Icon(Icons.Rounded.RotateRight, str(R.string.rotate)) }
+                            IconButton(onClick = { pages.removeAt(pos) }, enabled = pages.size > 1) { Icon(Icons.Rounded.Delete, str(R.string.delete_page)) }
                             IconButton(onClick = { pages.add(pos + 1, pages.removeAt(pos)) }, enabled = pos < pages.size - 1) {
-                                Icon(Icons.AutoMirrored.Rounded.KeyboardArrowRight, "Arkaya al")
+                                Icon(Icons.AutoMirrored.Rounded.KeyboardArrowRight, str(R.string.move_later))
                             }
                         }
                     }
@@ -174,21 +177,21 @@ fun PdfPagesEditor(
                 Hairline()
                 Row(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 10.dp), horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
                     if (mode == PagesMode.MANAGE) {
-                        Text(if (changed) "${pages.size} sayfa; asıl dosya değişmez" else "Sayfaları sırala, döndür ya da sil", style = MetaText.small,
+                        Text(if (changed) plural(R.plurals.pdf_pages_original_kept, pages.size, pages.size) else str(R.string.pdf_pages_hint), style = MetaText.small,
                             color = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.weight(1f))
-                        Button(onClick = { onSave(pages.toList()) }, enabled = changed) { Text("Yeni PDF kaydet") }
+                        Button(onClick = { onSave(pages.toList()) }, enabled = changed) { Text(str(R.string.pdf_save_new)) }
                     } else {
-                        OutlinedButton(onClick = onSplitAll, enabled = r.pageCount > 1) { Text("Her sayfa ayrı") }
+                        OutlinedButton(onClick = onSplitAll, enabled = r.pageCount > 1) { Text(str(R.string.pdf_each_page)) }
                         Button(
                             onClick = { onSave(pages.filter { it.index in selected }) },
                             enabled = selected.isNotEmpty(),
                             modifier = Modifier.weight(1f),
-                        ) { Text(if (selected.isEmpty()) "Sayfa seç" else "${selected.size} sayfadan PDF yap") }
+                        ) { Text(if (selected.isEmpty()) str(R.string.select_pages) else plural(R.plurals.pdf_from_n_pages, selected.size, selected.size)) }
                     }
                 }
                 if (mode == PagesMode.SPLIT) {
                     TextButton(onClick = { if (selected.size == pages.size) selected.clear() else { selected.clear(); selected.addAll(pages.map { it.index }) } },
-                        modifier = Modifier.padding(start = 8.dp)) { Text(if (selected.size == pages.size) "Seçimi temizle" else "Hepsini seç") }
+                        modifier = Modifier.padding(start = 8.dp)) { Text(if (selected.size == pages.size) str(R.string.clear_selection) else str(R.string.select_all)) }
                 }
             }
         }

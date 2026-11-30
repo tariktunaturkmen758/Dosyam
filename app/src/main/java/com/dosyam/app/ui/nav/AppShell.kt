@@ -1,5 +1,7 @@
 package com.dosyam.app.ui.nav
 
+import com.dosyam.app.R
+import com.dosyam.app.core.i18n.str
 import android.Manifest
 import android.content.Intent
 import android.content.pm.PackageManager
@@ -242,10 +244,9 @@ private fun BatteryHint(opState: OpState, settings: AppSettings, container: AppC
     }
     AlertDialog(
         onDismissRequest = close,
-        title = { Text("Uzun işlemler için öneri") },
+        title = { Text(str(R.string.battery_hint_title)) },
         text = {
-            Text("Uzun kopyalamaların yarıda kesilmemesi için Dosyam'ın pil ayarını \"Kısıtlama yok\" yapın: " +
-                "Uygulama bilgisi → Pil tasarrufu → Kısıtlama yok.")
+            Text(str(R.string.battery_hint_text))
         },
         confirmButton = {
             TextButton(onClick = {
@@ -254,8 +255,8 @@ private fun BatteryHint(opState: OpState, settings: AppSettings, container: AppC
                         .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK),
                 )
                 close()
-            }) { Text("Ayarları aç") }
+            }) { Text(str(R.string.open_settings)) }
         },
-        dismissButton = { TextButton(onClick = close) { Text("Daha sonra") } },
+        dismissButton = { TextButton(onClick = close) { Text(str(R.string.later)) } },
     )
 }

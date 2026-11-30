@@ -1,5 +1,8 @@
 package com.dosyam.app.ui.trash
 
+import com.dosyam.app.R
+import com.dosyam.app.core.i18n.str
+import com.dosyam.app.core.i18n.plural
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.dosyam.app.AppContainer
@@ -19,9 +22,9 @@ private const val KEEP_DAYS = 30
 fun trashAgeText(deletedAt: Long, now: Long): String {
     val days = ((now - deletedAt) / DAY).toInt()
     val left = KEEP_DAYS - days
-    val ago = if (days == 0) "Bugün silindi" else "$days gün önce silindi"
-    val until = if (left > 0) "$left gün sonra kalıcı olarak silinecek" else "yakında kalıcı olarak silinecek"
-    return "$ago, $until"
+    val ago = if (days == 0) str(R.string.trash_deleted_today) else plural(R.plurals.trash_deleted_days_ago, days, days)
+    val until = if (left > 0) plural(R.plurals.trash_purge_in_days, left, left) else str(R.string.trash_purge_soon)
+    return str(R.string.op_with_errors, ago, until)
 }
 
 data class TrashUiState(val entries: List<TrashEntry> = emptyList(), val selection: Set<TrashEntry> = emptySet(), val loading: Boolean = true)

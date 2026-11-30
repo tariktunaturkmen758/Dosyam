@@ -1,5 +1,7 @@
 package com.dosyam.app.core.vault
 
+import com.dosyam.app.R
+import com.dosyam.app.core.i18n.str
 import com.dosyam.app.core.model.FileKind
 import com.dosyam.app.core.model.fileKindOf
 import com.dosyam.app.core.ops.OperationCancelledException
@@ -39,7 +41,7 @@ class Vault(
 
     /** Kasayı ilk kez kurar ve açık oturumu döndürür. */
     fun setUp(pin: String): VaultKey {
-        if (isSetUp()) throw IOException("Kasa zaten kurulu")
+        if (isSetUp()) throw IOException(str(R.string.vault_err_exists))
         ensureDir()
         val master = VaultCrypto.randomBytes(32)
         writeHeader(pin, master)
@@ -65,7 +67,7 @@ class Vault(
      * [onBytes] bu dosyada şifrelenen bayt sayısını alır.
      */
     fun add(key: VaultKey, file: File, now: Long = System.currentTimeMillis(), onBytes: (Long) -> Unit = {}, cancelled: () -> Boolean = { false }): VaultItem {
-        if (!file.isFile) throw IOException("Dosya bulunamadı: ${file.name}")
+        if (!file.isFile) throw IOException(str(R.string.err_file_missing, file.name))
         ensureDir()
         var id: String
         do id = newId() while (File(dir, "$id.dat").exists())
@@ -87,14 +89,14 @@ class Vault(
                     }
                 }
             }
-            if (decryptedLength(key, id) != file.length()) throw IOException("Şifreli kopya doğrulanamadı: ${file.name}")
+            if (decryptedLength(key, id) != file.length()) throw IOException(str(R.string.vault_err_verify, file.name))
             val thumbBytes = runCatching { thumbnailer(file) }.getOrNull()
             thumbBytes?.let { thumb.writeBytes(VaultCrypto.seal(key.bytes, it, aad("thumb", id))) }
             val item = VaultItem(id, file.name, file.path, file.length(), file.lastModified(), now, thumbBytes != null)
             meta.writeBytes(VaultCrypto.seal(key.bytes, encodeMeta(item), aad("meta", id)))
             if (!file.delete()) {
                 delete(item)
-                throw IOException("Asıl dosya silinemedi: ${file.name}")
+                throw IOException(str(R.string.vault_err_delete_original, file.name))
             }
             return item
         } catch (e: Throwable) {
@@ -137,7 +139,7 @@ class Vault(
         } catch (e: Throwable) {
             target.delete()
             if (e is OperationCancelledException) throw e
-            throw IOException("Şifre çözülemedi: ${item.name}", e)
+            throw IOException(str(R.string.vault_err_decrypt, item.name), e)
         }
         target.setLastModified(item.lastModified)
     }
@@ -154,7 +156,7 @@ class Vault(
 
     fun delete(item: VaultItem) {
         val dat = File(dir, "${item.id}.dat")
-        if (dat.exists() && !dat.delete()) throw IOException("Silinemedi: ${item.name}")
+        if (dat.exists() && !dat.delete()) throw IOException(str(R.string.err_delete, item.name))
         File(dir, "${item.id}.meta").delete()
         File(dir, "${item.id}.thumb").delete()
     }
@@ -172,7 +174,7 @@ class Vault(
         }
 
     private fun ensureDir() {
-        if (!dir.isDirectory && !dir.mkdirs()) throw IOException("Kasa klasörü oluşturulamadı")
+        if (!dir.isDirectory && !dir.mkdirs()) throw IOException(str(R.string.vault_err_dir))
         File(dir, ".nomedia").let { if (!it.exists()) it.createNewFile() }
     }
 
@@ -189,7 +191,7 @@ class Vault(
         val tmp = File(dir, "$HEADER.tmp")
         tmp.writer(Charsets.UTF_8).use { p.store(it, null) }
         if (!tmp.renameTo(header)) {
-            if (!(header.delete() && tmp.renameTo(header))) throw IOException("Kasa bilgisi yazılamadı")
+            if (!(header.delete() && tmp.renameTo(header))) throw IOException(str(R.string.vault_err_write_header))
         }
     }
 
@@ -221,7 +223,7 @@ class Vault(
     }
 
     private fun Properties.bytes(name: String): ByteArray =
-        Base64.getDecoder().decode(getProperty(name) ?: throw IOException("Kasa bilgisi bozuk"))
+        Base64.getDecoder().decode(getProperty(name) ?: throw IOException(str(R.string.vault_err_header)))
 
     private fun b64(b: ByteArray) = Base64.getEncoder().encodeToString(b)
 

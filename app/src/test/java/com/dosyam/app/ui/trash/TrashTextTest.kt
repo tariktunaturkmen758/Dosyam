@@ -4,6 +4,8 @@ import org.junit.Assert.assertEquals
 import org.junit.Test
 
 class TrashTextTest {
+    @get:org.junit.Rule val turkish = com.dosyam.app.TurkishStrings()
+
     private val day = 24L * 60 * 60 * 1000
 
     @Test fun today() = assertEquals("Bugün silindi, 30 gün sonra kalıcı olarak silinecek", trashAgeText(0, 2 * 60 * 60 * 1000))

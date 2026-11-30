@@ -1,5 +1,7 @@
 package com.dosyam.app.edit
 
+import com.dosyam.app.R
+import com.dosyam.app.core.i18n.str
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -54,13 +56,13 @@ fun MediaPickerDialog(title: String, category: Category, exclude: Set<String> = 
             Column {
                 Row(Modifier.fillMaxWidth().padding(start = 20.dp, end = 8.dp, top = 12.dp, bottom = 8.dp), verticalAlignment = Alignment.CenterVertically) {
                     Text(title, style = MaterialTheme.typography.titleLarge, modifier = Modifier.weight(1f))
-                    TextButton(onClick = onDismiss) { Text("Kapat") }
+                    TextButton(onClick = onDismiss) { Text(str(R.string.close)) }
                 }
                 Hairline()
                 val list = items
                 when {
                     list == null -> Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) { CircularProgressIndicator() }
-                    list.isEmpty() -> Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) { Text("Bulunamadı", color = MaterialTheme.colorScheme.onSurfaceVariant) }
+                    list.isEmpty() -> Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) { Text(str(R.string.not_found), color = MaterialTheme.colorScheme.onSurfaceVariant) }
                     else -> LazyColumn {
                         items(list, key = { it.file.path }) { item ->
                             Row(

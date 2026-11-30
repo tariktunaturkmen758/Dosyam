@@ -1,5 +1,7 @@
 package com.dosyam.app.ui.image
 
+import com.dosyam.app.R
+import com.dosyam.app.core.i18n.str
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
@@ -100,7 +102,7 @@ fun ImageViewerScreen(
                 Modifier.fillMaxWidth().background(Color.Black.copy(alpha = 0.55f)).statusBarsPadding().padding(4.dp),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
-                IconButton(onClick = onClose) { Icon(Icons.AutoMirrored.Rounded.ArrowBack, "Geri", tint = Color.White) }
+                IconButton(onClick = onClose) { Icon(Icons.AutoMirrored.Rounded.ArrowBack, str(R.string.back), tint = Color.White) }
                 Column(Modifier.weight(1f)) {
                     Text(current?.name ?: "", color = Color.White, style = MaterialTheme.typography.titleMedium, maxLines = 1,
                         overflow = TextOverflow.MiddleEllipsis)
@@ -118,21 +120,21 @@ fun ImageViewerScreen(
                 Button(shape = androidx.compose.material3.MaterialTheme.shapes.small, onClick = { opener.playVideo(current, list.filter(::isVideo)) }) {
                     Icon(Icons.Rounded.PlayArrow, null)
                     Spacer(Modifier.width(6.dp))
-                    Text("Videoyu oynat")
+                    Text(str(R.string.play_video))
                 }
             }
             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceEvenly) {
                 if (current != null && isVideo(current)) {
                     IconButton(onClick = { muted = !muted }) {
-                        Icon(if (muted) Icons.AutoMirrored.Rounded.VolumeOff else Icons.AutoMirrored.Rounded.VolumeUp, if (muted) "Sesi aç" else "Sesi kapat", tint = Color.White)
+                        Icon(if (muted) Icons.AutoMirrored.Rounded.VolumeOff else Icons.AutoMirrored.Rounded.VolumeUp, if (muted) str(R.string.unmute) else str(R.string.mute), tint = Color.White)
                     }
                 }
-                IconButton(onClick = { current?.let { opener.share(listOf(it)) } }) { Icon(Icons.Rounded.Share, "Paylaş", tint = Color.White) }
+                IconButton(onClick = { current?.let { opener.share(listOf(it)) } }) { Icon(Icons.Rounded.Share, str(R.string.share), tint = Color.White) }
                 if (current != null && !readOnly) {
-                    IconButton(onClick = { if (isVideo(current)) opener.editVideo(current) else onEdit(current) }) { Icon(Icons.Rounded.Edit, "Düzenle", tint = Color.White) }
+                    IconButton(onClick = { if (isVideo(current)) opener.editVideo(current) else onEdit(current) }) { Icon(Icons.Rounded.Edit, str(R.string.edit), tint = Color.White) }
                 }
-                if (!readOnly) IconButton(onClick = { deleting = true }) { Icon(Icons.Rounded.Delete, "Sil", tint = Color.White) }
-                IconButton(onClick = { details = current }) { Icon(Icons.Rounded.Info, "Ayrıntılar", tint = Color.White) }
+                if (!readOnly) IconButton(onClick = { deleting = true }) { Icon(Icons.Rounded.Delete, str(R.string.delete), tint = Color.White) }
+                IconButton(onClick = { details = current }) { Icon(Icons.Rounded.Info, str(R.string.details), tint = Color.White) }
             }
             }
         }

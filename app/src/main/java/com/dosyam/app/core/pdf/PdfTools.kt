@@ -1,5 +1,7 @@
 package com.dosyam.app.core.pdf
 
+import com.dosyam.app.R
+import com.dosyam.app.core.i18n.str
 import android.content.Context
 import android.graphics.Bitmap
 import android.graphics.BitmapFactory
@@ -42,7 +44,7 @@ class PdfTools(context: Context) {
 
     /** [inputs]'u sırayla tek PDF'te birleştirir. */
     fun merge(inputs: List<File>, out: File, cancelled: () -> Boolean = { false }, progress: (Int, Int) -> Unit = { _, _ -> }) = writing(out) {
-        if (inputs.size < 2) throw IOException("Birleştirmek için en az iki PDF seç")
+        if (inputs.size < 2) throw IOException(str(R.string.pdf_err_merge_two))
         inputs.forEach { load(it).close() } // şifreli/bozuk dosyayı baştan yakala
         val m = PDFMergerUtility()
         inputs.forEach { m.addSource(it) }
@@ -55,7 +57,7 @@ class PdfTools(context: Context) {
 
     /** [pages] sırasıyla (döndürmeleriyle) yeni bir PDF yazar: bölme, silme, sıralama, döndürme hepsi bu. */
     fun rebuild(input: File, pages: List<PageEdit>, out: File, cancelled: () -> Boolean = { false }, progress: (Int, Int) -> Unit = { _, _ -> }) = writing(out) {
-        if (pages.isEmpty()) throw IOException("En az bir sayfa seç")
+        if (pages.isEmpty()) throw IOException(str(R.string.pdf_err_one_page))
         load(input).use { src ->
             PDDocument().use { dst ->
                 pages.forEachIndexed { i, edit ->
@@ -94,7 +96,7 @@ class PdfTools(context: Context) {
      * [document] true ise taranmış kâğıt için siyah-beyaz ve yüksek karşıtlık.
      */
     fun imagesToPdf(images: List<File>, out: File, document: Boolean = false, cancelled: () -> Boolean = { false }, progress: (Int, Int) -> Unit = { _, _ -> }) = writing(out) {
-        if (images.isEmpty()) throw IOException("En az bir resim seç")
+        if (images.isEmpty()) throw IOException(str(R.string.pdf_err_one_image))
         PDDocument().use { doc ->
             images.forEachIndexed { i, f ->
                 if (cancelled()) throw OperationCancelledException()
@@ -117,7 +119,7 @@ class PdfTools(context: Context) {
 
     /** Her sayfayı JPEG olarak [outDir]'e çizer (yaklaşık 150 dpi). */
     fun pdfToImages(input: File, outDir: File, cancelled: () -> Boolean = { false }, progress: (Int, Int) -> Unit = { _, _ -> }): List<File> {
-        if (!outDir.isDirectory && !outDir.mkdirs()) throw IOException("Klasör oluşturulamadı: ${outDir.name}")
+        if (!outDir.isDirectory && !outDir.mkdirs()) throw IOException(str(R.string.err_mkdir, outDir.name))
         val outs = ArrayList<File>()
         try {
             ParcelFileDescriptor.open(input, ParcelFileDescriptor.MODE_READ_ONLY).use { fd ->
@@ -143,7 +145,7 @@ class PdfTools(context: Context) {
             }
         } catch (e: SecurityException) {
             outs.forEach { it.delete() }
-            throw IOException("Şifreli PDF'ler desteklenmiyor")
+            throw IOException(str(R.string.pdf_err_encrypted))
         } catch (e: Throwable) {
             outs.forEach { it.delete() }
             throw e
@@ -154,13 +156,13 @@ class PdfTools(context: Context) {
     private fun load(f: File): PDDocument = try {
         PDDocument.load(f, MemoryUsageSetting.setupTempFileOnly())
     } catch (e: InvalidPasswordException) {
-        throw IOException("Şifreli PDF'ler desteklenmiyor: ${f.name}")
+        throw IOException(str(R.string.pdf_err_encrypted_name, f.name))
     } catch (e: IOException) {
-        throw IOException("PDF okunamadı: ${f.name}", e)
+        throw IOException(str(R.string.pdf_err_read, f.name), e)
     }
 
     private inline fun writing(out: File, block: () -> Unit) {
-        if (out.exists()) throw IOException("Hedef dosya zaten var: ${out.name}")
+        if (out.exists()) throw IOException(str(R.string.err_target_exists, out.name))
         try {
             block()
         } catch (e: Throwable) {
@@ -173,11 +175,11 @@ class PdfTools(context: Context) {
     private fun loadImage(f: File, document: Boolean): Bitmap {
         val bounds = BitmapFactory.Options().apply { inJustDecodeBounds = true }
         BitmapFactory.decodeFile(f.path, bounds)
-        if (bounds.outWidth <= 0) throw IOException("Resim okunamadı: ${f.name}")
+        if (bounds.outWidth <= 0) throw IOException(str(R.string.err_read_image, f.name))
         var sample = 1
         while (maxOf(bounds.outWidth, bounds.outHeight) / (sample * 2) >= MAX_SIDE) sample *= 2
         var bmp = BitmapFactory.decodeFile(f.path, BitmapFactory.Options().apply { inSampleSize = sample })
-            ?: throw IOException("Resim okunamadı: ${f.name}")
+            ?: throw IOException(str(R.string.err_read_image, f.name))
         val degrees = runCatching {
             when (ExifInterface(f.path).getAttributeInt(ExifInterface.TAG_ORIENTATION, ExifInterface.ORIENTATION_NORMAL)) {
                 ExifInterface.ORIENTATION_ROTATE_90 -> 90

@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Ana ekran widget'ı: dahili depolamanın doluluğu ve temizlik düğmesi (bkz. launcher/StorageWidget.kt). -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/widget_kok"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
@@ -19,7 +20,8 @@
             android:layout_height="18dp"
             android:importantForAccessibility="no"
             android:src="@drawable/ic_stat_dosyam"
-            android:tint="@color/widget_vurgu" />
+            android:tint="@color/widget_vurgu"
+            tools:ignore="UseAppTint" />
 
         <TextView
             android:layout_width="0dp"

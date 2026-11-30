@@ -1,5 +1,8 @@
 package com.dosyam.app.edit
 
+import com.dosyam.app.R
+import com.dosyam.app.core.i18n.str
+
 /**
  * Fotoğraf düzenlemenin saf modeli: düzenleme bir [EditState] değeridir; önizleme ve kaydetme aynı değeri
  * uygular. Koordinatlar 0..1 aralığında (görüntü boyutundan bağımsız).
@@ -22,9 +25,12 @@ data class Stroke(val points: List<Point>, val color: Long, val width: Float)
 /** Yazı; ([x], [y]) merkez, [size] görüntü genişliğine oran. */
 data class TextItem(val text: String, val x: Float, val y: Float, val color: Long, val size: Float)
 
-enum class Filter(val label: String) {
-    NONE("Yok"), MONO("Siyah-beyaz"), SEPIA("Sepya"), VIVID("Canlı"), WARM("Sıcak"),
-    COOL("Soğuk"), FADE("Solgun"), VINTAGE("Vintage"), DRAMA("Dram"),
+enum class Filter(val labelRes: Int) {
+    NONE(R.string.filter_none), MONO(R.string.filter_mono), SEPIA(R.string.filter_sepia), VIVID(R.string.filter_vivid), WARM(R.string.filter_warm),
+    COOL(R.string.filter_cool), FADE(R.string.filter_fade), VINTAGE(R.string.filter_vintage), DRAMA(R.string.filter_drama),
+    ;
+
+    val label: String get() = str(labelRes)
 }
 
 data class EditState(

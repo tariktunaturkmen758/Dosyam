@@ -14,6 +14,8 @@ import java.io.File
 import kotlin.random.Random
 
 class VaultTest {
+    @get:org.junit.Rule val turkish = com.dosyam.app.TurkishStrings()
+
     @get:Rule val tmp = TemporaryFolder()
 
     // Testler hızlı olsun diye az tur; gerçek kasada 150 000.

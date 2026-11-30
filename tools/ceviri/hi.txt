@@ -1,0 +1,551 @@
+ks_depolama|स्टोरेज की सफ़ाई
+ks_ara|खोजें
+ks_cop|ट्रैश
+ks_kasa|वॉल्ट
+bos_alan|%1$s खाली
+dolu_alan|%2$s में से %1$s इस्तेमाल हुआ
+widget_temizle|साफ़ करें
+widget_aciklama|स्टोरेज का इस्तेमाल और एक टैप में सफ़ाई
+tanitim_atla|छोड़ें
+tanitim_ileri|आगे
+izin_ver|अनुमति दें
+tanitim_hosgeldin|Dosyam में आपका स्वागत है
+tanitim_hosgeldin_metin|विज्ञापनों के बिना एक आसान फ़ाइल मैनेजर। इंटरनेट की अनुमति नहीं: आपकी फ़ाइलें कभी फ़ोन से बाहर नहीं जातीं।
+tanitim_neler|आप क्या कर सकते हैं?
+tanitim_temizlik|स्टोरेज की सफ़ाई
+tanitim_temizlik_metin|डुप्लिकेट फ़ोटो और वीडियो, मिलते-जुलते बर्स्ट शॉट और बड़ी फ़ाइलें ढूँढें।
+tanitim_kasa|वॉल्ट
+tanitim_kasa_metin|निजी फ़ाइलों को एन्क्रिप्ट करें और फ़िंगरप्रिंट से खोलें।
+tanitim_oynatici|प्लेयर और व्यूअर
+tanitim_oynatici_metin|वीडियो, संगीत, फ़ोटो, PDF और Office दस्तावेज़ ऐप के अंदर ही खुलते हैं।
+tanitim_pdf|PDF टूल
+tanitim_pdf_metin|जोड़ें, बाँटें, पेजों का क्रम बदलें, इमेज में बदलें।
+tanitim_izin|एक अनुमति चाहिए
+tanitim_izin_metin|आपकी फ़ाइलें दिखाने और प्रबंधित करने के लिए Android की "सभी फ़ाइलों का ऐक्सेस" अनुमति ज़रूरी है। अगली स्क्रीन पर Dosyam ढूँढें, अनुमति चालू करें और वापस आएँ।
+op_copying|कॉपी हो रहा है
+op_moving|ले जाया जा रहा है
+op_trashing|ट्रैश में ले जाया जा रहा है
+op_deleting|मिटाया जा रहा है
+op_restoring|वापस लाया जा रहा है
+op_emptying_trash|ट्रैश खाली हो रहा है
+op_compressing|कंप्रेस हो रहा है
+op_extracting|एक्सट्रैक्ट हो रहा है
+op_to_vault|वॉल्ट में ले जाया जा रहा है
+op_from_vault|वॉल्ट से निकाला जा रहा है
+op_cancelled|कार्रवाई रद्द हुई
+op_preparing|तैयारी हो रही है…
+op_percent|%1$d%%
+op_time_left|%1$s बाकी
+op_with_errors|%1$s, %2$s
+op_errors#one|%d गड़बड़ी
+op_errors#other|%d गड़बड़ियाँ
+op_done_copy#one|%d आइटम कॉपी हुआ
+op_done_copy#other|%d आइटम कॉपी हुए
+op_done_move#one|%d आइटम ले जाया गया
+op_done_move#other|%d आइटम ले जाए गए
+op_done_trash#one|%d आइटम ट्रैश में ले जाया गया
+op_done_trash#other|%d आइटम ट्रैश में ले जाए गए
+op_done_delete#one|%d आइटम मिटाया गया
+op_done_delete#other|%d आइटम मिटाए गए
+op_done_restore#one|%d आइटम वापस लाया गया
+op_done_restore#other|%d आइटम वापस लाए गए
+op_done_purge#one|%d आइटम हमेशा के लिए मिटाया गया
+op_done_purge#other|%d आइटम हमेशा के लिए मिटाए गए
+op_done_compress#one|%d आइटम कंप्रेस हुआ
+op_done_compress#other|%d आइटम कंप्रेस हुए
+op_done_extract#one|%d आइटम एक्सट्रैक्ट हुआ
+op_done_extract#other|%d आइटम एक्सट्रैक्ट हुए
+op_done_to_vault#one|%d आइटम वॉल्ट में ले जाया गया
+op_done_to_vault#other|%d आइटम वॉल्ट में ले जाए गए
+op_done_from_vault#one|%d आइटम वॉल्ट से निकाला गया
+op_done_from_vault#other|%d आइटम वॉल्ट से निकाले गए
+time_sec|%1$d से॰
+time_min_sec|%1$d मि॰ %2$02d से॰
+time_hour_min|%1$d घं॰ %2$02d मि॰
+audio_fallback_title|ऑडियो
+share|शेयर करें
+apk_install_permission|Dosyam को APK इंस्टॉल करने की अनुमति दें
+open_with|इससे खोलें
+no_app_to_open|इस फ़ाइल को खोलने वाला कोई ऐप नहीं है
+err_source_missing|स्रोत नहीं मिला
+err_copy_into_self|किसी फ़ोल्डर को उसी के अंदर कॉपी नहीं किया जा सकता
+err_unknown|अज्ञात गड़बड़ी
+err_no_access|ऐक्सेस नहीं है
+err_mkdir|फ़ोल्डर नहीं बन सका: %1$s
+err_read_dir|फ़ोल्डर पढ़ा नहीं जा सका: %1$s
+err_bad_target_path|अमान्य गंतव्य: %1$s
+err_copy_incomplete|कॉपी अधूरी रह गई: %1$s
+err_write_target|गंतव्य में लिखा नहीं जा सका: %1$s
+err_delete_src_dir|स्रोत फ़ोल्डर मिटाया नहीं जा सका: %1$s
+err_delete_src|स्रोत मिटाया नहीं जा सका: %1$s
+err_no_space|पर्याप्त खाली जगह नहीं है (ज़रूरत %1$s, खाली %2$s)
+err_unexpected|अनपेक्षित गड़बड़ी: %1$s
+err_delete|मिटाया नहीं जा सका: %1$s
+err_bad_target|अमान्य गंतव्य
+err_vault_unavailable|वॉल्ट उपलब्ध नहीं है
+err_file_missing|फ़ाइल नहीं मिली: %1$s
+err_to_trash|ट्रैश में नहीं ले जाया जा सका: %1$s
+err_bad_location|अमान्य जगह: %1$s
+err_restore|वापस नहीं लाया जा सका: %1$s
+err_trash_dir|ट्रैश फ़ोल्डर नहीं बन सका
+err_bad_source|अमान्य स्रोत: %1$s
+pdf_err_merge_two|जोड़ने के लिए कम से कम दो PDF चुनें
+pdf_err_one_page|कम से कम एक पेज चुनें
+pdf_err_one_image|कम से कम एक इमेज चुनें
+pdf_err_encrypted_name|एन्क्रिप्ट किए गए PDF समर्थित नहीं हैं: %1$s
+pdf_err_encrypted|एन्क्रिप्ट किए गए PDF समर्थित नहीं हैं
+pdf_err_read|PDF पढ़ा नहीं जा सका: %1$s
+err_target_exists|गंतव्य फ़ाइल पहले से मौजूद है: %1$s
+err_read_image|इमेज पढ़ी नहीं जा सकी: %1$s
+internal_storage|अंदरूनी स्टोरेज
+bio_unavailable|फ़िंगरप्रिंट उपलब्ध नहीं: %1$s
+bio_enable|फ़िंगरप्रिंट चालू करें
+bio_no_record|फ़िंगरप्रिंट का रिकॉर्ड नहीं मिला, PIN से खोलें
+bio_changed|फ़िंगरप्रिंट बदल गए हैं। PIN से खोलें, फिर फ़िंगरप्रिंट दोबारा चालू करें।
+vault_unlock|वॉल्ट खोलें
+bio_use_pin|PIN इस्तेमाल करें
+bio_failed|पुष्टि नहीं हो सकी
+vault_err_exists|वॉल्ट पहले से सेट है
+vault_err_verify|एन्क्रिप्ट की गई कॉपी की पुष्टि नहीं हो सकी: %1$s
+vault_err_delete_original|मूल फ़ाइल मिटाई नहीं जा सकी: %1$s
+vault_err_decrypt|डिक्रिप्ट नहीं हो सका: %1$s
+vault_err_dir|वॉल्ट फ़ोल्डर नहीं बन सका
+vault_err_write_header|वॉल्ट की जानकारी सहेजी नहीं जा सकी
+vault_err_header|वॉल्ट की जानकारी खराब है
+notif_channel_ops|फ़ाइल कार्रवाइयाँ
+cancel|रद्द करें
+cat_images|इमेज
+cat_videos|वीडियो
+cat_audio|ऑडियो
+cat_documents|दस्तावेज़
+cat_pdfs|PDF
+cat_apks|APK
+cat_archives|आर्काइव
+conflict_title|इस नाम का आइटम मौजूद है
+conflict_text|"%1$s" गंतव्य में पहले से मौजूद है।
+apply_to_all|सभी पर लागू करें
+skip|छोड़ें
+keep_both|दोनों रखें
+replace|बदलें
+confirm_trash_title|ट्रैश में ले जाएँ?
+confirm_delete_title|हमेशा के लिए मिटाएँ?
+confirm_trash_text#one|%1$s आइटम ट्रैश में ले जाया जाएगा। आप इसे 30 दिनों के अंदर वापस ला सकते हैं।
+confirm_trash_text#other|%1$s आइटम ट्रैश में ले जाए जाएँगे। आप इन्हें 30 दिनों के अंदर वापस ला सकते हैं।
+confirm_delete_text#one|%1$s आइटम हमेशा के लिए मिटाया जाएगा। इसे पहले जैसा नहीं किया जा सकता।
+confirm_delete_text#other|%1$s आइटम हमेशा के लिए मिटाए जाएँगे। इसे पहले जैसा नहीं किया जा सकता।
+delete_permanently|हमेशा के लिए मिटाएँ
+move_to_trash|ट्रैश में ले जाएँ
+delete|मिटाएँ
+prop_location|जगह
+prop_size|आकार
+calculating|हिसाब लगाया जा रहा है…
+prop_modified|बदलाव का समय
+prop_type|प्रकार
+folder|फ़ोल्डर
+unknown|अज्ञात
+ok|ठीक है
+folder_size_detail|%1$s, %2$s फ़ाइलें, %3$s फ़ोल्डर
+extract_text|आर्काइव "%1$s" नाम के नए फ़ोल्डर में एक्सट्रैक्ट होगा।
+extract|एक्सट्रैक्ट करें
+sort_name|नाम
+sort_date|तारीख
+folder_empty|यह फ़ोल्डर खाली है
+no_files_here|यहाँ कोई फ़ाइल नहीं है
+new_folder|नया फ़ोल्डर
+rename|नाम बदलें
+save|सहेजें
+create|बनाएँ
+compress_zip|ZIP के रूप में कंप्रेस करें
+archive_default_name|आर्काइव
+compress|कंप्रेस करें
+back|वापस
+storage_volume|स्टोरेज डिवाइस
+more|और
+hide_hidden|छिपी फ़ाइलें न दिखाएँ
+show_hidden|छिपी फ़ाइलें दिखाएँ
+refresh|रीफ़्रेश करें
+fav_remove|पसंदीदा से हटाएँ
+fav_add|पसंदीदा में जोड़ें
+view_list|सूची
+view_grid|ग्रिड
+view_gallery|गैलरी
+sort_asc|बढ़ते क्रम में
+sort_desc|घटते क्रम में
+item_count#one|%1$s आइटम
+item_count#other|%1$s आइटम
+name_empty|नाम खाली नहीं हो सकता
+name_slash|नाम में '/' नहीं हो सकता
+name_reserved|यह नाम इस्तेमाल नहीं किया जा सकता
+name_too_long|नाम बहुत लंबा है
+name_taken|इस नाम का आइटम पहले से मौजूद है
+pin_wrong|गलत PIN
+invalid_location|अमान्य जगह
+rename_failed|नाम नहीं बदला जा सका
+mkdir_not_here|यहाँ फ़ोल्डर नहीं बनाए जा सकते
+mkdir_failed|फ़ोल्डर नहीं बन सका
+folder_unreadable|यह फ़ोल्डर खोला नहीं जा सकता
+all_files|सभी फ़ाइलें
+selected|चुना गया
+details|जानकारी
+paste_go_to_target|गंतव्य फ़ोल्डर पर जाएँ
+paste_here|यहाँ पेस्ट करें
+close_selection|चुनना बंद करें
+selected_count|%1$s चुने गए
+select_all|सभी चुनें
+copy|कॉपी करें
+move|ले जाएँ
+fav_toggle|पसंदीदा में जोड़ें या हटाएँ
+move_to_vault|वॉल्ट में ले जाएँ
+settings|सेटिंग
+downloads|डाउनलोड
+pdf_tools|PDF टूल
+secret_vault|निजी वॉल्ट
+trash|ट्रैश
+recently_added|हाल में जोड़े गए
+search_files|फ़ाइलें खोजें
+system_and_other|सिस्टम और अन्य
+analyze|विश्लेषण करें
+battery_hint_title|लंबी कार्रवाइयों के लिए सुझाव
+open_settings|सेटिंग खोलें
+later|बाद में
+nav_home|होम
+nav_browse|ब्राउज़ करें
+search_hint|फ़ाइलें और फ़ोल्डर खोजें
+clear|साफ़ करें
+no_results|कोई नतीजा नहीं
+open_location|जगह खोलें
+empty_trash|ट्रैश खाली करें
+restore|वापस लाएँ
+trash_empty|ट्रैश खाली है
+empty_trash_title|ट्रैश खाली करें?
+empty_action|खाली करें
+battery_hint_text|लंबी कॉपी बीच में न रुके, इसके लिए Dosyam की बैटरी सेटिंग "कोई पाबंदी नहीं" करें: ऐप की जानकारी → बैटरी सेवर → कोई पाबंदी नहीं।
+paste_will_move#one|%1$d आइटम ले जाया जाएगा
+paste_will_move#other|%1$d आइटम ले जाए जाएँगे
+paste_will_copy#one|%1$d आइटम कॉपी होगा
+paste_will_copy#other|%1$d आइटम कॉपी होंगे
+trash_deleted_today|आज मिटाया गया
+trash_purge_soon|जल्द ही हमेशा के लिए मिट जाएगा
+trash_deleted_days_ago#one|%1$d दिन पहले मिटाया गया
+trash_deleted_days_ago#other|%1$d दिन पहले मिटाया गया
+trash_purge_in_days#one|%1$d दिन में हमेशा के लिए मिट जाएगा
+trash_purge_in_days#other|%1$d दिनों में हमेशा के लिए मिट जाएगा
+sec_duplicates|डुप्लिकेट फ़ाइलें
+sec_shots|मिलते-जुलते शॉट
+sec_large|बड़ी फ़ाइलें
+sec_apks|APK इंस्टॉल फ़ाइलें
+sec_empty_dirs|खाली फ़ोल्डर
+cat_folders|फ़ोल्डर
+cat_other|अन्य फ़ाइलें
+trash_empty_short|खाली
+trash_size_detail|%1$s, 30 दिन बाद अपने-आप मिट जाता है
+wiped_groups_warning#one|%1$d ग्रुप में सभी कॉपियाँ चुनी गई हैं: इन फ़ाइलों की कोई कॉपी नहीं बचेगी।
+wiped_groups_warning#other|%1$d ग्रुप में सभी कॉपियाँ चुनी गई हैं: इन फ़ाइलों की कोई कॉपी नहीं बचेगी।
+group_similar_photos#one|%1$d डुप्लिकेट फ़ोटो (नाम/आकार अलग)
+group_similar_photos#other|%1$d डुप्लिकेट फ़ोटो (नाम/आकार अलग)
+group_similar_videos#one|%1$d डुप्लिकेट वीडियो (नाम/आकार अलग)
+group_similar_videos#other|%1$d डुप्लिकेट वीडियो (नाम/आकार अलग)
+storage|स्टोरेज
+scanning_files|स्कैन हो रहा है, %1$s फ़ाइलें
+files_scanned#one|%1$s फ़ाइल स्कैन हुई
+files_scanned#other|%1$s फ़ाइलें स्कैन हुईं
+rescan|फिर से स्कैन करें
+of_total_used|  / %1$s इस्तेमाल
+system_and_apps|सिस्टम और ऐप
+cleanup|सफ़ाई
+comparing_contents|सामग्री की तुलना हो रही है, %1$s%%
+no_duplicates|कोई डुप्लिकेट नहीं मिला
+groups_reclaimable#one|%1$s ग्रुप, %2$s खाली किया जा सकता है
+groups_reclaimable#other|%1$s ग्रुप, %2$s खाली किया जा सकता है
+shots_searching|डुप्लिकेट के साथ खोजा जाता है
+no_shots|मिलते-जुलते बर्स्ट फ़ोटो नहीं हैं
+no_large_files|25 MB से बड़ी कोई फ़ाइल नहीं
+files_with_size#one|%1$s फ़ाइल, %2$s
+files_with_size#other|%1$s फ़ाइलें, %2$s
+none|कोई नहीं
+folder_count#one|%1$s फ़ोल्डर
+folder_count#other|%1$s फ़ोल्डर
+select_none|कोई नहीं
+select_suggested|सुझाए गए
+select_all_short|सभी
+group_shots#one|%1$s मिलती-जुलती फ़ोटो
+group_shots#other|%1$s मिलती-जुलती फ़ोटो
+group_copies#one|%1$s कॉपी, %2$s
+group_copies#other|%1$s कॉपियाँ, %2$s
+all_selected_caps|सभी चुने गए
+wiped_groups_short#one|%1$s | %2$s ग्रुप में सभी कॉपियाँ चुनी गईं
+wiped_groups_short#other|%1$s | %2$s ग्रुप में सभी कॉपियाँ चुनी गईं
+delete_n_items#one|%1$s आइटम मिटाएँ?
+delete_n_items#other|%1$s आइटम मिटाएँ?
+empty_dirs_delete_note|खाली फ़ोल्डर हमेशा के लिए मिटाए जाते हैं; उनमें कोई फ़ाइल नहीं है।
+size_delete_permanent|%1$s हमेशा के लिए मिटाया जाएगा। इसे पहले जैसा नहीं किया जा सकता।
+size_to_trash|%1$s ट्रैश में ले जाया जाएगा; आप इसे 30 दिनों के अंदर वापस ला सकते हैं।
+will_keep_suffix|  रखें
+close|बंद करें
+will_delete|मिटाएँ
+will_keep|रखें
+theme|थीम
+theme_dark|गहरी
+theme_light|हल्की
+theme_system|सिस्टम
+app_icon|ऐप आइकन
+app_icon_note|होम स्क्रीन का आइकन कुछ सेकंड में बदल जाता है। ऐक्सेंट रंग आइकन के साथ बदलता है; आप इसे नीचे अलग से भी चुन सकते हैं।
+accent_color|ऐक्सेंट रंग
+default_view|डिफ़ॉल्ट व्यू
+default_sort|डिफ़ॉल्ट क्रम
+files_section|फ़ाइलें
+show_hidden_note|वे फ़ाइलें और फ़ोल्डर जिनका नाम बिंदु से शुरू होता है
+use_trash|मिटाते समय ट्रैश का इस्तेमाल करें
+use_trash_note|मिटाई गई चीज़ें 30 दिनों तक वापस लाई जा सकती हैं
+video_section|वीडियो
+autoplay_next|खत्म होने पर अगला वीडियो चलाएँ
+autoplay_next_note|फ़ोल्डर का अगला वीडियो अपने-आप शुरू होता है
+battery|बैटरी
+battery_unrestrict|बैटरी की पाबंदी हटाएँ
+battery_unrestrict_note|ताकि लंबी कॉपी बीच में न रुके: ऐप की जानकारी → बैटरी सेवर → कोई पाबंदी नहीं
+about|जानकारी
+about_text|Dosyam %1$s. कोई विज्ञापन नहीं, इंटरनेट की अनुमति नहीं।
+icon_navy|नेवी
+icon_sunset|सूर्यास्त
+icon_forest|जंगल
+icon_night|रात
+icon_amber|ऐम्बर
+accent_blue|नीला
+accent_coral|कोरल
+accent_green|हरा
+accent_orange|नारंगी
+accent_amber|ऐम्बर
+accent_wallpaper|वॉलपेपर से (आपके फ़ोन के रंग)
+play_video|वीडियो चलाएँ
+unmute|आवाज़ चालू करें
+mute|आवाज़ बंद करें
+edit|बदलाव करें
+now_playing|अभी चल रहा है
+previous|पिछला
+pause|रोकें
+play|चलाएँ
+next|अगला
+up_next|आगे (%1$s)
+pdf_manage_pages|पेज प्रबंधित करें
+pdf_split|PDF बाँटें
+pdf_open_failed|यह PDF खोला नहीं जा सका (यह एन्क्रिप्टेड या खराब हो सकता है)।
+page_n|पेज %1$s
+move_earlier|पहले ले जाएँ
+rotate|घुमाएँ
+delete_page|पेज मिटाएँ
+move_later|बाद में ले जाएँ
+pdf_pages_original_kept#one|%1$s पेज; मूल फ़ाइल नहीं बदलती
+pdf_pages_original_kept#other|%1$s पेज; मूल फ़ाइल नहीं बदलती
+pdf_pages_hint|पेजों का क्रम बदलें, घुमाएँ या मिटाएँ
+pdf_save_new|नया PDF सहेजें
+pdf_each_page|हर पेज अलग
+select_pages|पेज चुनें
+pdf_from_n_pages#one|%1$s पेज से PDF बनाएँ
+pdf_from_n_pages#other|%1$s पेजों से PDF बनाएँ
+clear_selection|चुनाव हटाएँ
+pdf_name|PDF का नाम
+pdf_default_images|इमेज
+pdf_merged_name|जोड़े गए PDF का नाम
+pdf_merged_file|%1$s (जोड़ा गया).pdf
+scan_name|स्कैन का नाम
+scan_default|स्कैन
+pdf_new_name|नए PDF का नाम
+pdf_edited_file|%1$s (बदला गया).pdf
+pdf_saving|PDF सहेजा जा रहा है
+pdf_saved|बदला गया PDF सहेजा गया
+pdf_split_file|%1$s (%2$s पेज).pdf
+pdf_splitting|पेज अलग किए जा रहे हैं
+pdf_split_done|चुने गए पेज नया PDF बन गए
+pdf_tools_note|सब कुछ आपके फ़ोन पर चलता है; आपकी फ़ाइलें कहीं नहीं भेजी जातीं
+pdf_create_convert|बनाएँ और बदलें
+pdf_edit_manage|बदलें और प्रबंधित करें
+pdf_tools_footer|जोड़ने, बाँटने और पेज बदलने से पेज इमेज नहीं बनते: टेक्स्ट चुना जा सकता रहता है। मूल फ़ाइल पर कभी कुछ नहीं लिखा जाता; नतीजा हमेशा एक नई फ़ाइल होता है।
+pick_images_in_order|पेजों के क्रम में इमेज चुनें
+pick_pdfs_in_order|PDF उसी क्रम में चुनें जिसमें वे जुड़ेंगे
+pick_one_pdf|एक PDF चुनें
+no_images|कोई इमेज नहीं मिली
+no_pdfs|कोई PDF नहीं मिला
+continue_|जारी रखें
+pdf_scan|PDF में स्कैन करें
+scan_hint|कागज़ को समतल जगह पर रखें और फ़्रेम भरकर फ़ोटो लें
+page_count#one|%1$s पेज
+page_count#other|%1$s पेज
+scan_first_page|पहला पेज खींचें
+remove_page|पेज हटाएँ
+document_mode|दस्तावेज़ मोड
+document_mode_note|ब्लैक-ऐंड-व्हाइट, ज़्यादा कंट्रास्ट
+take_photo|फ़ोटो लें
+add_page|पेज जोड़ें
+make_pdf|PDF बनाएँ
+no_camera_app|इस फ़ोन में कोई कैमरा ऐप नहीं मिला।
+ready|हो गया
+files_saved_to_folder#one|%1$s फ़ाइल "%2$s" फ़ोल्डर में सहेजी गई।
+files_saved_to_folder#other|%1$s फ़ाइलें "%2$s" फ़ोल्डर में सहेजी गईं।
+files_created#one|%1$s फ़ाइल बनाई गई।
+files_created#other|%1$s फ़ाइलें बनाई गईं।
+open_folder|फ़ोल्डर खोलें
+open|खोलें
+op_failed|कार्रवाई विफल रही: %1$s
+pdf_creating|PDF बनाया जा रहा है
+pdf_created|PDF बन गया
+pdf_merging|PDF जोड़े जा रहे हैं
+pdf_merged|PDF जुड़ गए
+pdf_splitting_all|PDF बाँटा जा रहा है
+pdf_split_all_done|हर पेज अलग PDF के रूप में सहेजा गया
+pdf_pages_folder|%1$s के पेज
+pdf_rendering|पेजों को इमेज में बदला जा रहा है
+pdf_rendered|पेज इमेज के रूप में सहेजे गए
+pdf_images_folder|%1$s की इमेज
+vault_setup|वॉल्ट सेट करें
+vault_setup_text|वॉल्ट में ले जाई गई फ़ाइलें एन्क्रिप्ट होती हैं; वे गैलरी या दूसरे ऐप में नहीं दिखतीं। कंप्यूटर से भी नहीं खोली जा सकतीं।
+vault_pin_hint|PIN या पासवर्ड (कम से कम %1$s अक्षर)
+repeat_pin|दोबारा
+vault_pin_warning|ज़रूरी: अगर आप PIN भूल गए, तो वॉल्ट की फ़ाइलें किसी भी तरह वापस नहीं मिलेंगी। ज़्यादा सुरक्षा के लिए 6 अक्षरों से लंबा पासवर्ड चुनें।
+vault_locked|वॉल्ट लॉक है
+vault_enter_pin|खोलने के लिए अपना PIN डालें।
+unlock_fingerprint|फ़िंगरप्रिंट से खोलें
+lock|लॉक करें
+change_pin|PIN बदलें
+bio_disable|फ़िंगरप्रिंट बंद करें
+bio_enable_unlock|फ़िंगरप्रिंट से खोलना चालू करें
+move_out_of_vault|वॉल्ट से निकालें
+vault_empty|वॉल्ट खाली है।\n\nफ़ाइलें जोड़ने के लिए ब्राउज़ करें में फ़ाइलें चुनें, फिर ⋮ → वॉल्ट में ले जाएँ।
+vault_delete_title#one|%1$s फ़ाइल हमेशा के लिए मिटाएँ?
+vault_delete_title#other|%1$s फ़ाइलें हमेशा के लिए मिटाएँ?
+vault_delete_text|वॉल्ट से मिटाई गई फ़ाइलें ट्रैश में नहीं जातीं और वापस नहीं मिलतीं। फ़ाइल रखनी है तो पहले "वॉल्ट से निकालें" का इस्तेमाल करें।
+cancel_vazgec|रद्द करें
+new_pin|नया PIN
+vault_not_setup|वॉल्ट अभी सेट नहीं है। होम → निजी वॉल्ट पर जाएँ, PIN चुनें और उसे सेट करें।
+vault_pin|वॉल्ट PIN
+vault_move_text#one|%1$s आइटम एन्क्रिप्ट होकर वॉल्ट में जाएगा; उसे उसकी मूल जगह से हटा दिया जाएगा।
+vault_move_text#other|%1$s आइटम एन्क्रिप्ट होकर वॉल्ट में जाएँगे; उन्हें उनकी मूल जगह से हटा दिया जाएगा।
+pin_too_short|PIN कम से कम %1$s अक्षरों का होना चाहिए
+pin_mismatch|दोनों PIN एक जैसे नहीं हैं
+bio_wrong_vault|फ़िंगरप्रिंट का रिकॉर्ड इस वॉल्ट का नहीं है, PIN से खोलें
+pin_change_failed|PIN नहीं बदला जा सका: %1$s
+items_not_deleted#one|%1$s आइटम मिटाया नहीं जा सका
+items_not_deleted#other|%1$s आइटम मिटाए नहीं जा सके
+open_failed|खोला नहीं जा सका
+pdf_from_images|इमेज से PDF
+pdf_to_images|PDF से इमेज
+pdf_merge|PDF जोड़ें
+pdf_old_page|(पहले %1$d)
+filter_none|कोई नहीं
+filter_mono|ब्लैक-ऐंड-व्हाइट
+filter_sepia|सीपिया
+filter_vivid|चटक
+filter_warm|गर्म
+filter_cool|ठंडा
+filter_fade|फीका
+filter_vintage|विंटेज
+filter_drama|ड्रामा
+tool_crop|काटें
+tool_adjust|एडजस्ट करें
+tool_filter|फ़िल्टर
+tool_draw|बनाएँ
+tool_text|टेक्स्ट
+adj_brightness|चमक
+adj_contrast|कंट्रास्ट
+adj_saturation|सैचुरेशन
+adj_warmth|गर्माहट
+fit_fit|फ़िट करें
+fit_fill|भरें
+fit_zoom|ज़ूम करें
+indicator_brightness|चमक %1$d%%
+indicator_volume|आवाज़ %1$d%%
+doc_open_failed|दस्तावेज़ नहीं खुल सका
+doc_not_found|दस्तावेज़ नहीं मिला
+no_app_for_doc|इस दस्तावेज़ को खोलने वाला कोई ऐप नहीं है
+doc_type_unsupported|इस तरह का दस्तावेज़ ऐप में नहीं खुल सकता
+doc_too_big|यह दस्तावेज़ ऐप में खोलने के लिए बहुत बड़ा है
+doc_prepare_failed|दस्तावेज़ तैयार नहीं हो सका (बहुत बड़ा या असमर्थित सामग्री)
+go_to_page|पेज पर जाएँ
+doc_no_access|इस दस्तावेज़ को ऐक्सेस करने की अनुमति नहीं है
+file_unreadable|फ़ाइल पढ़ी नहीं जा सकी
+doc_open_in_app_failed|यह दस्तावेज़ ऐप में नहीं खुल सका
+doc_preparing|दस्तावेज़ तैयार हो रहा है…
+go|जाएँ
+page_range_hint|1 और %1$s के बीच कोई संख्या डालें
+open_in_other_app|किसी दूसरे ऐप में खोलें
+blocked|ब्लॉक किया गया
+doc_too_complex|दस्तावेज़ बहुत बड़ा या जटिल है
+pdf_closed|PDF बंद हो गया
+doc_no_access_reopen|इस दस्तावेज़ को ऐक्सेस करने की अनुमति नहीं है; इसे भेजने वाले ऐप से फिर से खोलें
+pdf_encrypted|यह PDF एन्क्रिप्टेड है; यह ऐप में नहीं खुल सकता
+pdf_damaged|यह PDF नहीं खुल सका (फ़ाइल खराब हो सकती है)
+page_render_failed|पेज %1$s नहीं बन सका
+text_truncated|फ़ाइल बहुत बड़ी है: पहले 5 MB दिखाए जा रहे हैं
+not_found|कुछ नहीं मिला
+no_folder|कोई फ़ोल्डर नहीं
+save_failed|सहेजा नहीं जा सका
+saved_as|सहेजा गया: %1$s
+undo|पहले जैसा करें
+redo|फिर से करें
+image_open_failed|यह इमेज नहीं खुल सकी
+original|मूल
+thickness|मोटाई
+add_text|टेक्स्ट जोड़ें
+add|जोड़ें
+type_something|कुछ लिखें
+save_photo_how|बदली गई फ़ोटो कैसे सहेजें?
+overwrite_note|अगर आप उसी पर सहेजते हैं, तो मूल फ़ोटो ट्रैश में चली जाती है।
+save_as_copy|कॉपी के रूप में सहेजें
+overwrite|उसी पर सहेजें
+unsaved_title|बदलाव सहेजे नहीं गए
+unsaved_text|अगर आप बाहर निकलते हैं, तो आपके बदलाव खो जाएँगे।
+leave|बाहर निकलें
+crop_free|फ़्री
+rotate_left|बाएँ घुमाएँ
+rotate_right|दाएँ घुमाएँ
+mirror|मिरर करें
+delete_text|टेक्स्ट मिटाएँ
+text_tap_hint|टेक्स्ट को हिलाने या बदलने के लिए उस पर टैप करें
+image_open_failed_short|इमेज नहीं खुल सकी
+video_open_failed|वीडियो नहीं खुल सका
+clips_duration#one|%1$s क्लिप, %2$s
+clips_duration#other|%1$s क्लिप, %2$s
+video_save_failed|वीडियो सहेजा नहीं जा सका
+clip_n|क्लिप %1$s
+move_left|बाएँ ले जाएँ
+move_right|दाएँ ले जाएँ
+remove|हटाएँ
+duration_selected|%1$s चुना गया
+video_unmute|वीडियो की आवाज़ चालू करें
+video_mute|वीडियो की आवाज़ बंद करें
+add_music|संगीत जोड़ें
+remove_music|संगीत हटाएँ
+speed|स्पीड
+pick_music|संगीत चुनें
+add_clip|क्लिप जोड़ें
+clip_add_failed|यह वीडियो जोड़ा नहीं जा सका
+video_saving|वीडियो सहेजा जा रहा है
+seek_back_10_short|−10 से॰
+seek_fwd_10_short|+10 से॰
+speed_2x|2× स्पीड
+unlock|अनलॉक करें
+resume_from|%1$s से जारी रखें
+start_over|शुरू से चलाएँ
+next_video|अगला वीडियो
+previous_video|पिछला वीडियो
+seek_back_10|10 सेकंड पीछे
+seek_fwd_10|10 सेकंड आगे
+subs_and_audio|सबटाइटल और ऑडियो
+pip|पिक्चर-इन-पिक्चर
+playback_speed|चलाने की स्पीड
+subtitles|सबटाइटल
+off|बंद
+no_subtitles|इस वीडियो में सबटाइटल नहीं हैं
+folder_subtitles|फ़ोल्डर के दूसरे सबटाइटल
+subtitle_size|सबटाइटल का आकार
+size_small|छोटा
+size_normal|सामान्य
+size_large|बड़ा
+size_xlarge|बहुत बड़ा
+audio_track|ऑडियो ट्रैक
+video_cant_play|यह वीडियो चलाया नहीं जा सकता
+video_format_unsupported|इस वीडियो का फ़ॉर्मैट समर्थित नहीं है
+track_n|ट्रैक %1$s
+play_v|चलाएँ
+language|भाषा
+language_system|फ़ोन की भाषा
+language_note|पूरे ऐप पर लागू होती है। Android 13 और उसके बाद के वर्शन में आप इसे फ़ोन की ऐप सेटिंग में भी बदल सकते हैं।

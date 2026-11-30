@@ -1,5 +1,7 @@
 package com.dosyam.app.ui.music
 
+import com.dosyam.app.R
+import com.dosyam.app.core.i18n.str
 import androidx.compose.foundation.layout.width
 import android.content.ComponentName
 import android.graphics.BitmapFactory
@@ -129,8 +131,8 @@ fun MusicPlayerScreen(uris: List<String>, titles: List<String>, index: Int, isNe
     ) {
         item {
             Row(verticalAlignment = Alignment.CenterVertically) {
-                IconButton(onClick = onBack) { Icon(Icons.AutoMirrored.Rounded.ArrowBack, "Geri") }
-                Text("Çalıyor", style = MaterialTheme.typography.titleLarge)
+                IconButton(onClick = onBack) { Icon(Icons.AutoMirrored.Rounded.ArrowBack, str(R.string.back)) }
+                Text(str(R.string.now_playing), style = MaterialTheme.typography.titleLarge)
             }
         }
         item {
@@ -164,24 +166,24 @@ fun MusicPlayerScreen(uris: List<String>, titles: List<String>, index: Int, isNe
                 }
                 Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceEvenly, verticalAlignment = Alignment.CenterVertically) {
                     IconButton(onClick = { c?.seekToPreviousMediaItem() }, modifier = Modifier.size(64.dp)) {
-                        Icon(Icons.Rounded.SkipPrevious, "Önceki", Modifier.size(40.dp))
+                        Icon(Icons.Rounded.SkipPrevious, str(R.string.previous), Modifier.size(40.dp))
                     }
                     Box(
                         Modifier.size(76.dp).background(com.dosyam.app.ui.theme.DosyamColors.accentFill, RoundedCornerShape(18.dp))
                             .clickable { c?.let { if (it.isPlaying) it.pause() else it.play() } },
                         contentAlignment = Alignment.Center,
                     ) {
-                        Icon(if (ui.isPlaying) Icons.Rounded.Pause else Icons.Rounded.PlayArrow, if (ui.isPlaying) "Duraklat" else "Çal",
+                        Icon(if (ui.isPlaying) Icons.Rounded.Pause else Icons.Rounded.PlayArrow, if (ui.isPlaying) str(R.string.pause) else str(R.string.play),
                             Modifier.size(44.dp), tint = com.dosyam.app.ui.theme.DosyamColors.onAccentFill)
                     }
                     IconButton(onClick = { c?.seekToNextMediaItem() }, modifier = Modifier.size(64.dp)) {
-                        Icon(Icons.Rounded.SkipNext, "Sonraki", Modifier.size(40.dp))
+                        Icon(Icons.Rounded.SkipNext, str(R.string.next), Modifier.size(40.dp))
                     }
                 }
             }
         }
         if (ui.queue.size > 1) {
-            item { Text("Sıradakiler (${ui.queue.size})", style = MaterialTheme.typography.titleSmall, color = MaterialTheme.colorScheme.onSurfaceVariant) }
+            item { Text(str(R.string.up_next, ui.queue.size), style = MaterialTheme.typography.titleSmall, color = MaterialTheme.colorScheme.onSurfaceVariant) }
             itemsIndexed(ui.queue) { i, title ->
                 val now = i == ui.index
                 Column {

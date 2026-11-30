@@ -1,5 +1,7 @@
 package com.dosyam.app.core.storage
 
+import com.dosyam.app.R
+import com.dosyam.app.core.i18n.str
 import android.content.Context
 import android.os.Environment
 import android.os.StatFs
@@ -24,7 +26,7 @@ fun storageVolumes(context: Context): List<VolumeInfo> {
             val dir = v.directory ?: return@mapNotNull null
             val stat = runCatching { StatFs(dir.path) }.getOrNull() ?: return@mapNotNull null
             VolumeInfo(
-                label = if (v.isPrimary) "Dahili depolama" else v.getDescription(context),
+                label = if (v.isPrimary) str(R.string.internal_storage) else v.getDescription(context),
                 root = dir,
                 totalBytes = stat.totalBytes,
                 freeBytes = stat.availableBytes,

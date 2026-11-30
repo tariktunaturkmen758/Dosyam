@@ -16,6 +16,8 @@ import org.junit.rules.TemporaryFolder
 import java.io.File
 
 class OperationQueueTest {
+    @get:org.junit.Rule val turkish = com.dosyam.app.TurkishStrings()
+
     @get:Rule val tmp = TemporaryFolder()
 
     private val touched = mutableListOf<File>()

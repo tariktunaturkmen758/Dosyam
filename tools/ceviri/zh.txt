@@ -1,0 +1,513 @@
+ks_depolama|存储清理
+ks_ara|搜索
+ks_cop|回收站
+ks_kasa|保险箱
+bos_alan|可用 %1$s
+dolu_alan|已用 %1$s / %2$s
+widget_temizle|清理
+widget_aciklama|存储用量与一键清理
+tanitim_atla|跳过
+tanitim_ileri|下一步
+izin_ver|允许
+tanitim_hosgeldin|欢迎使用 Dosyam
+tanitim_hosgeldin_metin|简洁、无广告的文件管理器。没有网络权限：你的文件绝不会离开手机。
+tanitim_neler|你可以做什么？
+tanitim_temizlik|存储清理
+tanitim_temizlik_metin|查找重复的照片和视频、相似的连拍照片以及大文件。
+tanitim_kasa|保险箱
+tanitim_kasa_metin|加密私密文件，用指纹打开。
+tanitim_oynatici|播放器和查看器
+tanitim_oynatici_metin|视频、音乐、照片、PDF 和 Office 文档都能在应用内直接打开。
+tanitim_pdf|PDF 工具
+tanitim_pdf_metin|合并、拆分、调整页面顺序、转换为图片。
+tanitim_izin|需要一项权限
+tanitim_izin_metin|为了显示和管理你的文件，Android 需要“所有文件访问权限”。在下一个界面找到 Dosyam，开启权限后返回。
+op_copying|正在复制
+op_moving|正在移动
+op_trashing|正在移至回收站
+op_deleting|正在删除
+op_restoring|正在恢复
+op_emptying_trash|正在清空回收站
+op_compressing|正在压缩
+op_extracting|正在解压
+op_to_vault|正在移入保险箱
+op_from_vault|正在移出保险箱
+op_cancelled|操作已取消
+op_preparing|正在准备…
+op_percent|%1$d%%
+op_time_left|剩余 %1$s
+op_with_errors|%1$s，%2$s
+op_errors#other|%d 个错误
+op_done_copy#other|已复制 %d 项
+op_done_move#other|已移动 %d 项
+op_done_trash#other|已将 %d 项移至回收站
+op_done_delete#other|已删除 %d 项
+op_done_restore#other|已恢复 %d 项
+op_done_purge#other|已永久删除 %d 项
+op_done_compress#other|已压缩 %d 项
+op_done_extract#other|已解压 %d 项
+op_done_to_vault#other|已将 %d 项移入保险箱
+op_done_from_vault#other|已将 %d 项移出保险箱
+time_sec|%1$d 秒
+time_min_sec|%1$d 分 %2$02d 秒
+time_hour_min|%1$d 小时 %2$02d 分
+audio_fallback_title|音频
+share|分享
+apk_install_permission|请允许 Dosyam 安装 APK
+open_with|打开方式
+no_app_to_open|没有可以打开此文件的应用
+err_source_missing|找不到源文件
+err_copy_into_self|无法将文件夹复制到其自身内部
+err_unknown|未知错误
+err_no_access|拒绝访问
+err_mkdir|无法创建文件夹：%1$s
+err_read_dir|无法读取文件夹：%1$s
+err_bad_target_path|目标无效：%1$s
+err_copy_incomplete|复制不完整：%1$s
+err_write_target|无法写入目标：%1$s
+err_delete_src_dir|无法删除源文件夹：%1$s
+err_delete_src|无法删除源文件：%1$s
+err_no_space|可用空间不足（需要 %1$s，可用 %2$s）
+err_unexpected|意外错误：%1$s
+err_delete|无法删除：%1$s
+err_bad_target|目标无效
+err_vault_unavailable|保险箱不可用
+err_file_missing|找不到文件：%1$s
+err_to_trash|无法移至回收站：%1$s
+err_bad_location|位置无效：%1$s
+err_restore|无法恢复：%1$s
+err_trash_dir|无法创建回收站文件夹
+err_bad_source|源无效：%1$s
+pdf_err_merge_two|请至少选择两个 PDF 进行合并
+pdf_err_one_page|请至少选择一页
+pdf_err_one_image|请至少选择一张图片
+pdf_err_encrypted_name|不支持加密的 PDF：%1$s
+pdf_err_encrypted|不支持加密的 PDF
+pdf_err_read|无法读取 PDF：%1$s
+err_target_exists|目标文件已存在：%1$s
+err_read_image|无法读取图片：%1$s
+internal_storage|内部存储
+bio_unavailable|指纹不可用：%1$s
+bio_enable|开启指纹
+bio_no_record|找不到指纹记录，请用 PIN 解锁
+bio_changed|指纹已更改。请先用 PIN 解锁，再重新开启指纹。
+vault_unlock|解锁保险箱
+bio_use_pin|使用 PIN
+bio_failed|验证失败
+vault_err_exists|保险箱已设置
+vault_err_verify|无法验证加密副本：%1$s
+vault_err_delete_original|无法删除原文件：%1$s
+vault_err_decrypt|无法解密：%1$s
+vault_err_dir|无法创建保险箱文件夹
+vault_err_write_header|无法保存保险箱信息
+vault_err_header|保险箱信息已损坏
+notif_channel_ops|文件操作
+cancel|取消
+cat_images|图片
+cat_videos|视频
+cat_audio|音频
+cat_documents|文档
+cat_pdfs|PDF
+cat_apks|APK
+cat_archives|压缩包
+conflict_title|已存在同名项目
+conflict_text|目标位置已存在“%1$s”。
+apply_to_all|全部应用
+skip|跳过
+keep_both|保留两者
+replace|替换
+confirm_trash_title|移至回收站？
+confirm_delete_title|永久删除？
+confirm_trash_text#other|%1$s 项将被移至回收站。你可以在 30 天内恢复。
+confirm_delete_text#other|%1$s 项将被永久删除。此操作无法撤消。
+delete_permanently|永久删除
+move_to_trash|移至回收站
+delete|删除
+prop_location|位置
+prop_size|大小
+calculating|正在计算…
+prop_modified|修改时间
+prop_type|类型
+folder|文件夹
+unknown|未知
+ok|确定
+folder_size_detail|%1$s，%2$s 个文件，%3$s 个文件夹
+extract_text|压缩包将解压到名为“%1$s”的新文件夹中。
+extract|解压
+sort_name|名称
+sort_date|日期
+folder_empty|此文件夹为空
+no_files_here|这里没有文件
+new_folder|新建文件夹
+rename|重命名
+save|保存
+create|创建
+compress_zip|压缩为 ZIP
+archive_default_name|压缩包
+compress|压缩
+back|返回
+storage_volume|存储设备
+more|更多
+hide_hidden|不显示隐藏文件
+show_hidden|显示隐藏文件
+refresh|刷新
+fav_remove|从收藏中移除
+fav_add|添加到收藏
+view_list|列表
+view_grid|网格
+view_gallery|图库
+sort_asc|升序
+sort_desc|降序
+item_count#other|%1$s 项
+name_empty|名称不能为空
+name_slash|名称不能包含“/”
+name_reserved|不能使用此名称
+name_too_long|名称太长
+name_taken|已存在同名项目
+pin_wrong|PIN 错误
+invalid_location|位置无效
+rename_failed|无法重命名
+mkdir_not_here|无法在此处创建文件夹
+mkdir_failed|无法创建文件夹
+folder_unreadable|无法打开此文件夹
+all_files|所有文件
+selected|已选择
+details|详细信息
+paste_go_to_target|前往目标文件夹
+paste_here|粘贴到此处
+close_selection|关闭选择
+selected_count|已选择 %1$s 项
+select_all|全选
+copy|复制
+move|移动
+fav_toggle|添加到收藏 / 从收藏中移除
+move_to_vault|移入保险箱
+settings|设置
+downloads|下载
+pdf_tools|PDF 工具
+secret_vault|私密保险箱
+trash|回收站
+recently_added|最近添加
+search_files|搜索文件
+system_and_other|系统和其他
+analyze|分析
+battery_hint_title|长时间操作提示
+open_settings|打开设置
+later|以后再说
+nav_home|首页
+nav_browse|浏览
+search_hint|搜索文件和文件夹
+clear|清除
+no_results|无结果
+open_location|打开所在位置
+empty_trash|清空回收站
+restore|恢复
+trash_empty|回收站为空
+empty_trash_title|清空回收站？
+empty_action|清空
+battery_hint_text|为避免长时间复制被中断，请将 Dosyam 的电池设置改为“无限制”：应用信息 → 省电策略 → 无限制。
+paste_will_move#other|将移动 %1$d 项
+paste_will_copy#other|将复制 %1$d 项
+trash_deleted_today|今天删除
+trash_purge_soon|即将被永久删除
+trash_deleted_days_ago#other|%1$d 天前删除
+trash_purge_in_days#other|将在 %1$d 天后永久删除
+sec_duplicates|重复文件
+sec_shots|相似照片
+sec_large|大文件
+sec_apks|APK 安装包
+sec_empty_dirs|空文件夹
+cat_folders|文件夹
+cat_other|其他文件
+trash_empty_short|空
+trash_size_detail|%1$s，30 天后自动删除
+wiped_groups_warning#other|有 %1$d 组的所有副本都已选中：这些文件将不会保留任何副本。
+group_similar_photos#other|%1$d 张重复照片（名称/大小不同）
+group_similar_videos#other|%1$d 个重复视频（名称/大小不同）
+storage|存储
+scanning_files|正在扫描，%1$s 个文件
+files_scanned#other|已扫描 %1$s 个文件
+rescan|重新扫描
+of_total_used|  / %1$s 已用
+system_and_apps|系统和应用
+cleanup|清理
+comparing_contents|正在比较内容，%1$s%%
+no_duplicates|未发现重复文件
+groups_reclaimable#other|%1$s 组，可释放 %2$s
+shots_searching|与重复文件一起查找
+no_shots|没有相似的连拍照片
+no_large_files|没有超过 25 MB 的文件
+files_with_size#other|%1$s 个文件，%2$s
+none|无
+folder_count#other|%1$s 个文件夹
+select_none|不选
+select_suggested|推荐
+select_all_short|全部
+group_shots#other|%1$s 张相似照片
+group_copies#other|%1$s 个副本，%2$s
+all_selected_caps|已全选
+wiped_groups_short#other|%1$s | %2$s 组的所有副本已选中
+delete_n_items#other|删除 %1$s 项？
+empty_dirs_delete_note|空文件夹将被永久删除；其中没有文件。
+size_delete_permanent|%1$s 将被永久删除。此操作无法撤消。
+size_to_trash|%1$s 将被移至回收站；你可以在 30 天内恢复。
+will_keep_suffix|  保留
+close|关闭
+will_delete|删除
+will_keep|保留
+theme|主题
+theme_dark|深色
+theme_light|浅色
+theme_system|跟随系统
+app_icon|应用图标
+app_icon_note|主屏幕上的图标会在几秒内更换。强调色会随图标变化；你也可以在下方单独选择。
+accent_color|强调色
+default_view|默认视图
+default_sort|默认排序
+files_section|文件
+show_hidden_note|名称以点开头的文件和文件夹
+use_trash|删除时使用回收站
+use_trash_note|已删除的项目可在 30 天内恢复
+video_section|视频
+autoplay_next|播放结束后播放下一个视频
+autoplay_next_note|文件夹中的下一个视频会自动开始
+battery|电池
+battery_unrestrict|取消电池限制
+battery_unrestrict_note|为避免长时间复制被中断：应用信息 → 省电策略 → 无限制
+about|关于
+about_text|Dosyam %1$s。无广告，无网络权限。
+icon_navy|藏青
+icon_sunset|日落
+icon_forest|森林
+icon_night|夜晚
+icon_amber|琥珀
+accent_blue|蓝色
+accent_coral|珊瑚色
+accent_green|绿色
+accent_orange|橙色
+accent_amber|琥珀色
+accent_wallpaper|取自壁纸（手机配色）
+play_video|播放视频
+unmute|取消静音
+mute|静音
+edit|编辑
+now_playing|正在播放
+previous|上一首
+pause|暂停
+play|播放
+next|下一首
+up_next|接下来播放（%1$s）
+pdf_manage_pages|管理页面
+pdf_split|拆分 PDF
+pdf_open_failed|无法打开此 PDF（可能已加密或损坏）。
+page_n|第 %1$s 页
+move_earlier|前移
+rotate|旋转
+delete_page|删除页面
+move_later|后移
+pdf_pages_original_kept#other|%1$s 页；原文件不会改变
+pdf_pages_hint|调整页面顺序、旋转或删除页面
+pdf_save_new|保存为新 PDF
+pdf_each_page|每页单独保存
+select_pages|选择页面
+pdf_from_n_pages#other|用 %1$s 页生成 PDF
+clear_selection|清除选择
+pdf_name|PDF 名称
+pdf_default_images|图片
+pdf_merged_name|合并后的 PDF 名称
+pdf_merged_file|%1$s（合并）.pdf
+scan_name|扫描件名称
+scan_default|扫描件
+pdf_new_name|新 PDF 名称
+pdf_edited_file|%1$s（已编辑）.pdf
+pdf_saving|正在保存 PDF
+pdf_saved|已保存编辑后的 PDF
+pdf_split_file|%1$s（%2$s 页）.pdf
+pdf_splitting|正在拆分页面
+pdf_split_done|所选页面已生成新 PDF
+pdf_tools_note|全部在你的手机上完成；你的文件不会被发送到任何地方
+pdf_create_convert|创建和转换
+pdf_edit_manage|编辑和管理
+pdf_tools_footer|合并、拆分和编辑页面不会把页面转换成图片：文字仍可选择。原文件永远不会被覆盖；结果始终是一个新文件。
+pick_images_in_order|按页面顺序选择图片
+pick_pdfs_in_order|按合并顺序选择 PDF
+pick_one_pdf|选择一个 PDF
+no_images|未找到图片
+no_pdfs|未找到 PDF
+continue_|继续
+pdf_scan|扫描为 PDF
+scan_hint|将纸张放在平整的地方，让它填满取景框
+page_count#other|%1$s 页
+scan_first_page|拍摄第一页
+remove_page|移除页面
+document_mode|文档模式
+document_mode_note|黑白、高对比度
+take_photo|拍照
+add_page|添加页面
+make_pdf|生成 PDF
+no_camera_app|这部手机上没有相机应用。
+ready|完成
+files_saved_to_folder#other|已将 %1$s 个文件保存到“%2$s”文件夹。
+files_created#other|已创建 %1$s 个文件。
+open_folder|打开文件夹
+open|打开
+op_failed|操作失败：%1$s
+pdf_creating|正在创建 PDF
+pdf_created|已创建 PDF
+pdf_merging|正在合并 PDF
+pdf_merged|已合并 PDF
+pdf_splitting_all|正在拆分 PDF
+pdf_split_all_done|每一页都已保存为单独的 PDF
+pdf_pages_folder|%1$s 的页面
+pdf_rendering|正在将页面转换为图片
+pdf_rendered|页面已保存为图片
+pdf_images_folder|%1$s 的图片
+vault_setup|设置保险箱
+vault_setup_text|移入保险箱的文件会被加密；它们不会出现在图库或其他应用中，即使连接电脑也无法打开。
+vault_pin_hint|PIN 或密码（至少 %1$s 个字符）
+repeat_pin|再次输入
+vault_pin_warning|重要：如果忘记 PIN，保险箱中的文件将无法以任何方式恢复。为了更安全，请选择长度超过 6 个字符的密码。
+vault_locked|保险箱已锁定
+vault_enter_pin|输入 PIN 解锁。
+unlock_fingerprint|用指纹解锁
+lock|锁定
+change_pin|更改 PIN
+bio_disable|关闭指纹
+bio_enable_unlock|开启指纹解锁
+move_out_of_vault|移出保险箱
+vault_empty|保险箱是空的。\n\n要添加文件，请在“浏览”中选择文件，然后点 ⋮ → 移入保险箱。
+vault_delete_title#other|永久删除 %1$s 个文件？
+vault_delete_text|从保险箱中删除的文件不会进入回收站，也无法恢复。如需保留文件，请先使用“移出保险箱”。
+cancel_vazgec|取消
+new_pin|新 PIN
+vault_not_setup|尚未设置保险箱。请前往 首页 → 私密保险箱，设置 PIN 后完成设置。
+vault_pin|保险箱 PIN
+vault_move_text#other|%1$s 项将被加密并移入保险箱；它们会从原位置移除。
+pin_too_short|PIN 至少需要 %1$s 个字符
+pin_mismatch|两次输入的 PIN 不一致
+bio_wrong_vault|指纹记录不属于此保险箱，请用 PIN 解锁
+pin_change_failed|无法更改 PIN：%1$s
+items_not_deleted#other|有 %1$s 项无法删除
+open_failed|无法打开
+pdf_from_images|图片转 PDF
+pdf_to_images|PDF 转图片
+pdf_merge|合并 PDF
+pdf_old_page|（原第 %1$d 页）
+filter_none|无
+filter_mono|黑白
+filter_sepia|棕褐
+filter_vivid|鲜艳
+filter_warm|暖色
+filter_cool|冷色
+filter_fade|褪色
+filter_vintage|复古
+filter_drama|戏剧
+tool_crop|裁剪
+tool_adjust|调整
+tool_filter|滤镜
+tool_draw|画笔
+tool_text|文字
+adj_brightness|亮度
+adj_contrast|对比度
+adj_saturation|饱和度
+adj_warmth|色温
+fit_fit|适应
+fit_fill|填充
+fit_zoom|放大
+indicator_brightness|亮度 %1$d%%
+indicator_volume|音量 %1$d%%
+doc_open_failed|无法打开文档
+doc_not_found|找不到文档
+no_app_for_doc|没有可以打开此文档的应用
+doc_type_unsupported|此类文档无法在应用内打开
+doc_too_big|此文档太大，无法在应用内打开
+doc_prepare_failed|无法准备文档（文件太大或内容不受支持）
+go_to_page|跳转到页面
+doc_no_access|没有访问此文档的权限
+file_unreadable|无法读取文件
+doc_open_in_app_failed|无法在应用内打开此文档
+doc_preparing|正在准备文档…
+go|跳转
+page_range_hint|请输入 1 到 %1$s 之间的数字
+open_in_other_app|用其他应用打开
+blocked|已拦截
+doc_too_complex|文档太大或太复杂
+pdf_closed|PDF 已关闭
+doc_no_access_reopen|没有访问此文档的权限；请从发送它的应用重新打开
+pdf_encrypted|此 PDF 已加密；无法在应用内打开
+pdf_damaged|无法打开此 PDF（文件可能已损坏）
+page_render_failed|无法绘制第 %1$s 页
+text_truncated|文件太大：仅显示前 5 MB
+not_found|未找到任何内容
+no_folder|没有文件夹
+save_failed|无法保存
+saved_as|已保存：%1$s
+undo|撤消
+redo|重做
+image_open_failed|无法打开此图片
+original|原图
+thickness|粗细
+add_text|添加文字
+add|添加
+type_something|输入文字
+save_photo_how|如何保存编辑后的照片？
+overwrite_note|如果覆盖保存，原图会被移至回收站。
+save_as_copy|另存为副本
+overwrite|覆盖
+unsaved_title|更改尚未保存
+unsaved_text|如果离开，你的编辑将会丢失。
+leave|离开
+crop_free|自由
+rotate_left|向左旋转
+rotate_right|向右旋转
+mirror|镜像
+delete_text|删除文字
+text_tap_hint|点按文字可移动或修改
+image_open_failed_short|无法打开图片
+video_open_failed|无法打开视频
+clips_duration#other|%1$s 个片段，%2$s
+video_save_failed|无法保存视频
+clip_n|片段 %1$s
+move_left|左移
+move_right|右移
+remove|移除
+duration_selected|已选 %1$s
+video_unmute|开启视频声音
+video_mute|关闭视频声音
+add_music|添加音乐
+remove_music|移除音乐
+speed|速度
+pick_music|选择音乐
+add_clip|添加片段
+clip_add_failed|无法添加此视频
+video_saving|正在保存视频
+seek_back_10_short|−10 秒
+seek_fwd_10_short|+10 秒
+speed_2x|2 倍速
+unlock|解锁
+resume_from|从 %1$s 继续播放
+start_over|从头播放
+next_video|下一个视频
+previous_video|上一个视频
+seek_back_10|后退 10 秒
+seek_fwd_10|前进 10 秒
+subs_and_audio|字幕和音频
+pip|画中画
+playback_speed|播放速度
+subtitles|字幕
+off|关闭
+no_subtitles|此视频没有字幕
+folder_subtitles|文件夹中的其他字幕
+subtitle_size|字幕大小
+size_small|小
+size_normal|正常
+size_large|大
+size_xlarge|特大
+audio_track|音轨
+video_cant_play|无法播放此视频
+video_format_unsupported|不支持此视频的格式
+track_n|音轨 %1$s
+play_v|播放
+language|语言
+language_system|手机语言
+language_note|适用于整个应用。在 Android 13 及更高版本中，你也可以在手机的应用设置中更改。

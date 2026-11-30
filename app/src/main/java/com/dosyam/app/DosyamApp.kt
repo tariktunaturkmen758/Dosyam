@@ -18,8 +18,13 @@ class DosyamApp : Application(), SingletonImageLoader.Factory {
     lateinit var container: AppContainer
         private set
 
+    override fun attachBaseContext(base: android.content.Context) {
+        super.attachBaseContext(com.dosyam.app.core.i18n.AppLanguage.wrap(base))
+    }
+
     override fun onCreate() {
         super.onCreate()
+        com.dosyam.app.core.i18n.AppLanguage.init(this)
         container = AppContainer(this)
         // İşlem başlayınca ön plan servisini aç: ekran kapansa da kopyalama sürsün.
         container.appScope.launch {

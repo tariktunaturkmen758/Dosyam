@@ -1,5 +1,7 @@
 package com.dosyam.app.core.ops
 
+import com.dosyam.app.R
+import com.dosyam.app.core.i18n.str
 import com.dosyam.app.core.util.uniqueName
 import java.io.File
 import java.io.IOException
@@ -24,7 +26,7 @@ object ZipOps {
         try {
             ZipOutputStream(stream.buffered(BUF)).use { out ->
                 for (src in sources) {
-                    val base = src.parentFile ?: throw IOException("Geçersiz kaynak: ${src.path}")
+                    val base = src.parentFile ?: throw IOException(str(R.string.err_bad_source, src.path))
                     src.walkTopDown().forEach { f ->
                         if (cancelled()) throw OperationCancelledException()
                         val rel = f.relativeTo(base).invariantSeparatorsPath
@@ -49,7 +51,7 @@ object ZipOps {
     fun unzip(zipFile: File, destDir: File, onBytes: (Long) -> Unit, cancelled: () -> Boolean): File {
         val baseName = zipFile.name.substringBeforeLast('.', zipFile.name)
         val folder = File(destDir, uniqueName(baseName, true) { File(destDir, it).exists() })
-        if (!folder.mkdirs()) throw IOException("Klasör oluşturulamadı: ${folder.name}")
+        if (!folder.mkdirs()) throw IOException(str(R.string.err_mkdir, folder.name))
         val root = folder.canonicalPath + File.separator
         var done = 0L
         try {

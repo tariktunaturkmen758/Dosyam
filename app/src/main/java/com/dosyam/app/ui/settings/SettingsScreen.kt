@@ -1,5 +1,7 @@
 package com.dosyam.app.ui.settings
 
+import com.dosyam.app.R
+import com.dosyam.app.core.i18n.str
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.Box
@@ -71,17 +73,22 @@ fun SettingsScreen(repo: SettingsRepository, onBack: () -> Unit) {
     val version = remember { runCatching { context.packageManager.getPackageInfo(context.packageName, 0).versionName }.getOrNull().orEmpty() }
 
     Column(Modifier.fillMaxSize().statusBarsPadding()) {
-        com.dosyam.app.ui.theme.ScreenHeader("Ayarlar", onBack)
+        com.dosyam.app.ui.theme.ScreenHeader(str(R.string.settings), onBack)
         LazyColumn(contentPadding = PaddingValues(bottom = bottomContentPadding())) {
             item {
-                Section("Tema") {
-                    Choices(listOf(ThemeMode.DARK to "Koyu", ThemeMode.LIGHT to "Açık", ThemeMode.SYSTEM to "Sistem"), s.theme) { v ->
+                Section(str(R.string.language)) {
+                    LanguagePicker()
+                }
+            }
+            item {
+                Section(str(R.string.theme)) {
+                    Choices(listOf(ThemeMode.DARK to str(R.string.theme_dark), ThemeMode.LIGHT to str(R.string.theme_light), ThemeMode.SYSTEM to str(R.string.theme_system)), s.theme) { v ->
                         update { it.copy(theme = v) }
                     }
                 }
             }
             item {
-                Section("Uygulama simgesi") {
+                Section(str(R.string.app_icon)) {
                     IconPicker(selected = icon) { v ->
                         icon = v
                         AppIcon.apply(context, v)
@@ -89,53 +96,53 @@ fun SettingsScreen(repo: SettingsRepository, onBack: () -> Unit) {
                         update { it.copy(accent = v.accent) }
                     }
                     Text(
-                        "Ana ekrandaki simge birkaç saniye içinde değişir. Vurgu rengi de simgeye uyar; aşağıdan ayrıca seçebilirsin.",
+                        str(R.string.app_icon_note),
                         style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
                 }
             }
             item {
-                Section("Vurgu rengi") {
+                Section(str(R.string.accent_color)) {
                     AccentPicker(s.accent) { v -> update { it.copy(accent = v) } }
                 }
             }
             item {
-                Section("Varsayılan görünüm") {
-                    Choices(listOf(ViewMode.LIST to "Liste", ViewMode.GRID to "Izgara", ViewMode.GALLERY to "Galeri"), s.viewMode) { v ->
+                Section(str(R.string.default_view)) {
+                    Choices(listOf(ViewMode.LIST to str(R.string.view_list), ViewMode.GRID to str(R.string.view_grid), ViewMode.GALLERY to str(R.string.view_gallery)), s.viewMode) { v ->
                         update { it.copy(viewMode = v) }
                     }
                 }
             }
             item {
-                Section("Varsayılan sıralama") {
+                Section(str(R.string.default_sort)) {
                     Choices(
-                        listOf(SortField.NAME to "Ad", SortField.DATE to "Tarih", SortField.SIZE to "Boyut", SortField.TYPE to "Tür"),
+                        listOf(SortField.NAME to str(R.string.sort_name), SortField.DATE to str(R.string.sort_date), SortField.SIZE to str(R.string.prop_size), SortField.TYPE to str(R.string.prop_type)),
                         s.sort.field,
                     ) { v -> update { it.copy(sort = it.sort.copy(field = v)) } }
-                    Choices(listOf(true to "Artan", false to "Azalan"), s.sort.ascending) { v ->
+                    Choices(listOf(true to str(R.string.sort_asc), false to str(R.string.sort_desc)), s.sort.ascending) { v ->
                         update { it.copy(sort = it.sort.copy(ascending = v)) }
                     }
                 }
             }
             item {
-                Section("Dosyalar") {
-                    Toggle("Gizli dosyaları göster", "Adı nokta ile başlayan dosya ve klasörler", s.showHidden) { v ->
+                Section(str(R.string.files_section)) {
+                    Toggle(str(R.string.show_hidden), str(R.string.show_hidden_note), s.showHidden) { v ->
                         update { it.copy(showHidden = v) }
                     }
-                    Toggle("Silerken çöp kutusunu kullan", "Silinenler 30 gün boyunca geri getirilebilir", s.useTrash) { v ->
+                    Toggle(str(R.string.use_trash), str(R.string.use_trash_note), s.useTrash) { v ->
                         update { it.copy(useTrash = v) }
                     }
                 }
             }
             item {
-                Section("Video") {
-                    Toggle("Bitince sonraki videoyu oynat", "Klasördeki bir sonraki video kendiliğinden başlar", s.autoNext) { v ->
+                Section(str(R.string.video_section)) {
+                    Toggle(str(R.string.autoplay_next), str(R.string.autoplay_next_note), s.autoNext) { v ->
                         update { it.copy(autoNext = v) }
                     }
                 }
             }
             item {
-                Section("Pil") {
+                Section(str(R.string.battery)) {
                     Column(
                         Modifier.fillMaxWidth().clip(MaterialTheme.shapes.small).clickable {
                             context.startActivity(
@@ -144,17 +151,17 @@ fun SettingsScreen(repo: SettingsRepository, onBack: () -> Unit) {
                             )
                         }.padding(vertical = 8.dp),
                     ) {
-                        Text("Pil kısıtlamasını kaldır", style = MaterialTheme.typography.titleMedium)
+                        Text(str(R.string.battery_unrestrict), style = MaterialTheme.typography.titleMedium)
                         Text(
-                            "Uzun kopyalamalar yarıda kesilmesin diye: Uygulama bilgisi → Pil tasarrufu → Kısıtlama yok",
+                            str(R.string.battery_unrestrict_note),
                             style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant,
                         )
                     }
                 }
             }
             item {
-                Section("Hakkında") {
-                    Text("Dosyam $version. Reklamsız, internet izni yok.", style = MaterialTheme.typography.bodyMedium)
+                Section(str(R.string.about)) {
+                    Text(str(R.string.about_text, version), style = MaterialTheme.typography.bodyMedium)
                 }
             }
         }
@@ -206,6 +213,45 @@ private fun Toggle(title: String, subtitle: String, checked: Boolean, onChange: 
     }
 }
 
+/** Uygulama dili: telefonun dili ya da listedeki dillerden biri; her dil kendi adıyla yazılır. */
+@Composable
+private fun LanguagePicker() {
+    val context = LocalContext.current
+    val activity = context as? android.app.Activity ?: return
+    var open by remember { mutableStateOf(false) }
+    val current = remember { com.dosyam.app.core.i18n.AppLanguage.current(context) }
+    val options = listOf("" to str(R.string.language_system)) + com.dosyam.app.core.i18n.AppLanguage.options
+    val label = options.firstOrNull { it.first == current }?.second
+        ?: options.firstOrNull { current.startsWith(it.first) && it.first.isNotEmpty() }?.second ?: options.first().second
+    Column(Modifier.fillMaxWidth().clip(MaterialTheme.shapes.small).clickable { open = true }.padding(vertical = 8.dp)) {
+        Text(label, style = MaterialTheme.typography.titleMedium)
+        Text(str(R.string.language_note), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+    }
+    if (open) {
+        androidx.compose.material3.AlertDialog(
+            onDismissRequest = { open = false },
+            title = { Text(str(R.string.language)) },
+            text = {
+                LazyColumn {
+                    items(options) { (tag, name) ->
+                        Row(
+                            Modifier.fillMaxWidth().clip(MaterialTheme.shapes.small).clickable {
+                                open = false
+                                if (tag != current) com.dosyam.app.core.i18n.AppLanguage.set(activity, tag)
+                            }.padding(vertical = 12.dp),
+                            verticalAlignment = Alignment.CenterVertically,
+                        ) {
+                            androidx.compose.material3.RadioButton(selected = tag == current, onClick = null)
+                            Text(name, Modifier.padding(start = 12.dp), style = MaterialTheme.typography.bodyLarge)
+                        }
+                    }
+                }
+            },
+            confirmButton = { androidx.compose.material3.TextButton(onClick = { open = false }) { Text(str(R.string.cancel)) } },
+        )
+    }
+}
+
 @Composable
 private fun IconPicker(selected: AppIcon, onSelect: (AppIcon) -> Unit) {
     val context = LocalContext.current
@@ -229,12 +275,12 @@ private fun IconPicker(selected: AppIcon, onSelect: (AppIcon) -> Unit) {
 }
 
 private fun iconName(ic: AppIcon) = when (ic) {
-    AppIcon.NAVY -> "Lacivert"
-    AppIcon.SUNSET -> "Gün batımı"
-    AppIcon.FOREST -> "Orman"
-    AppIcon.NIGHT -> "Gece"
-    AppIcon.LIGHT -> "Açık"
-    AppIcon.AMBER -> "Amber"
+    AppIcon.NAVY -> str(R.string.icon_navy)
+    AppIcon.SUNSET -> str(R.string.icon_sunset)
+    AppIcon.FOREST -> str(R.string.icon_forest)
+    AppIcon.NIGHT -> str(R.string.icon_night)
+    AppIcon.LIGHT -> str(R.string.theme_light)
+    AppIcon.AMBER -> str(R.string.icon_amber)
 }
 
 @Composable
@@ -263,10 +309,10 @@ private fun AccentPicker(selected: Accent, onSelect: (Accent) -> Unit) {
 }
 
 private fun accentName(a: Accent) = when (a) {
-    Accent.BLUE -> "Mavi"
-    Accent.CORAL -> "Mercan"
-    Accent.GREEN -> "Yeşil"
-    Accent.ORANGE -> "Turuncu"
-    Accent.AMBER -> "Kehribar"
-    Accent.WALLPAPER -> "Duvar kâğıdından (telefonun renkleri)"
+    Accent.BLUE -> str(R.string.accent_blue)
+    Accent.CORAL -> str(R.string.accent_coral)
+    Accent.GREEN -> str(R.string.accent_green)
+    Accent.ORANGE -> str(R.string.accent_orange)
+    Accent.AMBER -> str(R.string.accent_amber)
+    Accent.WALLPAPER -> str(R.string.accent_wallpaper)
 }

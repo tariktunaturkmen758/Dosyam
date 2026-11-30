@@ -1,5 +1,7 @@
 package com.dosyam.app.player
 
+import com.dosyam.app.R
+import com.dosyam.app.core.i18n.str
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -33,28 +35,28 @@ fun PlayerSheetContent(sheet: PlayerSheet, ui: PlayerUi, vm: PlayerViewModel, su
         ) {
             when (sheet) {
                 PlayerSheet.SPEED -> {
-                    Title("Oynatma hızı")
+                    Title(str(R.string.playback_speed))
                     SPEEDS.forEach { sp ->
                         Choice("${if (sp % 1f == 0f) sp.toInt() else sp}×", selected = ui.speed == sp) { vm.setSpeed(sp); onDismiss() }
                     }
                 }
                 PlayerSheet.SUBTITLES -> {
-                    Title("Altyazı")
-                    Choice("Kapalı", selected = ui.subtitlesOff) { vm.setSubtitlesOff(true) }
+                    Title(str(R.string.subtitles))
+                    Choice(str(R.string.off), selected = ui.subtitlesOff) { vm.setSubtitlesOff(true) }
                     ui.textTracks.forEach { t -> Choice(t.label, selected = !ui.subtitlesOff && t.selected) { vm.selectTrack(t) } }
-                    if (ui.textTracks.isEmpty()) Note("Bu videoda altyazı yok")
+                    if (ui.textTracks.isEmpty()) Note(str(R.string.no_subtitles))
                     if (ui.otherSubtitleFiles.isNotEmpty()) {
-                        Title("Klasördeki diğer altyazılar")
+                        Title(str(R.string.folder_subtitles))
                         ui.otherSubtitleFiles.forEach { f -> Choice(f.name, selected = false) { vm.addSubtitle(f); onDismiss() } }
                     }
-                    Title("Altyazı boyutu")
+                    Title(str(R.string.subtitle_size))
                     Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                        listOf(0.8f to "Küçük", 1f to "Normal", 1.3f to "Büyük", 1.6f to "Çok büyük").forEach { (v, l) ->
+                        listOf(0.8f to str(R.string.size_small), 1f to str(R.string.size_normal), 1.3f to str(R.string.size_large), 1.6f to str(R.string.size_xlarge)).forEach { (v, l) ->
                             FilterChip(selected = subtitleScale == v, onClick = { onScale(v) }, label = { Text(l) })
                         }
                     }
                     if (ui.audioTracks.size > 1) {
-                        Title("Ses parçası")
+                        Title(str(R.string.audio_track))
                         ui.audioTracks.forEach { t -> Choice(t.label, selected = t.selected) { vm.selectTrack(t) } }
                     }
                 }

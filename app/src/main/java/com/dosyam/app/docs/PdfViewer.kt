@@ -1,5 +1,7 @@
 package com.dosyam.app.docs
 
+import com.dosyam.app.R
+import com.dosyam.app.core.i18n.str
 import android.graphics.Bitmap
 import android.graphics.Color
 import android.graphics.pdf.PdfRenderer
@@ -71,7 +73,7 @@ class PdfDocument(source: DocumentSource, context: android.content.Context) : Au
 
     private suspend fun <T> locked(block: () -> T): T = lock.withLock {
         withContext(Dispatchers.IO) {
-            if (closed) throw CancellationException("PDF kapatıldı")
+            if (closed) throw CancellationException(str(R.string.pdf_closed))
             block()
         }
     }
@@ -129,9 +131,9 @@ fun PdfViewer(source: DocumentSource, state: LazyListState, onPageCount: (Int) -
             .onFailure { e ->
                 onError(
                     when (e) {
-                        is DocumentAccessDenied -> "Bu belgeye erişim izni yok; belgeyi gönderen uygulamadan yeniden açın"
-                        is SecurityException -> "Bu PDF şifreli; uygulama içinde açılamıyor"
-                        else -> "Bu PDF açılamadı (dosya bozuk olabilir)"
+                        is DocumentAccessDenied -> str(R.string.doc_no_access_reopen)
+                        is SecurityException -> str(R.string.pdf_encrypted)
+                        else -> str(R.string.pdf_damaged)
                     },
                 )
             }
@@ -158,8 +160,8 @@ fun PdfViewer(source: DocumentSource, state: LazyListState, onPageCount: (Int) -
                     val result = page
                     val bitmap = result?.getOrNull()
                     when {
-                        bitmap != null -> Image(bitmap.asImageBitmap(), "Sayfa ${index + 1}", Modifier.fillMaxSize())
-                        result != null -> Text("Sayfa ${index + 1} çizilemedi", color = androidx.compose.ui.graphics.Color.DarkGray)
+                        bitmap != null -> Image(bitmap.asImageBitmap(), str(R.string.page_n, index + 1), Modifier.fillMaxSize())
+                        result != null -> Text(str(R.string.page_render_failed, index + 1), color = androidx.compose.ui.graphics.Color.DarkGray)
                         else -> CircularProgressIndicator(Modifier.padding(24.dp))
                     }
                 }

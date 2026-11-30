@@ -1,17 +1,22 @@
 package com.dosyam.app.core.model
 
+import com.dosyam.app.R
+import com.dosyam.app.core.i18n.str
 import java.io.File
 
 enum class FileKind { FOLDER, IMAGE, VIDEO, AUDIO, PDF, DOCUMENT, ARCHIVE, APK, OTHER }
 
-enum class Category(val label: String, val kind: FileKind) {
-    IMAGES("Görseller", FileKind.IMAGE),
-    VIDEOS("Videolar", FileKind.VIDEO),
-    AUDIO("Sesler", FileKind.AUDIO),
-    DOCUMENTS("Belgeler", FileKind.DOCUMENT),
-    PDF("PDF'ler", FileKind.PDF),
-    APK("APK'lar", FileKind.APK),
-    ARCHIVES("Arşivler", FileKind.ARCHIVE),
+enum class Category(val labelRes: Int, val kind: FileKind) {
+    IMAGES(R.string.cat_images, FileKind.IMAGE),
+    VIDEOS(R.string.cat_videos, FileKind.VIDEO),
+    AUDIO(R.string.cat_audio, FileKind.AUDIO),
+    DOCUMENTS(R.string.cat_documents, FileKind.DOCUMENT),
+    PDF(R.string.cat_pdfs, FileKind.PDF),
+    APK(R.string.cat_apks, FileKind.APK),
+    ARCHIVES(R.string.cat_archives, FileKind.ARCHIVE),
+    ;
+
+    val label: String get() = str(labelRes)
 }
 
 data class FileItem(

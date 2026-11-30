@@ -1,5 +1,7 @@
 package com.dosyam.app.core.ops
 
+import com.dosyam.app.R
+import com.dosyam.app.core.i18n.str
 import com.dosyam.app.core.util.formatSize
 import com.dosyam.app.core.util.uniqueName
 import java.io.File
@@ -15,7 +17,7 @@ fun interface ByteCopier {
     fun copy(src: File, dst: File, onBytes: (Long) -> Unit, cancelled: () -> Boolean, sync: Boolean)
 }
 
-class OperationCancelledException : Exception("İşlem iptal edildi")
+class OperationCancelledException : Exception(str(R.string.op_cancelled))
 
 /** Saf JVM kopyalayıcı: FileChannel.transferTo ile 8 MB dilimler. */
 class ChannelCopier(private val chunk: Long = 8L shl 20) : ByteCopier {
@@ -113,8 +115,8 @@ class CopyEngine(
         val valid = ArrayList<File>()
         for (s in sources) {
             when {
-                !s.exists() -> failures += OpFailure(s.path, "Kaynak bulunamadı")
-                s.isDirectory && isSelfOrAncestor(s, destDir) -> failures += OpFailure(s.path, "Klasör kendi içine kopyalanamaz")
+                !s.exists() -> failures += OpFailure(s.path, str(R.string.err_source_missing))
+                s.isDirectory && isSelfOrAncestor(s, destDir) -> failures += OpFailure(s.path, str(R.string.err_copy_into_self))
                 isMove && sameDir(s.parentFile, destDir) -> skipped++
                 else -> valid += s
             }
@@ -165,9 +167,9 @@ class CopyEngine(
             } catch (e: OperationCancelledException) {
                 return OpResult(done, skipped, failures, true, ctx.touched)
             } catch (e: IOException) {
-                failures += OpFailure(src.path, e.message ?: "Bilinmeyen hata")
+                failures += OpFailure(src.path, e.message ?: str(R.string.err_unknown))
             } catch (e: SecurityException) {
-                failures += OpFailure(src.path, "Erişim izni yok")
+                failures += OpFailure(src.path, str(R.string.err_no_access))
             }
         }
         return OpResult(done, skipped, failures, false, ctx.touched)
@@ -176,9 +178,9 @@ class CopyEngine(
     private fun copyItem(src: File, target: File, ctx: Ctx) {
         ctx.checkCancel()
         if (src.isDirectory) {
-            if (!target.isDirectory && !target.mkdirs()) throw IOException("Klasör oluşturulamadı: ${target.name}")
+            if (!target.isDirectory && !target.mkdirs()) throw IOException(str(R.string.err_mkdir, target.name))
             ctx.touched += target
-            val children = src.listFiles() ?: throw IOException("Klasör okunamadı: ${src.name}")
+            val children = src.listFiles() ?: throw IOException(str(R.string.err_read_dir, src.name))
             for (c in children) copyItem(c, File(target, c.name), ctx)
             target.setLastModified(src.lastModified())
         } else {
@@ -189,16 +191,16 @@ class CopyEngine(
     /** Önce gizli geçici dosyaya yazar, bitince hedef ada taşır; hata/iptalde geçici dosyayı siler. */
     private fun copyFile(src: File, target: File, ctx: Ctx, sync: Boolean = false) {
         ctx.checkCancel()
-        val dir = target.parentFile ?: throw IOException("Geçersiz hedef: ${target.path}")
+        val dir = target.parentFile ?: throw IOException(str(R.string.err_bad_target_path, target.path))
         val part = File(dir, ".${target.name.hashCode().toLong() and 0xffffffffL}.dosyam-part")
         try {
             copier.copy(src, part, { b -> ctx.emit(src.name, b) }, ctx.cancelled, sync)
-            if (part.length() != src.length()) throw IOException("Kopya eksik kaldı: ${src.name}")
+            if (part.length() != src.length()) throw IOException(str(R.string.err_copy_incomplete, src.name))
             part.setLastModified(src.lastModified())
             if (!part.renameTo(target)) {
                 // Windows'ta renameTo var olan dosyanın üzerine yazmaz; Android'de bu dala girilmez.
                 if (!(target.exists() && target.delete() && part.renameTo(target))) {
-                    throw IOException("Hedefe yazılamadı: ${target.name}")
+                    throw IOException(str(R.string.err_write_target, target.name))
                 }
             }
         } catch (e: Throwable) {
@@ -231,17 +233,17 @@ class CopyEngine(
             if (need > free) throw IOException(noSpace(need, free))
         }
         if (src.isDirectory) {
-            if (!target.isDirectory && !target.mkdirs()) throw IOException("Klasör oluşturulamadı: ${target.name}")
+            if (!target.isDirectory && !target.mkdirs()) throw IOException(str(R.string.err_mkdir, target.name))
             ctx.touched += target
-            val children = src.listFiles() ?: throw IOException("Klasör okunamadı: ${src.name}")
+            val children = src.listFiles() ?: throw IOException(str(R.string.err_read_dir, src.name))
             for (c in children) moveItem(c, File(target, c.name), ctx, top = false)
             target.setLastModified(src.lastModified())
-            if (!src.delete()) throw IOException("Kaynak klasör silinemedi: ${src.name}")
+            if (!src.delete()) throw IOException(str(R.string.err_delete_src_dir, src.name))
             ctx.touched += src
         } else {
             // Kaynak hemen silineceği için hedef diske yazdırılır (kart çıkarılsa/telefon kapansa da kayıp olmasın).
             copyFile(src, target, ctx, sync = true)
-            if (!src.delete()) throw IOException("Kaynak silinemedi: ${src.name}")
+            if (!src.delete()) throw IOException(str(R.string.err_delete_src, src.name))
             ctx.touched += src
         }
     }
@@ -267,5 +269,5 @@ class CopyEngine(
     }
 
     private fun noSpace(need: Long, free: Long) =
-        "Yeterli boş alan yok (gereken ${formatSize(need)}, boş ${formatSize(free)})"
+        str(R.string.err_no_space, formatSize(need), formatSize(free))
 }

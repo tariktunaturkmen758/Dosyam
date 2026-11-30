@@ -1,5 +1,7 @@
 package com.dosyam.app.player
 
+import com.dosyam.app.R
+import com.dosyam.app.core.i18n.str
 import android.app.PictureInPictureParams
 import android.content.Context
 import android.content.pm.ActivityInfo
@@ -38,6 +40,10 @@ import java.io.File
 
 /** Tam ekran video oynatıcı. Uygulamadan (yol listesiyle) ya da dış uygulamalardan (VIEW intent) açılır. */
 class VideoPlayerActivity : ComponentActivity() {
+    override fun attachBaseContext(newBase: android.content.Context) {
+        super.attachBaseContext(com.dosyam.app.core.i18n.AppLanguage.wrap(newBase))
+    }
+
     private val vm: PlayerViewModel by viewModels()
     private var inPip by mutableStateOf(false)
 
@@ -49,7 +55,7 @@ class VideoPlayerActivity : ComponentActivity() {
         if (savedInstanceState == null) requestedOrientation = ActivityInfo.SCREEN_ORIENTATION_PORTRAIT
         val (specs, index) = readIntent(intent)
         if (specs.isEmpty() && savedInstanceState == null) {
-            android.widget.Toast.makeText(this, "Video açılamadı", android.widget.Toast.LENGTH_SHORT).show()
+            android.widget.Toast.makeText(this, str(R.string.video_open_failed), android.widget.Toast.LENGTH_SHORT).show()
             finish()
             return
         }
@@ -89,7 +95,7 @@ class VideoPlayerActivity : ComponentActivity() {
         setIntent(intent)
         val (specs, index) = readIntent(intent)
         if (specs.isEmpty()) {
-            android.widget.Toast.makeText(this, "Video açılamadı", android.widget.Toast.LENGTH_SHORT).show()
+            android.widget.Toast.makeText(this, str(R.string.video_open_failed), android.widget.Toast.LENGTH_SHORT).show()
             return
         }
         vm.replace(specs, index)

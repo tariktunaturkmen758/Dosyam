@@ -1,5 +1,7 @@
 package com.dosyam.app.docs
 
+import com.dosyam.app.R
+import com.dosyam.app.core.i18n.str
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
@@ -24,7 +26,7 @@ fun TextViewer(lines: List<String>, truncated: Boolean, modifier: Modifier = Mod
         LazyColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(12.dp)) {
             if (truncated) {
                 item {
-                    Text("Dosya çok büyük: ilk 5 MB gösteriliyor", color = MaterialTheme.colorScheme.primary,
+                    Text(str(R.string.text_truncated), color = MaterialTheme.colorScheme.primary,
                         style = MaterialTheme.typography.bodyMedium, modifier = Modifier.padding(bottom = 12.dp))
                 }
             }

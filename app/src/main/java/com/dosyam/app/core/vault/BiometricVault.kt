@@ -1,5 +1,7 @@
 package com.dosyam.app.core.vault
 
+import com.dosyam.app.R
+import com.dosyam.app.core.i18n.str
 import android.content.Context
 import android.hardware.biometrics.BiometricManager
 import android.hardware.biometrics.BiometricManager.Authenticators.BIOMETRIC_STRONG
@@ -38,10 +40,10 @@ class BiometricVault(private val context: Context) {
         val cipher = try {
             Cipher.getInstance(TRANSFORM).apply { init(Cipher.ENCRYPT_MODE, newKey()) }
         } catch (e: Exception) {
-            onDone("Parmak izi kullanılamıyor: ${e.message}")
+            onDone(str(R.string.bio_unavailable, e.message))
             return
         }
-        prompt("Parmak izini aç", cipher, onDone) { c ->
+        prompt(str(R.string.bio_enable), cipher, onDone) { c ->
             val sealed = c.doFinal(key.bytes)
             prefs.edit()
                 .putString(KEY_IV, Base64.encodeToString(c.iv, Base64.NO_WRAP))
@@ -58,20 +60,20 @@ class BiometricVault(private val context: Context) {
         val secret = runCatching { keyStore().getKey(ALIAS, null) as? SecretKey }.getOrNull()
         if (iv == null || data == null || secret == null) {
             disable()
-            onFail("Parmak izi kaydı bulunamadı, PIN ile aç")
+            onFail(str(R.string.bio_no_record))
             return
         }
         val cipher = try {
             Cipher.getInstance(TRANSFORM).apply { init(Cipher.DECRYPT_MODE, secret, GCMParameterSpec(128, iv)) }
         } catch (e: KeyPermanentlyInvalidatedException) {
             disable()
-            onFail("Parmak izleri değişmiş. PIN ile aç, sonra parmak izini yeniden aç.")
+            onFail(str(R.string.bio_changed))
             return
         } catch (e: Exception) {
-            onFail("Parmak izi kullanılamıyor: ${e.message}")
+            onFail(str(R.string.bio_unavailable, e.message))
             return
         }
-        prompt("Kasayı aç", cipher, onFail) { c -> onKey(VaultKey(c.doFinal(data))) }
+        prompt(str(R.string.vault_unlock), cipher, onFail) { c -> onKey(VaultKey(c.doFinal(data))) }
     }
 
     private fun prompt(title: String, cipher: Cipher, onFail: (String?) -> Unit, onSuccess: (Cipher) -> Unit) {
@@ -79,15 +81,15 @@ class BiometricVault(private val context: Context) {
         BiometricPrompt.Builder(context)
             .setTitle(title)
             .setAllowedAuthenticators(BIOMETRIC_STRONG)
-            .setNegativeButton("PIN kullan", executor) { _, _ -> onFail(null) }
+            .setNegativeButton(str(R.string.bio_use_pin), executor) { _, _ -> onFail(null) }
             .build()
             .authenticate(BiometricPrompt.CryptoObject(cipher), CancellationSignal(), executor, object : BiometricPrompt.AuthenticationCallback() {
                 override fun onAuthenticationSucceeded(result: BiometricPrompt.AuthenticationResult) {
-                    val c = result.cryptoObject?.cipher ?: return onFail("Doğrulama başarısız")
+                    val c = result.cryptoObject?.cipher ?: return onFail(str(R.string.bio_failed))
                     try {
                         onSuccess(c)
                     } catch (e: Exception) {
-                        onFail("Doğrulama başarısız")
+                        onFail(str(R.string.bio_failed))
                     }
                 }
 

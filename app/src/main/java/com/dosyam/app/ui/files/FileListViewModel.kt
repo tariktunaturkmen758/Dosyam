@@ -1,5 +1,7 @@
 package com.dosyam.app.ui.files
 
+import com.dosyam.app.R
+import com.dosyam.app.core.i18n.str
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.dosyam.app.AppContainer
@@ -32,7 +34,7 @@ import java.io.File
 sealed interface ListSource {
     data class Folder(val dir: File) : ListSource
     data class OfCategory(val category: Category) : ListSource
-    /** "Tüm dosyalar": depolamadaki her dosya, en yeni üstte. */
+    /** str(R.string.all_files): depolamadaki her dosya, en yeni üstte. */
     data object Recent : ListSource
 }
 
@@ -87,11 +89,11 @@ fun pathChips(dir: File, root: File, rootLabel: String): List<Pair<String, File>
 fun nameProblem(name: String, taken: (String) -> Boolean): String? {
     val n = name.trim()
     return when (validateName(n)) {
-        NameError.EMPTY -> "Ad boş olamaz"
-        NameError.INVALID_CHAR -> "Ad '/' içeremez"
-        NameError.RESERVED -> "Bu ad kullanılamaz"
-        NameError.TOO_LONG -> "Ad çok uzun"
-        null -> if (taken(n)) "Bu adda bir öğe zaten var" else null
+        NameError.EMPTY -> str(R.string.name_empty)
+        NameError.INVALID_CHAR -> str(R.string.name_slash)
+        NameError.RESERVED -> str(R.string.name_reserved)
+        NameError.TOO_LONG -> str(R.string.name_too_long)
+        null -> if (taken(n)) str(R.string.name_taken) else null
     }
 }
 
@@ -197,7 +199,7 @@ class FileListViewModel(initial: ListSource, private val c: AppContainer) : View
         viewModelScope.launch {
             val key = withContext(Dispatchers.IO) { c.vault.vault.unlock(pin) }
             if (key != null) c.vault.opened(key)
-            onDone(if (key == null) "PIN yanlış" else null)
+            onDone(if (key == null) str(R.string.pin_wrong) else null)
         }
     }
 
@@ -209,12 +211,12 @@ class FileListViewModel(initial: ListSource, private val c: AppContainer) : View
 
     /** Anında yeniden adlandırır; hata mesajı ya da null döner. */
     fun rename(file: File, newName: String): String? {
-        val dir = file.parentFile ?: return "Geçersiz konum"
+        val dir = file.parentFile ?: return str(R.string.invalid_location)
         val name = newName.trim()
         if (name == file.name) return null
         nameProblem(name) { File(dir, it).exists() }?.let { return it }
         val target = File(dir, name)
-        if (!file.renameTo(target)) return "Yeniden adlandırılamadı"
+        if (!file.renameTo(target)) return str(R.string.rename_failed)
         clearSelection()
         c.notifyChanged(listOf(file, target))
         reload()
@@ -222,9 +224,9 @@ class FileListViewModel(initial: ListSource, private val c: AppContainer) : View
     }
 
     fun createFolder(name: String): String? {
-        val dir = (_state.value.source as? ListSource.Folder)?.dir ?: return "Burada klasör oluşturulamaz"
+        val dir = (_state.value.source as? ListSource.Folder)?.dir ?: return str(R.string.mkdir_not_here)
         nameProblem(name) { File(dir, it).exists() }?.let { return it }
-        if (!File(dir, name.trim()).mkdir()) return "Klasör oluşturulamadı"
+        if (!File(dir, name.trim()).mkdir()) return str(R.string.mkdir_failed)
         reload()
         return null
     }
@@ -271,7 +273,7 @@ class FileListViewModel(initial: ListSource, private val c: AppContainer) : View
                         title = if (source.dir == root) label else source.dir.name,
                         chips = pathChips(source.dir, root, label),
                         items = items.orEmpty(),
-                        error = if (items == null) "Bu klasör açılamıyor" else null,
+                        error = if (items == null) str(R.string.folder_unreadable) else null,
                         canGoUp = source.dir != root && source.dir.parentFile != null,
                         isFavorite = source.dir.path in s.favorites,
                     )
@@ -280,7 +282,7 @@ class FileListViewModel(initial: ListSource, private val c: AppContainer) : View
                 ListSource.Recent -> {
                     startWalk()
                     val items = withContext(Dispatchers.Default) { mergeNewestFirst(c.mediaIndex.snapshot(), walked) }
-                    base.copy(title = "Tüm dosyalar", items = items, error = null)
+                    base.copy(title = str(R.string.all_files), items = items, error = null)
                 }
             }.let { st ->
                 // Silinen/taşınan öğeler seçimden düşsün.

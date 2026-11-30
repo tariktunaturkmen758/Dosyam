@@ -1,5 +1,8 @@
 package com.dosyam.app.ui.analysis
 
+import com.dosyam.app.core.i18n.plural
+import com.dosyam.app.core.i18n.str
+import com.dosyam.app.R
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -82,20 +85,23 @@ import me.saket.telephoto.zoomable.coil3.ZoomableAsyncImage
 import java.io.File
 
 /** [grouped]: dosyalar gruplar halinde, her gruptan biri saklanmak üzere önerilir. */
-private enum class Section(val title: String, val grouped: Boolean = false) {
-    DUPLICATES("Kopya dosyalar", true), SHOTS("Benzer çekimler", true), LARGE("Büyük dosyalar"), APKS("APK kurulum dosyaları"), EMPTY("Boş klasörler"),
+private enum class Section(val titleRes: Int, val grouped: Boolean = false) {
+    DUPLICATES(R.string.sec_duplicates, true), SHOTS(R.string.sec_shots, true), LARGE(R.string.sec_large), APKS(R.string.sec_apks), EMPTY(R.string.sec_empty_dirs),
+    ;
+
+    val title: String get() = str(titleRes)
 }
 
 fun kindLabel(kind: FileKind): String = when (kind) {
-    FileKind.IMAGE -> "Görseller"
-    FileKind.VIDEO -> "Videolar"
-    FileKind.AUDIO -> "Sesler"
-    FileKind.DOCUMENT -> "Belgeler"
-    FileKind.PDF -> "PDF'ler"
-    FileKind.APK -> "APK'lar"
-    FileKind.ARCHIVE -> "Arşivler"
-    FileKind.FOLDER -> "Klasörler"
-    FileKind.OTHER -> "Diğer dosyalar"
+    FileKind.IMAGE -> str(R.string.cat_images)
+    FileKind.VIDEO -> str(R.string.cat_videos)
+    FileKind.AUDIO -> str(R.string.cat_audio)
+    FileKind.DOCUMENT -> str(R.string.cat_documents)
+    FileKind.PDF -> str(R.string.cat_pdfs)
+    FileKind.APK -> str(R.string.cat_apks)
+    FileKind.ARCHIVE -> str(R.string.cat_archives)
+    FileKind.FOLDER -> str(R.string.cat_folders)
+    FileKind.OTHER -> str(R.string.cat_other)
 }
 
 private fun percent(part: Long, whole: Long): String = if (whole <= 0) "" else "%" + (part * 100 / whole)
@@ -121,15 +127,15 @@ private fun Overview(s: AnalysisState, onBack: () -> Unit, rescan: () -> Unit, o
     LazyColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(bottom = 32.dp)) {
         item {
             ScreenHeader(
-                "Depolama", onBack,
-                subtitle = if (s.scanning) "taranıyor, ${s.scannedFiles} dosya" else r?.let { "${it.fileCount} dosya tarandı" },
-            ) { IconButton(onClick = rescan, enabled = !s.scanning) { Icon(Icons.Rounded.Refresh, "Yeniden tara") } }
+                str(R.string.storage), onBack,
+                subtitle = if (s.scanning) str(R.string.scanning_files, s.scannedFiles) else r?.let { plural(R.plurals.files_scanned, it.fileCount, it.fileCount) },
+            ) { IconButton(onClick = rescan, enabled = !s.scanning) { Icon(Icons.Rounded.Refresh, str(R.string.rescan)) } }
         }
         item {
             Column(Modifier.padding(horizontal = 20.dp, vertical = 8.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
                 Row(verticalAlignment = Alignment.Bottom) {
                     Text(formatSize(used), style = MetaText.large)
-                    Text("  / ${formatSize(total)} dolu", style = MetaText.body, color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    Text(str(R.string.of_total_used, formatSize(total)), style = MetaText.body, color = MaterialTheme.colorScheme.onSurfaceVariant,
                         modifier = Modifier.padding(bottom = 4.dp))
                 }
                 val kinds = r?.bytesByKind?.entries?.filter { it.key != FileKind.FOLDER && it.value > 0 }?.sortedByDescending { it.value }.orEmpty()
@@ -145,20 +151,20 @@ private fun Overview(s: AnalysisState, onBack: () -> Unit, rescan: () -> Unit, o
                     Text(s.currentDir, style = MetaText.small, color = MaterialTheme.colorScheme.onSurfaceVariant, maxLines = 1, overflow = TextOverflow.MiddleEllipsis)
                 }
                 kinds.forEach { (kind, bytes) -> LegendRow(DosyamColors.categoryColor(kind), kindLabel(kind), bytes, used) }
-                if (r != null) LegendRow(MaterialTheme.colorScheme.outline, "Sistem ve uygulamalar", system, used)
+                if (r != null) LegendRow(MaterialTheme.colorScheme.outline, str(R.string.system_and_apps), system, used)
             }
         }
         if (r != null) {
-            item { Spacer(Modifier.height(8.dp)); SectionLabel("Temizlik") }
+            item { Spacer(Modifier.height(8.dp)); SectionLabel(str(R.string.cleanup)) }
             item { Hairline() }
             item {
                 val d = s.duplicates?.filter { g -> g.files.count { it.file.path !in s.removed } >= 2 }
                 CleanRow(
-                    Icons.Rounded.ContentCopy, "Kopya dosyalar",
+                    Icons.Rounded.ContentCopy, str(R.string.sec_duplicates),
                     when {
-                        d == null -> "içerikler karşılaştırılıyor, %${(s.duplicateProgress * 100).toInt()}"
-                        d.isEmpty() -> "kopya bulunamadı"
-                        else -> "${d.size} grup, ${formatSize(d.sumOf { it.wastedBytes })} boşaltılabilir"
+                        d == null -> str(R.string.comparing_contents, (s.duplicateProgress * 100).toInt())
+                        d.isEmpty() -> str(R.string.no_duplicates)
+                        else -> plural(R.plurals.groups_reclaimable, d.size, d.size, formatSize(d.sumOf { it.wastedBytes }))
                     },
                     enabled = !d.isNullOrEmpty(),
                 ) { open(Section.DUPLICATES) }
@@ -166,28 +172,28 @@ private fun Overview(s: AnalysisState, onBack: () -> Unit, rescan: () -> Unit, o
             item {
                 val shots = s.similarShots.filter { g -> g.files.count { it.file.path !in s.removed } >= 2 }
                 CleanRow(
-                    Icons.Rounded.PhotoLibrary, "Benzer çekimler",
+                    Icons.Rounded.PhotoLibrary, str(R.string.sec_shots),
                     when {
-                        s.duplicates == null -> "kopyalarla birlikte aranıyor"
-                        shots.isEmpty() -> "ard arda çekilmiş benzer fotoğraf yok"
-                        else -> "${shots.size} grup, ${formatSize(shots.sumOf { it.wastedBytes })} boşaltılabilir"
+                        s.duplicates == null -> str(R.string.shots_searching)
+                        shots.isEmpty() -> str(R.string.no_shots)
+                        else -> plural(R.plurals.groups_reclaimable, shots.size, shots.size, formatSize(shots.sumOf { it.wastedBytes }))
                     },
                     enabled = s.duplicates != null && shots.isNotEmpty(),
                 ) { open(Section.SHOTS) }
             }
             item {
                 val l = r.largeFiles.filter { it.file.path !in s.removed }
-                CleanRow(Icons.Rounded.Straighten, "Büyük dosyalar", if (l.isEmpty()) "25 MB üstü dosya yok" else "${l.size} dosya, ${formatSize(l.sumOf { it.size })}", enabled = l.isNotEmpty()) { open(Section.LARGE) }
+                CleanRow(Icons.Rounded.Straighten, str(R.string.sec_large), if (l.isEmpty()) str(R.string.no_large_files) else plural(R.plurals.files_with_size, l.size, l.size, formatSize(l.sumOf { it.size })), enabled = l.isNotEmpty()) { open(Section.LARGE) }
             }
             item {
                 val a = r.apks.filter { it.file.path !in s.removed }
-                CleanRow(Icons.Rounded.Android, "APK kurulum dosyaları", if (a.isEmpty()) "yok" else "${a.size} dosya, ${formatSize(a.sumOf { it.size })}", enabled = a.isNotEmpty()) { open(Section.APKS) }
+                CleanRow(Icons.Rounded.Android, str(R.string.sec_apks), if (a.isEmpty()) str(R.string.none) else plural(R.plurals.files_with_size, a.size, a.size, formatSize(a.sumOf { it.size })), enabled = a.isNotEmpty()) { open(Section.APKS) }
             }
             item {
                 val e = r.emptyDirs.filter { it.path !in s.removed }
-                CleanRow(Icons.Rounded.FolderOff, "Boş klasörler", if (e.isEmpty()) "yok" else "${e.size} klasör", enabled = e.isNotEmpty()) { open(Section.EMPTY) }
+                CleanRow(Icons.Rounded.FolderOff, str(R.string.sec_empty_dirs), if (e.isEmpty()) str(R.string.none) else plural(R.plurals.folder_count, e.size, e.size), enabled = e.isNotEmpty()) { open(Section.EMPTY) }
             }
-            item { CleanRow(Icons.Rounded.Delete, "Çöp kutusu", if (s.trashBytes == 0L) "boş" else formatSize(s.trashBytes) + ", 30 gün sonra kendiliğinden silinir", enabled = true, onClick = openTrash) }
+            item { CleanRow(Icons.Rounded.Delete, str(R.string.trash), if (s.trashBytes == 0L) str(R.string.trash_empty_short) else str(R.string.trash_size_detail, formatSize(s.trashBytes)), enabled = true, onClick = openTrash) }
         }
     }
 }
@@ -255,12 +261,12 @@ private fun Detail(section: Section, s: AnalysisState, useTrash: Boolean, delete
     val wipedGroups = if (section.grouped) groups.count { g -> g.files.all { it.file.path in selected } } else 0
 
     Column(Modifier.fillMaxSize()) {
-        ScreenHeader(section.title, onClose, subtitle = "${rows.size} öğe") {
+        ScreenHeader(section.title, onClose, subtitle = plural(R.plurals.item_count, rows.size, rows.size)) {
             TextButton(onClick = {
                 if (selected.isNotEmpty()) selected.clear()
                 else if (section.grouped) groups.forEach { g -> selected.addAll(g.files.filter { it != g.suggestedKeep }.map { it.file.path }) }
                 else selected.addAll(rows.map { it.file.path })
-            }) { Text(if (selected.isNotEmpty()) "Hiçbiri" else if (section.grouped) "Önerilen" else "Tümü") }
+            }) { Text(if (selected.isNotEmpty()) str(R.string.select_none) else if (section.grouped) str(R.string.select_suggested) else str(R.string.select_all_short)) }
         }
         Hairline()
         LazyColumn(Modifier.weight(1f)) {
@@ -271,10 +277,10 @@ private fun Detail(section: Section, s: AnalysisState, useTrash: Boolean, delete
                     val g = groups[row.group]
                     item(key = "g${row.group}") {
                         SectionLabel(
-                            if (section == Section.SHOTS) "${g.files.size} benzer fotoğraf"
-                            else if (g.similar) "${g.files.size} kopya ${if (fileKindOf(g.files[0].file.name, false) == FileKind.VIDEO) "video" else "fotoğraf"} (adları/boyutları farklı)" else "${g.files.size} kopya, ${formatSize(g.size)}",
+                            if (section == Section.SHOTS) plural(R.plurals.group_shots, g.files.size, g.files.size)
+                            else if (g.similar) plural(if (fileKindOf(g.files[0].file.name, false) == FileKind.VIDEO) R.plurals.group_similar_videos else R.plurals.group_similar_photos, g.files.size, g.files.size) else plural(R.plurals.group_copies, g.files.size, g.files.size, formatSize(g.size)),
                             Modifier.padding(top = 10.dp),
-                            trailing = if (g.files.all { it.file.path in selected }) "HEPSİ SEÇİLİ" else null)
+                            trailing = if (g.files.all { it.file.path in selected }) str(R.string.all_selected_caps) else null)
                     }
                 }
                 item(key = row.file.path) {
@@ -291,15 +297,15 @@ private fun Detail(section: Section, s: AnalysisState, useTrash: Boolean, delete
                 Hairline()
                 Row(Modifier.fillMaxWidth().padding(horizontal = 20.dp, vertical = 12.dp), verticalAlignment = Alignment.CenterVertically) {
                     Column(Modifier.weight(1f)) {
-                        Text("${chosen.size} seçili", style = MaterialTheme.typography.titleMedium)
+                        Text(str(R.string.selected_count, chosen.size), style = MaterialTheme.typography.titleMedium)
                         Text(
-                            if (wipedGroups > 0) "${formatSize(chosenBytes)} | $wipedGroups grubun tüm kopyaları seçili" else formatSize(chosenBytes),
+                            if (wipedGroups > 0) plural(R.plurals.wiped_groups_short, wipedGroups, formatSize(chosenBytes), wipedGroups) else formatSize(chosenBytes),
                             style = MetaText.small,
                             color = if (wipedGroups > 0) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.onSurfaceVariant,
                         )
                     }
                     Button(shape = androidx.compose.material3.MaterialTheme.shapes.small, onClick = { confirm = true }, enabled = chosen.isNotEmpty()) {
-                        Text(if (useTrash && section != Section.EMPTY) "Çöp'e taşı" else "Sil")
+                        Text(if (useTrash && section != Section.EMPTY) str(R.string.move_to_trash) else str(R.string.delete))
                     }
                 }
             }
@@ -316,14 +322,14 @@ private fun Detail(section: Section, s: AnalysisState, useTrash: Boolean, delete
         val permanent = !useTrash || section == Section.EMPTY
         AlertDialog(
             onDismissRequest = { confirm = false },
-            title = { Text("${chosen.size} öğe silinsin mi?") },
+            title = { Text(plural(R.plurals.delete_n_items, chosen.size, chosen.size)) },
             text = {
                 Text(
                     when {
-                        section == Section.EMPTY -> "Boş klasörler kalıcı olarak silinir; içlerinde dosya yok."
-                        permanent -> "${formatSize(chosenBytes)} kalıcı olarak silinir. Geri alınamaz."
-                        else -> "${formatSize(chosenBytes)} Çöp kutusuna taşınır; 30 gün içinde geri getirebilirsin."
-                    } + if (wipedGroups > 0) "\n\n$wipedGroups grupta bütün kopyalar seçili: bu dosyaların hiçbir kopyası kalmayacak." else "",
+                        section == Section.EMPTY -> str(R.string.empty_dirs_delete_note)
+                        permanent -> str(R.string.size_delete_permanent, formatSize(chosenBytes))
+                        else -> str(R.string.size_to_trash, formatSize(chosenBytes))
+                    } + if (wipedGroups > 0) "\n\n" + plural(R.plurals.wiped_groups_warning, wipedGroups, wipedGroups) else "",
                 )
             },
             confirmButton = {
@@ -331,9 +337,9 @@ private fun Detail(section: Section, s: AnalysisState, useTrash: Boolean, delete
                     confirm = false
                     delete(chosen.map { it.file }, section == Section.EMPTY)
                     selected.clear()
-                }) { Text(if (permanent) "Sil" else "Çöp'e taşı") }
+                }) { Text(if (permanent) str(R.string.delete) else str(R.string.move_to_trash)) }
             },
-            dismissButton = { TextButton(onClick = { confirm = false }) { Text("Vazgeç") } },
+            dismissButton = { TextButton(onClick = { confirm = false }) { Text(str(R.string.cancel)) } },
         )
     }
 }
@@ -354,7 +360,7 @@ private fun FileCheckRow(row: PickRow, checked: Boolean, keepHint: Boolean, onPr
             Text(pathLabel(row.file.parent ?: ""), style = MetaText.small, color = MaterialTheme.colorScheme.onSurfaceVariant, maxLines = 1, overflow = TextOverflow.MiddleEllipsis)
             Row {
                 if (!row.isDir) Text("${formatSize(row.size)} | ${formatDate(row.modified)}", style = MetaText.small, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                if (keepHint) Text("  saklanacak", style = MetaText.small, color = MaterialTheme.colorScheme.primary)
+                if (keepHint) Text(str(R.string.will_keep_suffix), style = MetaText.small, color = MaterialTheme.colorScheme.primary)
             }
         }
     }
@@ -373,7 +379,7 @@ private fun PhotoPreview(files: List<File>, start: Int, isSelected: (File) -> Bo
             val on = isSelected(file)
             Column(Modifier.fillMaxSize().systemBarsPadding()) {
                 Row(Modifier.fillMaxWidth().background(Color.Black.copy(alpha = 0.5f)).padding(4.dp), verticalAlignment = Alignment.CenterVertically) {
-                    IconButton(onClick = onClose) { Icon(Icons.Rounded.Close, "Kapat", tint = Color.White) }
+                    IconButton(onClick = onClose) { Icon(Icons.Rounded.Close, str(R.string.close), tint = Color.White) }
                     Column(Modifier.weight(1f)) {
                         Text(file.name, color = Color.White, maxLines = 1, overflow = TextOverflow.MiddleEllipsis)
                         Text("${pager.currentPage + 1} / ${files.size} | ${formatSize(file.length())} | ${formatDate(file.lastModified())}", style = MetaText.small, color = Color.White.copy(alpha = 0.7f))
@@ -385,7 +391,7 @@ private fun PhotoPreview(files: List<File>, start: Int, isSelected: (File) -> Bo
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
                     Checkbox(on, { onToggle(file) })
-                    Text(if (on) "Silinecek" else "Saklanacak", color = if (on) MaterialTheme.colorScheme.error else Color.White)
+                    Text(if (on) str(R.string.will_delete) else str(R.string.will_keep), color = if (on) MaterialTheme.colorScheme.error else Color.White)
                 }
             }
         }

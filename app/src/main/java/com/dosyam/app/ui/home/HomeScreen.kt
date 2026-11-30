@@ -1,5 +1,7 @@
 package com.dosyam.app.ui.home
 
+import com.dosyam.app.R
+import com.dosyam.app.core.i18n.str
 import android.os.Environment
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -91,12 +93,12 @@ fun HomeScreen(
         item {
             Row(Modifier.fillMaxWidth().padding(start = 20.dp, end = 8.dp, top = 12.dp, bottom = 6.dp), verticalAlignment = Alignment.CenterVertically) {
                 Text("Dosyam", style = MaterialTheme.typography.headlineMedium, modifier = Modifier.weight(1f))
-                IconButton(onClick = { navigate(Screen.Settings) }) { Icon(Icons.Rounded.Settings, "Ayarlar") }
+                IconButton(onClick = { navigate(Screen.Settings) }) { Icon(Icons.Rounded.Settings, str(R.string.settings)) }
             }
         }
         item { SearchField(openSearch) }
         if (s.volumes.isNotEmpty()) {
-            // Dahili depolamaya dokununca "Tüm dosyalar" (en yeni üstte); SD kart / USB klasör olarak açılır.
+            // Dahili depolamaya dokununca str(R.string.all_files) (en yeni üstte); SD kart / USB klasör olarak açılır.
             item { StorageGroup(s.volumes, s.bytes) { v -> navigate(if (v.isPrimary) Screen.Recent else Screen.Browse(v.root)) } }
         }
         item {
@@ -106,9 +108,9 @@ fun HomeScreen(
         item {
             Spacer(Modifier.height(12.dp))
             Group {
-                Shortcut(Icons.Rounded.PhotoLibrary, Color(0xFF2F7BF6), "Tüm dosyalar") { navigate(Screen.Recent) }
+                Shortcut(Icons.Rounded.PhotoLibrary, Color(0xFF2F7BF6), str(R.string.all_files)) { navigate(Screen.Recent) }
                 ShortcutDivider()
-                Shortcut(Icons.Rounded.Download, Color(0xFF16A3B8), "İndirilenler") {
+                Shortcut(Icons.Rounded.Download, Color(0xFF16A3B8), str(R.string.downloads)) {
                     navigate(Screen.Browse(Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_DOWNLOADS)))
                 }
                 s.favorites.forEach { dir ->
@@ -116,15 +118,15 @@ fun HomeScreen(
                     Shortcut(Icons.Rounded.Star, Color(0xFFF7A325), dir.name) { navigate(Screen.Browse(dir)) }
                 }
                 ShortcutDivider()
-                Shortcut(Icons.Rounded.PictureAsPdf, Color(0xFFE5483B), "PDF araçları") { navigate(Screen.PdfTools) }
+                Shortcut(Icons.Rounded.PictureAsPdf, Color(0xFFE5483B), str(R.string.pdf_tools)) { navigate(Screen.PdfTools) }
                 ShortcutDivider()
-                Shortcut(Icons.Rounded.Lock, Color(0xFF7C5CE0), "Gizli kasa") { navigate(Screen.Vault) }
+                Shortcut(Icons.Rounded.Lock, Color(0xFF7C5CE0), str(R.string.secret_vault)) { navigate(Screen.Vault) }
                 ShortcutDivider()
-                Shortcut(Icons.Rounded.Delete, Color(0xFF8E939C), "Çöp kutusu") { navigate(Screen.TrashBin) }
+                Shortcut(Icons.Rounded.Delete, Color(0xFF8E939C), str(R.string.trash)) { navigate(Screen.TrashBin) }
             }
         }
         if (s.recent.isNotEmpty()) {
-            item { SectionLabel("Son eklenenler") }
+            item { SectionLabel(str(R.string.recently_added)) }
             item {
                 Group {
                     LazyRow(contentPadding = PaddingValues(12.dp), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
@@ -147,7 +149,7 @@ private fun SearchField(onClick: () -> Unit) {
     ) {
         Icon(Icons.Rounded.Search, null, Modifier.size(20.dp), tint = MaterialTheme.colorScheme.onSurfaceVariant)
         Spacer(Modifier.width(8.dp))
-        Text("Dosyalarda ara", style = MaterialTheme.typography.bodyLarge, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        Text(str(R.string.search_files), style = MaterialTheme.typography.bodyLarge, color = MaterialTheme.colorScheme.onSurfaceVariant)
     }
 }
 
@@ -162,7 +164,7 @@ private fun StorageGroup(volumes: List<VolumeInfo>, bytes: Map<Category, Long>, 
             val restColor = MaterialTheme.colorScheme.outline
             Column(Modifier.fillMaxWidth().clickable { onOpen(v) }.padding(16.dp)) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
-                    Text("Dahili depolama", style = MaterialTheme.typography.titleMedium, modifier = Modifier.weight(1f))
+                    Text(str(R.string.internal_storage), style = MaterialTheme.typography.titleMedium, modifier = Modifier.weight(1f))
                     Text("${formatSize(used)} / ${formatSize(v.totalBytes)}", style = MetaText.body, color = MaterialTheme.colorScheme.onSurfaceVariant)
                 }
                 Spacer(Modifier.height(12.dp))
@@ -170,8 +172,8 @@ private fun StorageGroup(volumes: List<VolumeInfo>, bytes: Map<Category, Long>, 
                 Spacer(Modifier.height(10.dp))
                 FlowRow(horizontalArrangement = Arrangement.spacedBy(12.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
                     CategoryOrder.filter { (bytes[it] ?: 0) > 0 }.forEach { LegendItem(DosyamColors.categoryColor(it.kind), it.label) }
-                    if (rest > 0) LegendItem(restColor, "Sistem ve diğer")
-                    Text("${formatSize(v.freeBytes)} boş", style = MetaText.small, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    if (rest > 0) LegendItem(restColor, str(R.string.system_and_other))
+                    Text(str(R.string.bos_alan, formatSize(v.freeBytes)), style = MetaText.small, color = MaterialTheme.colorScheme.onSurfaceVariant)
                 }
             }
         }
@@ -181,7 +183,7 @@ private fun StorageGroup(volumes: List<VolumeInfo>, bytes: Map<Category, Long>, 
                 IconSquare(Icons.Rounded.SdCard, Color(0xFF8E939C))
                 Spacer(Modifier.width(14.dp))
                 Text(v.label, style = MaterialTheme.typography.bodyLarge, maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.weight(1f))
-                Text("${formatSize(v.freeBytes)} boş", style = MetaText.small, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                Text(str(R.string.bos_alan, formatSize(v.freeBytes)), style = MetaText.small, color = MaterialTheme.colorScheme.onSurfaceVariant)
             }
         }
     }
@@ -203,7 +205,7 @@ private class Cell(val icon: ImageVector, val color: Color, val label: String, v
 private fun CategoryGroup(counts: Map<Category, Int>, onCategory: (Category) -> Unit, onAnalyze: () -> Unit) {
     val cells = CategoryOrder.map { cat ->
         Cell(kindIcon(cat.kind), DosyamColors.categoryColor(cat.kind), cat.label, countFormat.format(counts[cat] ?: 0)) { onCategory(cat) }
-    } + Cell(Icons.Rounded.CleaningServices, Color(0xFF8E939C), "Analiz", "temizle", onAnalyze)
+    } + Cell(Icons.Rounded.CleaningServices, Color(0xFF8E939C), str(R.string.analyze), "temizle", onAnalyze)
     Group {
         Column(Modifier.padding(vertical = 6.dp)) {
             cells.chunked(4).forEach { row ->

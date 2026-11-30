@@ -1,5 +1,7 @@
 package com.dosyam.app.edit
 
+import com.dosyam.app.R
+import com.dosyam.app.core.i18n.str
 import android.graphics.Bitmap
 import android.graphics.BitmapFactory
 import android.graphics.Canvas
@@ -20,7 +22,7 @@ object PhotoRenderer {
         var sample = 1
         while (bounds.outWidth.toLong() * bounds.outHeight / (sample.toLong() * sample) > maxPixels) sample *= 2
         val bmp = BitmapFactory.decodeFile(file.path, BitmapFactory.Options().apply { inSampleSize = sample })
-            ?: error("Resim açılamadı")
+            ?: error(str(R.string.image_open_failed_short))
         val orientation = runCatching {
             ExifInterface(file.path).getAttributeInt(ExifInterface.TAG_ORIENTATION, ExifInterface.ORIENTATION_NORMAL)
         }.getOrDefault(ExifInterface.ORIENTATION_NORMAL)

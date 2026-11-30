@@ -1,0 +1,551 @@
+ks_depolama|Limpeza de armazenamento
+ks_ara|Pesquisar
+ks_cop|Lixeira
+ks_kasa|Cofre
+bos_alan|%1$s livres
+dolu_alan|%1$s de %2$s usados
+widget_temizle|Limpar
+widget_aciklama|Uso do armazenamento e limpeza com um toque
+tanitim_atla|Pular
+tanitim_ileri|Avançar
+izin_ver|Permitir
+tanitim_hosgeldin|Boas-vindas ao Dosyam
+tanitim_hosgeldin_metin|Um gerenciador de arquivos simples e sem anúncios. Sem permissão de internet: seus arquivos nunca saem do celular.
+tanitim_neler|O que você pode fazer?
+tanitim_temizlik|Limpeza de armazenamento
+tanitim_temizlik_metin|Encontre fotos e vídeos duplicados, fotos em sequência parecidas e arquivos grandes.
+tanitim_kasa|Cofre
+tanitim_kasa_metin|Criptografe arquivos privados e abra-os com sua digital.
+tanitim_oynatici|Player e visualizador
+tanitim_oynatici_metin|Vídeos, músicas, fotos, PDFs e documentos do Office abrem dentro do app.
+tanitim_pdf|Ferramentas de PDF
+tanitim_pdf_metin|Junte, divida, reorganize páginas e converta em imagens.
+tanitim_izin|É necessária uma permissão
+tanitim_izin_metin|Para mostrar e gerenciar seus arquivos, o Android exige a permissão "Acesso a todos os arquivos". Na próxima tela, encontre o Dosyam, ative a permissão e volte.
+op_copying|Copiando
+op_moving|Movendo
+op_trashing|Movendo para a lixeira
+op_deleting|Excluindo
+op_restoring|Restaurando
+op_emptying_trash|Esvaziando a lixeira
+op_compressing|Compactando
+op_extracting|Extraindo
+op_to_vault|Movendo para o cofre
+op_from_vault|Retirando do cofre
+op_cancelled|Operação cancelada
+op_preparing|Preparando…
+op_percent|%1$d%%
+op_time_left|faltam %1$s
+op_with_errors|%1$s, %2$s
+op_errors#one|%d erro
+op_errors#other|%d erros
+op_done_copy#one|%d item copiado
+op_done_copy#other|%d itens copiados
+op_done_move#one|%d item movido
+op_done_move#other|%d itens movidos
+op_done_trash#one|%d item movido para a lixeira
+op_done_trash#other|%d itens movidos para a lixeira
+op_done_delete#one|%d item excluído
+op_done_delete#other|%d itens excluídos
+op_done_restore#one|%d item restaurado
+op_done_restore#other|%d itens restaurados
+op_done_purge#one|%d item excluído permanentemente
+op_done_purge#other|%d itens excluídos permanentemente
+op_done_compress#one|%d item compactado
+op_done_compress#other|%d itens compactados
+op_done_extract#one|%d item extraído
+op_done_extract#other|%d itens extraídos
+op_done_to_vault#one|%d item movido para o cofre
+op_done_to_vault#other|%d itens movidos para o cofre
+op_done_from_vault#one|%d item retirado do cofre
+op_done_from_vault#other|%d itens retirados do cofre
+time_sec|%1$d s
+time_min_sec|%1$d min %2$02d s
+time_hour_min|%1$d h %2$02d min
+audio_fallback_title|Áudio
+share|Compartilhar
+apk_install_permission|Permita que o Dosyam instale APKs
+open_with|Abrir com
+no_app_to_open|Nenhum app pode abrir este arquivo
+err_source_missing|Origem não encontrada
+err_copy_into_self|Não é possível copiar uma pasta para dentro dela mesma
+err_unknown|Erro desconhecido
+err_no_access|Acesso negado
+err_mkdir|Não foi possível criar a pasta: %1$s
+err_read_dir|Não foi possível ler a pasta: %1$s
+err_bad_target_path|Destino inválido: %1$s
+err_copy_incomplete|A cópia está incompleta: %1$s
+err_write_target|Não foi possível gravar no destino: %1$s
+err_delete_src_dir|Não foi possível excluir a pasta de origem: %1$s
+err_delete_src|Não foi possível excluir a origem: %1$s
+err_no_space|Espaço livre insuficiente (necessário %1$s, livre %2$s)
+err_unexpected|Erro inesperado: %1$s
+err_delete|Não foi possível excluir: %1$s
+err_bad_target|Destino inválido
+err_vault_unavailable|O cofre não está disponível
+err_file_missing|Arquivo não encontrado: %1$s
+err_to_trash|Não foi possível mover para a lixeira: %1$s
+err_bad_location|Local inválido: %1$s
+err_restore|Não foi possível restaurar: %1$s
+err_trash_dir|Não foi possível criar a pasta da lixeira
+err_bad_source|Origem inválida: %1$s
+pdf_err_merge_two|Selecione pelo menos dois PDFs para juntar
+pdf_err_one_page|Selecione pelo menos uma página
+pdf_err_one_image|Selecione pelo menos uma imagem
+pdf_err_encrypted_name|PDFs criptografados não são compatíveis: %1$s
+pdf_err_encrypted|PDFs criptografados não são compatíveis
+pdf_err_read|Não foi possível ler o PDF: %1$s
+err_target_exists|O arquivo de destino já existe: %1$s
+err_read_image|Não foi possível ler a imagem: %1$s
+internal_storage|Armazenamento interno
+bio_unavailable|Digital indisponível: %1$s
+bio_enable|Ativar digital
+bio_no_record|Nenhum registro de digital encontrado; desbloqueie com o PIN
+bio_changed|As digitais mudaram. Desbloqueie com o PIN e ative a digital de novo.
+vault_unlock|Desbloquear cofre
+bio_use_pin|Usar PIN
+bio_failed|Falha na autenticação
+vault_err_exists|O cofre já está configurado
+vault_err_verify|Não foi possível verificar a cópia criptografada: %1$s
+vault_err_delete_original|Não foi possível excluir o arquivo original: %1$s
+vault_err_decrypt|Não foi possível descriptografar: %1$s
+vault_err_dir|Não foi possível criar a pasta do cofre
+vault_err_write_header|Não foi possível salvar as informações do cofre
+vault_err_header|As informações do cofre estão corrompidas
+notif_channel_ops|Operações de arquivo
+cancel|Cancelar
+cat_images|Imagens
+cat_videos|Vídeos
+cat_audio|Áudio
+cat_documents|Documentos
+cat_pdfs|PDFs
+cat_apks|APKs
+cat_archives|Arquivos compactados
+conflict_title|Já existe um item com este nome
+conflict_text|"%1$s" já existe no destino.
+apply_to_all|Aplicar a todos
+skip|Pular
+keep_both|Manter os dois
+replace|Substituir
+confirm_trash_title|Mover para a lixeira?
+confirm_delete_title|Excluir permanentemente?
+confirm_trash_text#one|%1$s item será movido para a lixeira. Você pode restaurá-lo em até 30 dias.
+confirm_trash_text#other|%1$s itens serão movidos para a lixeira. Você pode restaurá-los em até 30 dias.
+confirm_delete_text#one|%1$s item será excluído permanentemente. Não é possível desfazer.
+confirm_delete_text#other|%1$s itens serão excluídos permanentemente. Não é possível desfazer.
+delete_permanently|Excluir permanentemente
+move_to_trash|Mover para a lixeira
+delete|Excluir
+prop_location|Local
+prop_size|Tamanho
+calculating|Calculando…
+prop_modified|Modificado
+prop_type|Tipo
+folder|Pasta
+unknown|Desconhecido
+ok|OK
+folder_size_detail|%1$s, %2$s arquivos, %3$s pastas
+extract_text|O arquivo será extraído para uma nova pasta chamada "%1$s".
+extract|Extrair
+sort_name|Nome
+sort_date|Data
+folder_empty|Esta pasta está vazia
+no_files_here|Nenhum arquivo aqui
+new_folder|Nova pasta
+rename|Renomear
+save|Salvar
+create|Criar
+compress_zip|Compactar como ZIP
+archive_default_name|Arquivo
+compress|Compactar
+back|Voltar
+storage_volume|Unidade de armazenamento
+more|Mais
+hide_hidden|Ocultar arquivos ocultos
+show_hidden|Mostrar arquivos ocultos
+refresh|Atualizar
+fav_remove|Remover dos favoritos
+fav_add|Adicionar aos favoritos
+view_list|Lista
+view_grid|Grade
+view_gallery|Galeria
+sort_asc|Crescente
+sort_desc|Decrescente
+item_count#one|%1$s item
+item_count#other|%1$s itens
+name_empty|O nome não pode ficar vazio
+name_slash|O nome não pode conter '/'
+name_reserved|Este nome não pode ser usado
+name_too_long|O nome é longo demais
+name_taken|Já existe um item com este nome
+pin_wrong|PIN incorreto
+invalid_location|Local inválido
+rename_failed|Não foi possível renomear
+mkdir_not_here|Não é possível criar pastas aqui
+mkdir_failed|Não foi possível criar a pasta
+folder_unreadable|Não é possível abrir esta pasta
+all_files|Todos os arquivos
+selected|Selecionado
+details|Detalhes
+paste_go_to_target|Vá até a pasta de destino
+paste_here|Colar aqui
+close_selection|Fechar seleção
+selected_count|%1$s selecionados
+select_all|Selecionar tudo
+copy|Copiar
+move|Mover
+fav_toggle|Adicionar ou remover dos favoritos
+move_to_vault|Mover para o cofre
+settings|Configurações
+downloads|Downloads
+pdf_tools|Ferramentas de PDF
+secret_vault|Cofre privado
+trash|Lixeira
+recently_added|Adicionados recentemente
+search_files|Pesquisar arquivos
+system_and_other|Sistema e outros
+analyze|Analisar
+battery_hint_title|Dica para operações longas
+open_settings|Abrir configurações
+later|Mais tarde
+nav_home|Início
+nav_browse|Explorar
+search_hint|Pesquisar arquivos e pastas
+clear|Limpar
+no_results|Nenhum resultado
+open_location|Abrir local
+empty_trash|Esvaziar lixeira
+restore|Restaurar
+trash_empty|A lixeira está vazia
+empty_trash_title|Esvaziar a lixeira?
+empty_action|Esvaziar
+battery_hint_text|Para que cópias longas não sejam interrompidas, defina a bateria do Dosyam como "Sem restrições": Informações do app → Economia de bateria → Sem restrições.
+paste_will_move#one|%1$d item será movido
+paste_will_move#other|%1$d itens serão movidos
+paste_will_copy#one|%1$d item será copiado
+paste_will_copy#other|%1$d itens serão copiados
+trash_deleted_today|Excluído hoje
+trash_purge_soon|será excluído permanentemente em breve
+trash_deleted_days_ago#one|Excluído há %1$d dia
+trash_deleted_days_ago#other|Excluído há %1$d dias
+trash_purge_in_days#one|será excluído permanentemente em %1$d dia
+trash_purge_in_days#other|será excluído permanentemente em %1$d dias
+sec_duplicates|Arquivos duplicados
+sec_shots|Fotos parecidas
+sec_large|Arquivos grandes
+sec_apks|Arquivos de instalação APK
+sec_empty_dirs|Pastas vazias
+cat_folders|Pastas
+cat_other|Outros arquivos
+trash_empty_short|vazia
+trash_size_detail|%1$s, excluído automaticamente após 30 dias
+wiped_groups_warning#one|Em %1$d grupo todas as cópias estão selecionadas: não restará nenhuma cópia desses arquivos.
+wiped_groups_warning#other|Em %1$d grupos todas as cópias estão selecionadas: não restará nenhuma cópia desses arquivos.
+group_similar_photos#one|%1$d foto duplicada (nomes/tamanhos diferentes)
+group_similar_photos#other|%1$d fotos duplicadas (nomes/tamanhos diferentes)
+group_similar_videos#one|%1$d vídeo duplicado (nomes/tamanhos diferentes)
+group_similar_videos#other|%1$d vídeos duplicados (nomes/tamanhos diferentes)
+storage|Armazenamento
+scanning_files|verificando, %1$s arquivos
+files_scanned#one|%1$s arquivo verificado
+files_scanned#other|%1$s arquivos verificados
+rescan|Verificar de novo
+of_total_used|  / %1$s usados
+system_and_apps|Sistema e apps
+cleanup|Limpeza
+comparing_contents|comparando conteúdos, %1$s%%
+no_duplicates|nenhum duplicado encontrado
+groups_reclaimable#one|%1$s grupo, %2$s podem ser liberados
+groups_reclaimable#other|%1$s grupos, %2$s podem ser liberados
+shots_searching|pesquisado junto com os duplicados
+no_shots|nenhuma foto em sequência parecida
+no_large_files|nenhum arquivo acima de 25 MB
+files_with_size#one|%1$s arquivo, %2$s
+files_with_size#other|%1$s arquivos, %2$s
+none|nenhum
+folder_count#one|%1$s pasta
+folder_count#other|%1$s pastas
+select_none|Nenhum
+select_suggested|Sugeridos
+select_all_short|Todos
+group_shots#one|%1$s foto parecida
+group_shots#other|%1$s fotos parecidas
+group_copies#one|%1$s cópia, %2$s
+group_copies#other|%1$s cópias, %2$s
+all_selected_caps|TUDO SELECIONADO
+wiped_groups_short#one|%1$s | todas as cópias selecionadas em %2$s grupo
+wiped_groups_short#other|%1$s | todas as cópias selecionadas em %2$s grupos
+delete_n_items#one|Excluir %1$s item?
+delete_n_items#other|Excluir %1$s itens?
+empty_dirs_delete_note|Pastas vazias são excluídas permanentemente; elas não contêm arquivos.
+size_delete_permanent|%1$s serão excluídos permanentemente. Não é possível desfazer.
+size_to_trash|%1$s serão movidos para a lixeira; você pode restaurá-los em até 30 dias.
+will_keep_suffix|  manter
+close|Fechar
+will_delete|Excluir
+will_keep|Manter
+theme|Tema
+theme_dark|Escuro
+theme_light|Claro
+theme_system|Sistema
+app_icon|Ícone do app
+app_icon_note|O ícone da tela inicial muda em alguns segundos. A cor de destaque acompanha o ícone; você também pode escolhê-la abaixo.
+accent_color|Cor de destaque
+default_view|Visualização padrão
+default_sort|Ordenação padrão
+files_section|Arquivos
+show_hidden_note|Arquivos e pastas cujo nome começa com ponto
+use_trash|Usar a lixeira ao excluir
+use_trash_note|Os itens excluídos podem ser restaurados por 30 dias
+video_section|Vídeo
+autoplay_next|Reproduzir o próximo vídeo ao terminar
+autoplay_next_note|O próximo vídeo da pasta começa automaticamente
+battery|Bateria
+battery_unrestrict|Remover restrição de bateria
+battery_unrestrict_note|Para que cópias longas não sejam interrompidas: Informações do app → Economia de bateria → Sem restrições
+about|Sobre
+about_text|Dosyam %1$s. Sem anúncios, sem permissão de internet.
+icon_navy|Azul-marinho
+icon_sunset|Pôr do sol
+icon_forest|Floresta
+icon_night|Noite
+icon_amber|Âmbar
+accent_blue|Azul
+accent_coral|Coral
+accent_green|Verde
+accent_orange|Laranja
+accent_amber|Âmbar
+accent_wallpaper|Do papel de parede (cores do celular)
+play_video|Reproduzir vídeo
+unmute|Ativar som
+mute|Silenciar
+edit|Editar
+now_playing|Tocando agora
+previous|Anterior
+pause|Pausar
+play|Tocar
+next|Próxima
+up_next|A seguir (%1$s)
+pdf_manage_pages|Gerenciar páginas
+pdf_split|Dividir PDF
+pdf_open_failed|Não foi possível abrir este PDF (ele pode estar criptografado ou danificado).
+page_n|Página %1$s
+move_earlier|Mover para antes
+rotate|Girar
+delete_page|Excluir página
+move_later|Mover para depois
+pdf_pages_original_kept#one|%1$s página; o arquivo original não muda
+pdf_pages_original_kept#other|%1$s páginas; o arquivo original não muda
+pdf_pages_hint|Reordene, gire ou exclua páginas
+pdf_save_new|Salvar novo PDF
+pdf_each_page|Cada página separada
+select_pages|Selecionar páginas
+pdf_from_n_pages#one|Criar PDF com %1$s página
+pdf_from_n_pages#other|Criar PDF com %1$s páginas
+clear_selection|Limpar seleção
+pdf_name|Nome do PDF
+pdf_default_images|Imagens
+pdf_merged_name|Nome do PDF combinado
+pdf_merged_file|%1$s (combinado).pdf
+scan_name|Nome da digitalização
+scan_default|Digitalização
+pdf_new_name|Nome do novo PDF
+pdf_edited_file|%1$s (editado).pdf
+pdf_saving|Salvando PDF
+pdf_saved|PDF editado salvo
+pdf_split_file|%1$s (%2$s páginas).pdf
+pdf_splitting|Separando páginas
+pdf_split_done|As páginas selecionadas viraram um novo PDF
+pdf_tools_note|Tudo funciona no seu celular; seus arquivos nunca são enviados a lugar nenhum
+pdf_create_convert|Criar e converter
+pdf_edit_manage|Editar e gerenciar
+pdf_tools_footer|Juntar, dividir e editar páginas não transforma as páginas em imagens: o texto continua selecionável. O arquivo original nunca é substituído; o resultado é sempre um arquivo novo.
+pick_images_in_order|Selecione as imagens na ordem das páginas
+pick_pdfs_in_order|Selecione os PDFs na ordem em que serão combinados
+pick_one_pdf|Selecione um PDF
+no_images|Nenhuma imagem encontrada
+no_pdfs|Nenhum PDF encontrado
+continue_|Continuar
+pdf_scan|Digitalizar para PDF
+scan_hint|Coloque o papel numa superfície plana e preencha o enquadramento
+page_count#one|%1$s página
+page_count#other|%1$s páginas
+scan_first_page|Fotografe a primeira página
+remove_page|Remover página
+document_mode|Modo documento
+document_mode_note|Preto e branco, alto contraste
+take_photo|Tirar foto
+add_page|Adicionar página
+make_pdf|Criar PDF
+no_camera_app|Nenhum app de câmera foi encontrado neste celular.
+ready|Pronto
+files_saved_to_folder#one|%1$s arquivo salvo na pasta "%2$s".
+files_saved_to_folder#other|%1$s arquivos salvos na pasta "%2$s".
+files_created#one|%1$s arquivo criado.
+files_created#other|%1$s arquivos criados.
+open_folder|Abrir pasta
+open|Abrir
+op_failed|A operação falhou: %1$s
+pdf_creating|Criando PDF
+pdf_created|PDF criado
+pdf_merging|Combinando PDFs
+pdf_merged|PDFs combinados
+pdf_splitting_all|Dividindo PDF
+pdf_split_all_done|Cada página foi salva como um PDF separado
+pdf_pages_folder|Páginas de %1$s
+pdf_rendering|Convertendo páginas em imagens
+pdf_rendered|Páginas salvas como imagens
+pdf_images_folder|Imagens de %1$s
+vault_setup|Configurar cofre
+vault_setup_text|Os arquivos movidos para o cofre são criptografados; eles não aparecem na galeria nem em outros apps. Não podem ser abertos nem por um computador.
+vault_pin_hint|PIN ou senha (pelo menos %1$s caracteres)
+repeat_pin|Repetir
+vault_pin_warning|Importante: se você esquecer o PIN, os arquivos do cofre não poderão ser recuperados de forma alguma. Para mais segurança, escolha uma senha com mais de 6 caracteres.
+vault_locked|O cofre está bloqueado
+vault_enter_pin|Digite seu PIN para desbloquear.
+unlock_fingerprint|Desbloquear com a digital
+lock|Bloquear
+change_pin|Alterar PIN
+bio_disable|Desativar digital
+bio_enable_unlock|Ativar desbloqueio por digital
+move_out_of_vault|Retirar do cofre
+vault_empty|O cofre está vazio.\n\nPara adicionar arquivos, selecione-os em Explorar e depois ⋮ → Mover para o cofre.
+vault_delete_title#one|Excluir permanentemente %1$s arquivo?
+vault_delete_title#other|Excluir permanentemente %1$s arquivos?
+vault_delete_text|Arquivos excluídos do cofre não vão para a lixeira e não podem ser recuperados. Para manter um arquivo, use antes "Retirar do cofre".
+cancel_vazgec|Cancelar
+new_pin|Novo PIN
+vault_not_setup|O cofre ainda não foi configurado. Vá em Início → Cofre privado, escolha um PIN e configure-o.
+vault_pin|PIN do cofre
+vault_move_text#one|%1$s item será criptografado e movido para o cofre; ele será removido do local original.
+vault_move_text#other|%1$s itens serão criptografados e movidos para o cofre; eles serão removidos dos locais originais.
+pin_too_short|O PIN deve ter pelo menos %1$s caracteres
+pin_mismatch|Os dois PINs não são iguais
+bio_wrong_vault|O registro de digital não pertence a este cofre; desbloqueie com o PIN
+pin_change_failed|Não foi possível alterar o PIN: %1$s
+items_not_deleted#one|Não foi possível excluir %1$s item
+items_not_deleted#other|Não foi possível excluir %1$s itens
+open_failed|Não foi possível abrir
+pdf_from_images|Imagens para PDF
+pdf_to_images|PDF para imagens
+pdf_merge|Juntar PDFs
+pdf_old_page|(antes %1$d)
+filter_none|Nenhum
+filter_mono|Preto e branco
+filter_sepia|Sépia
+filter_vivid|Vívido
+filter_warm|Quente
+filter_cool|Frio
+filter_fade|Desbotado
+filter_vintage|Vintage
+filter_drama|Drama
+tool_crop|Cortar
+tool_adjust|Ajustar
+tool_filter|Filtro
+tool_draw|Desenhar
+tool_text|Texto
+adj_brightness|Brilho
+adj_contrast|Contraste
+adj_saturation|Saturação
+adj_warmth|Temperatura
+fit_fit|Ajustar
+fit_fill|Preencher
+fit_zoom|Ampliar
+indicator_brightness|Brilho %1$d%%
+indicator_volume|Volume %1$d%%
+doc_open_failed|Não foi possível abrir o documento
+doc_not_found|Documento não encontrado
+no_app_for_doc|Nenhum app pode abrir este documento
+doc_type_unsupported|Este tipo de documento não pode ser aberto no app
+doc_too_big|Este documento é grande demais para abrir no app
+doc_prepare_failed|Não foi possível preparar o documento (grande demais ou conteúdo incompatível)
+go_to_page|Ir para a página
+doc_no_access|Sem permissão para acessar este documento
+file_unreadable|Não foi possível ler o arquivo
+doc_open_in_app_failed|Não foi possível abrir este documento no app
+doc_preparing|Preparando o documento…
+go|Ir
+page_range_hint|Digite um número entre 1 e %1$s
+open_in_other_app|Abrir em outro app
+blocked|Bloqueado
+doc_too_complex|O documento é grande ou complexo demais
+pdf_closed|PDF fechado
+doc_no_access_reopen|Sem permissão para acessar este documento; abra-o de novo pelo app que o enviou
+pdf_encrypted|Este PDF é criptografado; não pode ser aberto no app
+pdf_damaged|Não foi possível abrir este PDF (o arquivo pode estar danificado)
+page_render_failed|Não foi possível desenhar a página %1$s
+text_truncated|O arquivo é grande demais: mostrando os primeiros 5 MB
+not_found|Nada encontrado
+no_folder|Nenhuma pasta
+save_failed|Não foi possível salvar
+saved_as|Salvo: %1$s
+undo|Desfazer
+redo|Refazer
+image_open_failed|Não foi possível abrir esta imagem
+original|Original
+thickness|Espessura
+add_text|Adicionar texto
+add|Adicionar
+type_something|Digite algo
+save_photo_how|Como salvar a foto editada?
+overwrite_note|Se você substituir, o original vai para a lixeira.
+save_as_copy|Salvar como cópia
+overwrite|Substituir
+unsaved_title|Alterações não salvas
+unsaved_text|Se você sair, suas edições serão perdidas.
+leave|Sair
+crop_free|Livre
+rotate_left|Girar para a esquerda
+rotate_right|Girar para a direita
+mirror|Espelhar
+delete_text|Excluir texto
+text_tap_hint|Toque no texto para movê-lo ou alterá-lo
+image_open_failed_short|Não foi possível abrir a imagem
+video_open_failed|Não foi possível abrir o vídeo
+clips_duration#one|%1$s clipe, %2$s
+clips_duration#other|%1$s clipes, %2$s
+video_save_failed|Não foi possível salvar o vídeo
+clip_n|Clipe %1$s
+move_left|Mover para a esquerda
+move_right|Mover para a direita
+remove|Remover
+duration_selected|%1$s selecionados
+video_unmute|Ativar som do vídeo
+video_mute|Silenciar o vídeo
+add_music|Adicionar música
+remove_music|Remover música
+speed|Velocidade
+pick_music|Escolher música
+add_clip|Adicionar clipe
+clip_add_failed|Não foi possível adicionar este vídeo
+video_saving|Salvando vídeo
+seek_back_10_short|−10 s
+seek_fwd_10_short|+10 s
+speed_2x|Velocidade 2×
+unlock|Desbloquear
+resume_from|Continuar de %1$s
+start_over|Começar do início
+next_video|Próximo vídeo
+previous_video|Vídeo anterior
+seek_back_10|Voltar 10 segundos
+seek_fwd_10|Avançar 10 segundos
+subs_and_audio|Legendas e áudio
+pip|Picture-in-picture
+playback_speed|Velocidade de reprodução
+subtitles|Legendas
+off|Desativadas
+no_subtitles|Este vídeo não tem legendas
+folder_subtitles|Outras legendas na pasta
+subtitle_size|Tamanho da legenda
+size_small|Pequeno
+size_normal|Normal
+size_large|Grande
+size_xlarge|Muito grande
+audio_track|Faixa de áudio
+video_cant_play|Não é possível reproduzir este vídeo
+video_format_unsupported|O formato deste vídeo não é compatível
+track_n|Faixa %1$s
+play_v|Reproduzir
+language|Idioma
+language_system|Idioma do celular
+language_note|Vale para o app inteiro. No Android 13 ou mais recente, você também pode mudar nas configurações de apps do celular.

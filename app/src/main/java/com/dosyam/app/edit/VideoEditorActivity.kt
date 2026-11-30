@@ -1,5 +1,7 @@
 package com.dosyam.app.edit
 
+import com.dosyam.app.R
+import com.dosyam.app.core.i18n.str
 import android.content.Context
 import android.content.Intent
 import android.os.Bundle
@@ -27,6 +29,10 @@ import java.io.File
 
 /** Video düzenleyici: kes, birleştir, döndür, ses/müzik, hız, kırp → aynı klasöre "ad_duzenlendi.mp4" (orijinal değişmez). */
 class VideoEditorActivity : ComponentActivity() {
+    override fun attachBaseContext(newBase: android.content.Context) {
+        super.attachBaseContext(com.dosyam.app.core.i18n.AppLanguage.wrap(newBase))
+    }
+
     private var transformer: Transformer? = null
     private var partFile: File? = null
 
@@ -38,7 +44,7 @@ class VideoEditorActivity : ComponentActivity() {
         setContent {
             DosyamTheme(ThemeMode.DARK) {
                 if (file == null || meta == null) {
-                    Box(Modifier.fillMaxSize().background(Color.Black), contentAlignment = Alignment.Center) { Text("Video açılamadı", color = Color.White) }
+                    Box(Modifier.fillMaxSize().background(Color.Black), contentAlignment = Alignment.Center) { Text(str(R.string.video_open_failed), color = Color.White) }
                 } else {
                     VideoEditorScreen(file, meta, onClose = ::finish, onExport = ::export, onCancelExport = ::cancelExport, progress = ::progress)
                 }

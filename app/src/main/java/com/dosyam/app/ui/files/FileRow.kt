@@ -1,5 +1,8 @@
 package com.dosyam.app.ui.files
 
+import com.dosyam.app.R
+import com.dosyam.app.core.i18n.str
+import com.dosyam.app.core.i18n.plural
 import androidx.compose.ui.draw.drawBehind
 import androidx.compose.material.icons.rounded.Check
 import androidx.compose.foundation.ExperimentalFoundationApi
@@ -41,7 +44,7 @@ import com.dosyam.app.core.util.formatSize
 import com.dosyam.app.ui.theme.DosyamColors
 
 fun FileItem.subtitle(): String =
-    if (isDirectory) "${childCount ?: 0} öğe" else "${formatSize(size)} | ${formatDate(lastModified)}"
+    if (isDirectory) plural(R.plurals.item_count, childCount ?: 0, childCount ?: 0) else "${formatSize(size)} | ${formatDate(lastModified)}"
 
 @Composable
 fun FileCell(
@@ -160,6 +163,6 @@ private fun ItemVisual(item: FileItem, modifier: Modifier, iconSize: Int, progre
 @Composable
 private fun SelectedBadge(modifier: Modifier) {
     Box(modifier.size(20.dp).background(com.dosyam.app.ui.theme.DosyamColors.accentFill, RoundedCornerShape(4.dp)), contentAlignment = Alignment.Center) {
-        Icon(Icons.Rounded.Check, "Seçili", Modifier.size(15.dp), tint = com.dosyam.app.ui.theme.DosyamColors.onAccentFill)
+        Icon(Icons.Rounded.Check, str(R.string.selected), Modifier.size(15.dp), tint = com.dosyam.app.ui.theme.DosyamColors.onAccentFill)
     }
 }

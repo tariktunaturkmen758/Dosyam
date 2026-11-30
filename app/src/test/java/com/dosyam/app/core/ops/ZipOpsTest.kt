@@ -15,6 +15,8 @@ import java.util.zip.ZipOutputStream
 import kotlin.random.Random
 
 class ZipOpsTest {
+    @get:org.junit.Rule val turkish = com.dosyam.app.TurkishStrings()
+
     @get:Rule val tmp = TemporaryFolder()
 
     private val never = { false }

@@ -1,5 +1,8 @@
 package com.dosyam.app.ui.trash
 
+import com.dosyam.app.R
+import com.dosyam.app.core.i18n.str
+import com.dosyam.app.core.i18n.plural
 import androidx.compose.foundation.lazy.itemsIndexed
 import com.dosyam.app.ui.theme.groupSlice
 import androidx.compose.material.icons.rounded.Check
@@ -73,24 +76,24 @@ fun TrashScreen(vm: TrashViewModel, onBack: () -> Unit) {
     Column(Modifier.fillMaxSize().statusBarsPadding()) {
         Row(Modifier.fillMaxWidth().padding(horizontal = 4.dp, vertical = 8.dp), verticalAlignment = Alignment.CenterVertically) {
             if (s.selection.isEmpty()) {
-                IconButton(onClick = onBack) { Icon(Icons.AutoMirrored.Rounded.ArrowBack, "Geri") }
-                Text("Çöp kutusu", style = MaterialTheme.typography.headlineSmall, modifier = Modifier.weight(1f))
+                IconButton(onClick = onBack) { Icon(Icons.AutoMirrored.Rounded.ArrowBack, str(R.string.back)) }
+                Text(str(R.string.trash), style = MaterialTheme.typography.headlineSmall, modifier = Modifier.weight(1f))
                 Box {
-                    IconButton(onClick = { menu = true }, enabled = s.entries.isNotEmpty()) { Icon(Icons.Rounded.MoreVert, "Diğer") }
+                    IconButton(onClick = { menu = true }, enabled = s.entries.isNotEmpty()) { Icon(Icons.Rounded.MoreVert, str(R.string.more)) }
                     DropdownMenu(menu, onDismissRequest = { menu = false }) {
-                        DropdownMenuItem(text = { Text("Çöpü boşalt") }, onClick = { menu = false; confirmEmpty = true })
+                        DropdownMenuItem(text = { Text(str(R.string.empty_trash)) }, onClick = { menu = false; confirmEmpty = true })
                     }
                 }
             } else {
-                IconButton(onClick = vm::clearSelection) { Icon(Icons.Rounded.Close, "Seçimi kapat") }
-                Text("${s.selection.size} seçili", style = MaterialTheme.typography.titleLarge, modifier = Modifier.weight(1f))
-                IconButton(onClick = vm::restoreSelected) { Icon(Icons.Rounded.Restore, "Geri yükle") }
-                IconButton(onClick = { confirmDelete = true }) { Icon(Icons.Rounded.DeleteForever, "Kalıcı olarak sil") }
+                IconButton(onClick = vm::clearSelection) { Icon(Icons.Rounded.Close, str(R.string.close_selection)) }
+                Text(str(R.string.selected_count, s.selection.size), style = MaterialTheme.typography.titleLarge, modifier = Modifier.weight(1f))
+                IconButton(onClick = vm::restoreSelected) { Icon(Icons.Rounded.Restore, str(R.string.restore)) }
+                IconButton(onClick = { confirmDelete = true }) { Icon(Icons.Rounded.DeleteForever, str(R.string.delete_permanently)) }
             }
         }
         if (!s.loading && s.entries.isEmpty()) {
             Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
-                Text("Çöp kutusu boş", color = MaterialTheme.colorScheme.onSurfaceVariant, style = MaterialTheme.typography.bodyLarge)
+                Text(str(R.string.trash_empty), color = MaterialTheme.colorScheme.onSurfaceVariant, style = MaterialTheme.typography.bodyLarge)
             }
         } else {
             LazyColumn(contentPadding = PaddingValues(bottom = bottomContentPadding())) {
@@ -104,11 +107,11 @@ fun TrashScreen(vm: TrashViewModel, onBack: () -> Unit) {
     }
 
     if (confirmEmpty) {
-        Confirm("Çöp boşaltılsın mı?", "${s.entries.size} öğe kalıcı olarak silinecek. Bu işlem geri alınamaz.", "Boşalt",
+        Confirm(str(R.string.empty_trash_title), plural(R.plurals.confirm_delete_text, s.entries.size, s.entries.size), str(R.string.empty_action),
             onConfirm = vm::emptyTrash) { confirmEmpty = false }
     }
     if (confirmDelete) {
-        Confirm("Kalıcı olarak silinsin mi?", "${s.selection.size} öğe kalıcı olarak silinecek. Bu işlem geri alınamaz.", "Sil",
+        Confirm(str(R.string.confirm_delete_title), plural(R.plurals.confirm_delete_text, s.selection.size, s.selection.size), str(R.string.delete),
             onConfirm = vm::deleteSelected) { confirmDelete = false }
     }
 }
@@ -134,7 +137,7 @@ private fun TrashRow(e: TrashEntry, selected: Boolean, pathLabel: (String) -> St
             )
             if (selected) {
                 Box(Modifier.align(Alignment.BottomEnd).size(20.dp).background(com.dosyam.app.ui.theme.DosyamColors.accentFill, RoundedCornerShape(4.dp)), contentAlignment = Alignment.Center) {
-                    Icon(Icons.Rounded.Check, "Seçili", Modifier.size(15.dp), tint = com.dosyam.app.ui.theme.DosyamColors.onAccentFill)
+                    Icon(Icons.Rounded.Check, str(R.string.selected), Modifier.size(15.dp), tint = com.dosyam.app.ui.theme.DosyamColors.onAccentFill)
                 }
             }
         }
@@ -156,6 +159,6 @@ private fun Confirm(title: String, text: String, action: String, onConfirm: () -
         title = { Text(title) },
         text = { Text(text) },
         confirmButton = { TextButton(onClick = { onConfirm(); onDismiss() }) { Text(action, color = MaterialTheme.colorScheme.error) } },
-        dismissButton = { TextButton(onClick = onDismiss) { Text("İptal") } },
+        dismissButton = { TextButton(onClick = onDismiss) { Text(str(R.string.cancel)) } },
     )
 }

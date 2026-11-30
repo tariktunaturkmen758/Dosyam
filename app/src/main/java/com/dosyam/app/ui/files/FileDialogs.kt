@@ -1,5 +1,8 @@
 package com.dosyam.app.ui.files
 
+import com.dosyam.app.R
+import com.dosyam.app.core.i18n.str
+import com.dosyam.app.core.i18n.plural
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -38,21 +41,21 @@ fun ConflictDialog(pending: PendingConflict) {
     fun decide(r: ConflictResolution) = pending.decide(ConflictDecision(r, applyToAll))
     AlertDialog(
         onDismissRequest = {},
-        title = { Text("Aynı adda öğe var") },
+        title = { Text(str(R.string.conflict_title)) },
         text = {
             Column {
-                Text("\"${pending.existing.name}\" hedefte zaten var.")
+                Text(str(R.string.conflict_text, pending.existing.name))
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Checkbox(checked = applyToAll, onCheckedChange = { applyToAll = it })
-                    Text("Tümüne uygula")
+                    Text(str(R.string.apply_to_all))
                 }
             }
         },
         confirmButton = {
             Row {
-                TextButton(onClick = { decide(ConflictResolution.SKIP) }) { Text("Atla") }
-                TextButton(onClick = { decide(ConflictResolution.KEEP_BOTH) }) { Text("İkisini de tut") }
-                TextButton(onClick = { decide(ConflictResolution.REPLACE) }) { Text("Değiştir") }
+                TextButton(onClick = { decide(ConflictResolution.SKIP) }) { Text(str(R.string.skip)) }
+                TextButton(onClick = { decide(ConflictResolution.KEEP_BOTH) }) { Text(str(R.string.keep_both)) }
+                TextButton(onClick = { decide(ConflictResolution.REPLACE) }) { Text(str(R.string.replace)) }
             }
         },
     )
@@ -88,33 +91,33 @@ fun NameDialog(title: String, initial: String, confirmLabel: String, onConfirm: 
                 if (error == null) onDismiss()
             }) { Text(confirmLabel) }
         },
-        dismissButton = { TextButton(onClick = onDismiss) { Text("İptal") } },
+        dismissButton = { TextButton(onClick = onDismiss) { Text(str(R.string.cancel)) } },
     )
 }
 
-/** Silme onayı: çöp kutusu açıkken "Çöpe at" + "Kalıcı olarak sil", kapalıyken yalnız kalıcı silme. */
+/** Silme onayı: çöp kutusu açıkken str(R.string.move_to_trash) + str(R.string.delete_permanently), kapalıyken yalnız kalıcı silme. */
 @Composable
 fun DeleteDialog(count: Int, useTrash: Boolean, onDelete: (permanent: Boolean) -> Unit, onDismiss: () -> Unit) {
     AlertDialog(
         onDismissRequest = onDismiss,
-        title = { Text(if (useTrash) "Çöp kutusuna taşınsın mı?" else "Kalıcı olarak silinsin mi?") },
+        title = { Text(if (useTrash) str(R.string.confirm_trash_title) else str(R.string.confirm_delete_title)) },
         text = {
             Text(
-                if (useTrash) "$count öğe çöp kutusuna taşınacak. 30 gün içinde geri getirebilirsin."
-                else "$count öğe kalıcı olarak silinecek. Bu işlem geri alınamaz.",
+                if (useTrash) plural(R.plurals.confirm_trash_text, count, count)
+                else plural(R.plurals.confirm_delete_text, count, count),
             )
         },
         confirmButton = {
             Row {
                 if (useTrash) {
-                    TextButton(onClick = { onDelete(true); onDismiss() }) { Text("Kalıcı olarak sil", color = MaterialTheme.colorScheme.error) }
-                    TextButton(onClick = { onDelete(false); onDismiss() }) { Text("Çöpe at") }
+                    TextButton(onClick = { onDelete(true); onDismiss() }) { Text(str(R.string.delete_permanently), color = MaterialTheme.colorScheme.error) }
+                    TextButton(onClick = { onDelete(false); onDismiss() }) { Text(str(R.string.move_to_trash)) }
                 } else {
-                    TextButton(onClick = { onDelete(true); onDismiss() }) { Text("Sil", color = MaterialTheme.colorScheme.error) }
+                    TextButton(onClick = { onDelete(true); onDismiss() }) { Text(str(R.string.delete), color = MaterialTheme.colorScheme.error) }
                 }
             }
         },
-        dismissButton = { TextButton(onClick = onDismiss) { Text("İptal") } },
+        dismissButton = { TextButton(onClick = onDismiss) { Text(str(R.string.cancel)) } },
     )
 }
 
@@ -129,7 +132,7 @@ fun DetailsDialog(file: File, onDismiss: () -> Unit) {
                 var files = 0
                 var dirs = 0
                 file.walkTopDown().drop(1).forEach { if (it.isDirectory) dirs++ else { files++; bytes += it.length() } }
-                "${formatSize(bytes)}, $files dosya, $dirs klasör"
+                str(R.string.folder_size_detail, formatSize(bytes), files, dirs)
             } else {
                 formatSize(file.length())
             }
@@ -140,13 +143,13 @@ fun DetailsDialog(file: File, onDismiss: () -> Unit) {
         title = { Text(file.name) },
         text = {
             Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                Detail("Konum", file.parent ?: "")
-                Detail("Boyut", size ?: "Hesaplanıyor…")
-                Detail("Değiştirilme", formatDate(file.lastModified()))
-                Detail("Tür", if (file.isDirectory) "Klasör" else file.extension.uppercase().ifEmpty { "Bilinmiyor" })
+                Detail(str(R.string.prop_location), file.parent ?: "")
+                Detail(str(R.string.prop_size), size ?: str(R.string.calculating))
+                Detail(str(R.string.prop_modified), formatDate(file.lastModified()))
+                Detail(str(R.string.prop_type), if (file.isDirectory) str(R.string.folder) else file.extension.uppercase().ifEmpty { str(R.string.unknown) })
             }
         },
-        confirmButton = { TextButton(onClick = onDismiss) { Text("Tamam") } },
+        confirmButton = { TextButton(onClick = onDismiss) { Text(str(R.string.ok)) } },
     )
 }
 
@@ -164,8 +167,8 @@ fun ExtractDialog(zip: File, onExtract: () -> Unit, onOpenWith: () -> Unit, onDi
     AlertDialog(
         onDismissRequest = onDismiss,
         title = { Text(zip.name) },
-        text = { Text("Arşiv, \"${zip.nameWithoutExtension}\" adlı yeni bir klasöre çıkarılacak.") },
-        confirmButton = { TextButton(onClick = { onExtract(); onDismiss() }) { Text("Çıkar") } },
-        dismissButton = { TextButton(onClick = { onOpenWith(); onDismiss() }) { Text("Birlikte aç") } },
+        text = { Text(str(R.string.extract_text, zip.nameWithoutExtension)) },
+        confirmButton = { TextButton(onClick = { onExtract(); onDismiss() }) { Text(str(R.string.extract)) } },
+        dismissButton = { TextButton(onClick = { onOpenWith(); onDismiss() }) { Text(str(R.string.open_with)) } },
     )
 }

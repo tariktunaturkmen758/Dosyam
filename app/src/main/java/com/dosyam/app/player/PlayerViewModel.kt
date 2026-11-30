@@ -1,5 +1,7 @@
 package com.dosyam.app.player
 
+import com.dosyam.app.R
+import com.dosyam.app.core.i18n.str
 import android.app.Application
 import android.net.Uri
 import androidx.lifecycle.AndroidViewModel
@@ -90,13 +92,13 @@ class PlayerViewModel(app: Application) : AndroidViewModel(app) {
                 refresh()
             }
             override fun onPlayerError(error: PlaybackException) {
-                _ui.value = _ui.value.copy(error = "Bu video oynatılamıyor")
+                _ui.value = _ui.value.copy(error = str(R.string.video_cant_play))
             }
             override fun onTracksChanged(tracks: Tracks) {
                 refreshTracks()
                 // Görüntü çözülemiyorsa ExoPlayer yalnız sesi çalar ve hata vermez: kullanıcıya söyle.
                 if (tracks.containsType(C.TRACK_TYPE_VIDEO) && !tracks.isTypeSupported(C.TRACK_TYPE_VIDEO)) {
-                    _ui.value = _ui.value.copy(error = "Bu videonun görüntü biçimi desteklenmiyor")
+                    _ui.value = _ui.value.copy(error = str(R.string.video_format_unsupported))
                 }
             }
             override fun onVideoSizeChanged(videoSize: androidx.media3.common.VideoSize) {
@@ -255,8 +257,8 @@ class PlayerViewModel(app: Application) : AndroidViewModel(app) {
         fun options(type: Int) = tracks.groups.filter { it.type == type }.flatMap { g ->
             (0 until g.length).filter { g.isTrackSupported(it) }.map { i ->
                 val f = g.getTrackFormat(i)
-                val label = listOfNotNull(f.label, f.language?.let { java.util.Locale.forLanguageTag(it).getDisplayLanguage(java.util.Locale.forLanguageTag("tr")) })
-                    .distinct().joinToString(", ").ifEmpty { "Parça ${i + 1}" }
+                val label = listOfNotNull(f.label, f.language?.let { java.util.Locale.forLanguageTag(it).getDisplayLanguage(java.util.Locale.getDefault()) })
+                    .distinct().joinToString(", ").ifEmpty { str(R.string.track_n, i + 1) }
                 TrackOption(label, g, i, g.isTrackSelected(i))
             }
         }

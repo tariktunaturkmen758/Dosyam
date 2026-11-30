@@ -1,5 +1,7 @@
 package com.dosyam.app.player
 
+import com.dosyam.app.core.i18n.str
+import com.dosyam.app.R
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
@@ -126,15 +128,15 @@ fun PlayerScreen(
                     onTap = { controlsVisible = !controlsVisible },
                     onDoubleTap = { zone ->
                         when (zone) {
-                            TapZone.LEFT -> { vm.seekBy(-10_000); indicator = "−10 sn" }
-                            TapZone.RIGHT -> { vm.seekBy(10_000); indicator = "+10 sn" }
+                            TapZone.LEFT -> { vm.seekBy(-10_000); indicator = str(R.string.seek_back_10_short) }
+                            TapZone.RIGHT -> { vm.seekBy(10_000); indicator = str(R.string.seek_fwd_10_short) }
                             TapZone.CENTER -> vm.togglePlay()
                         }
                     },
                     onLongPressStart = {
                         speedBeforeBoost = ui.speed
                         vm.setSpeed(2f)
-                        indicator = "2× hız"
+                        indicator = str(R.string.speed_2x)
                     },
                     onLongPressEnd = {
                         speedBeforeBoost?.let { vm.setSpeed(it) }
@@ -144,8 +146,8 @@ fun PlayerScreen(
                         indicator = d?.let { "${if (it >= 0) "+" else "−"}${formatTime(abs(it))} → ${formatTime((ui.positionMs + it).coerceIn(0, ui.durationMs))}" }
                     },
                     onSeekCommit = { vm.seekBy(it) },
-                    onBrightness = { v -> v?.let { levels.setBrightness(it); indicator = "Parlaklık %${(it * 100).toInt()}" } },
-                    onVolume = { v -> v?.let { levels.setVolume(it); indicator = "Ses %${(it * 100).toInt()}" } },
+                    onBrightness = { v -> v?.let { levels.setBrightness(it); indicator = str(R.string.indicator_brightness, (it * 100).toInt()) } },
+                    onVolume = { v -> v?.let { levels.setVolume(it); indicator = str(R.string.indicator_volume, (it * 100).toInt()) } },
                     onPinch = { zoomIn ->
                         val modes = FitMode.entries
                         fitMode = modes[(fitMode.ordinal + if (zoomIn) 1 else modes.size - 1) % modes.size]
@@ -160,7 +162,7 @@ fun PlayerScreen(
                 onClick = { locked = false },
                 modifier = Modifier.align(Alignment.BottomStart).safeDrawingPadding().padding(16.dp)
                     .background(Color.Black.copy(alpha = 0.5f), CircleShape),
-            ) { Icon(Icons.Rounded.Lock, "Kilidi aç", tint = Color.White) }
+            ) { Icon(Icons.Rounded.Lock, str(R.string.unlock), tint = Color.White) }
         }
 
         AnimatedVisibility(controlsVisible && !locked && !inPip, enter = fadeIn(), exit = fadeOut(), modifier = Modifier.fillMaxSize()) {
@@ -191,8 +193,8 @@ fun PlayerScreen(
                     .background(Color.Black.copy(alpha = 0.75f), RoundedCornerShape(20.dp)).padding(start = 16.dp, end = 4.dp),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
-                Text("Kaldığın yerden devam: ${formatTime(pos)}", color = Color.White, style = MaterialTheme.typography.bodyMedium)
-                TextButton(onClick = vm::restartFromBeginning) { Text("Baştan başla") }
+                Text(str(R.string.resume_from, formatTime(pos)), color = Color.White, style = MaterialTheme.typography.bodyMedium)
+                TextButton(onClick = vm::restartFromBeginning) { Text(str(R.string.start_over)) }
             }
         }
 
@@ -206,8 +208,8 @@ fun PlayerScreen(
             ) {
                 Text(message, color = Color.White, style = MaterialTheme.typography.titleMedium)
                 Row {
-                    TextButton(onClick = onBack) { Text("Kapat") }
-                    if (ui.hasNext) TextButton(onClick = vm::next) { Text("Sonraki video") }
+                    TextButton(onClick = onBack) { Text(str(R.string.close)) }
+                    if (ui.hasNext) TextButton(onClick = vm::next) { Text(str(R.string.next_video)) }
                 }
             }
         }
@@ -217,7 +219,7 @@ fun PlayerScreen(
 @Composable
 private fun TopBar(ui: PlayerUi, onBack: () -> Unit, modifier: Modifier) {
     Row(modifier.fillMaxWidth().padding(horizontal = 4.dp, vertical = 8.dp), verticalAlignment = Alignment.CenterVertically) {
-        IconButton(onClick = onBack) { Icon(Icons.AutoMirrored.Rounded.ArrowBack, "Geri", tint = Color.White) }
+        IconButton(onClick = onBack) { Icon(Icons.AutoMirrored.Rounded.ArrowBack, str(R.string.back), tint = Color.White) }
         Column(Modifier.weight(1f)) {
             Text(ui.title, color = Color.White, style = MaterialTheme.typography.titleMedium, maxLines = 1, overflow = TextOverflow.Ellipsis)
             if (ui.count > 1) Text("${ui.index + 1} / ${ui.count}", color = Color.White.copy(alpha = 0.7f), style = MaterialTheme.typography.bodySmall)
@@ -228,11 +230,11 @@ private fun TopBar(ui: PlayerUi, onBack: () -> Unit, modifier: Modifier) {
 @Composable
 private fun CenterButtons(ui: PlayerUi, vm: PlayerViewModel, modifier: Modifier) {
     Row(modifier, verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-        RoundButton(Icons.Rounded.SkipPrevious, "Önceki video", 52, enabled = ui.hasPrevious, onClick = vm::previous)
-        RoundButton(Icons.Rounded.Replay10, "10 sn geri", 56, onClick = { vm.seekBy(-10_000) })
-        RoundButton(if (ui.isPlaying) Icons.Rounded.Pause else Icons.Rounded.PlayArrow, if (ui.isPlaying) "Duraklat" else "Oynat", 76, onClick = vm::togglePlay)
-        RoundButton(Icons.Rounded.Forward10, "10 sn ileri", 56, onClick = { vm.seekBy(10_000) })
-        RoundButton(Icons.Rounded.SkipNext, "Sonraki video", 52, enabled = ui.hasNext, onClick = vm::next)
+        RoundButton(Icons.Rounded.SkipPrevious, str(R.string.previous_video), 52, enabled = ui.hasPrevious, onClick = vm::previous)
+        RoundButton(Icons.Rounded.Replay10, str(R.string.seek_back_10), 56, onClick = { vm.seekBy(-10_000) })
+        RoundButton(if (ui.isPlaying) Icons.Rounded.Pause else Icons.Rounded.PlayArrow, if (ui.isPlaying) str(R.string.pause) else str(R.string.play_v), 76, onClick = vm::togglePlay)
+        RoundButton(Icons.Rounded.Forward10, str(R.string.seek_fwd_10), 56, onClick = { vm.seekBy(10_000) })
+        RoundButton(Icons.Rounded.SkipNext, str(R.string.next_video), 52, enabled = ui.hasNext, onClick = vm::next)
     }
 }
 
@@ -274,14 +276,14 @@ private fun BottomBar(
             colors = SliderDefaults.colors(thumbColor = Color.White, activeTrackColor = MaterialTheme.colorScheme.primary),
         )
         Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.SpaceBetween) {
-            IconButton(onClick = onLock) { Icon(Icons.Rounded.LockOpen, "Kilitle", tint = Color.White) }
-            IconButton(onClick = onRotate) { Icon(Icons.Rounded.ScreenRotation, "Döndür", tint = Color.White) }
+            IconButton(onClick = onLock) { Icon(Icons.Rounded.LockOpen, str(R.string.lock), tint = Color.White) }
+            IconButton(onClick = onRotate) { Icon(Icons.Rounded.ScreenRotation, str(R.string.rotate), tint = Color.White) }
             TextButton(onClick = onSpeed) {
                 Text("${if (ui.speed % 1f == 0f) ui.speed.toInt() else ui.speed}×", color = Color.White, style = MaterialTheme.typography.titleMedium)
             }
-            IconButton(onClick = onSubtitles) { Icon(Icons.Rounded.ClosedCaption, "Altyazı ve ses", tint = Color.White) }
-            IconButton(onClick = onPip) { Icon(Icons.Rounded.PictureInPictureAlt, "Küçük pencere", tint = Color.White) }
-            IconButton(onClick = onEdit) { Icon(Icons.Rounded.Edit, "Düzenle", tint = Color.White) }
+            IconButton(onClick = onSubtitles) { Icon(Icons.Rounded.ClosedCaption, str(R.string.subs_and_audio), tint = Color.White) }
+            IconButton(onClick = onPip) { Icon(Icons.Rounded.PictureInPictureAlt, str(R.string.pip), tint = Color.White) }
+            IconButton(onClick = onEdit) { Icon(Icons.Rounded.Edit, str(R.string.edit), tint = Color.White) }
         }
     }
 }

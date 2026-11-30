@@ -5,6 +5,8 @@ import org.junit.Assert.assertNull
 import org.junit.Test
 
 class NameProblemTest {
+    @get:org.junit.Rule val turkish = com.dosyam.app.TurkishStrings()
+
     private val none: (String) -> Boolean = { false }
 
     @Test fun empty() = assertEquals("Ad boş olamaz", nameProblem("  ", none))

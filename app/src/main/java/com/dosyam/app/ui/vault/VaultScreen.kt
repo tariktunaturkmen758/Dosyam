@@ -1,5 +1,8 @@
 package com.dosyam.app.ui.vault
 
+import com.dosyam.app.R
+import com.dosyam.app.core.i18n.str
+import com.dosyam.app.core.i18n.plural
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.Image
@@ -91,7 +94,7 @@ fun VaultScreen(vm: VaultViewModel, onBack: () -> Unit, openFile: (VaultItem, Fi
         AlertDialog(
             onDismissRequest = vm::clearError,
             text = { Text(msg) },
-            confirmButton = { TextButton(onClick = vm::clearError) { Text("Tamam") } },
+            confirmButton = { TextButton(onClick = vm::clearError) { Text(str(R.string.ok)) } },
         )
     }
 }
@@ -123,26 +126,26 @@ private fun LockHeader(title: String, text: String) {
 private fun SetUp(s: VaultUiState, vm: VaultViewModel, onBack: () -> Unit) {
     var pin by rememberSaveable { mutableStateOf("") }
     var repeat by rememberSaveable { mutableStateOf("") }
-    ScreenHeader("Gizli kasa", onBack)
+    ScreenHeader(str(R.string.secret_vault), onBack)
     Column(
         Modifier.fillMaxSize().verticalScroll(rememberScrollState()).imePadding().padding(horizontal = 24.dp, vertical = 12.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
         LockHeader(
-            "Kasayı kur",
-            "Kasaya taşıdığın dosyalar şifrelenir; galeride ve başka uygulamalarda görünmez. Bilgisayara bağlansan da açılamaz.",
+            str(R.string.vault_setup),
+            str(R.string.vault_setup_text),
         )
-        PinField(pin, "PIN ya da parola (en az $MIN_PIN karakter)", { pin = it })
+        PinField(pin, str(R.string.vault_pin_hint, MIN_PIN), { pin = it })
         Spacer(Modifier.height(8.dp))
-        PinField(repeat, "Tekrar", { repeat = it }) { vm.setUp(pin, repeat) }
+        PinField(repeat, str(R.string.repeat_pin), { repeat = it }) { vm.setUp(pin, repeat) }
         Spacer(Modifier.height(12.dp))
         Text(
-            "Önemli: PIN'i unutursan kasadaki dosyalar hiçbir şekilde geri getirilemez. Daha güvenli olması için 6 haneden uzun bir parola seç.",
+            str(R.string.vault_pin_warning),
             style = MetaText.small, color = MaterialTheme.colorScheme.error,
         )
         Spacer(Modifier.height(16.dp))
         Button(onClick = { vm.setUp(pin, repeat) }, enabled = !s.busy, modifier = Modifier.fillMaxWidth()) {
-            if (s.busy) CircularProgressIndicator(Modifier.size(18.dp), strokeWidth = 2.dp) else Text("Kasayı kur")
+            if (s.busy) CircularProgressIndicator(Modifier.size(18.dp), strokeWidth = 2.dp) else Text(str(R.string.vault_setup))
         }
     }
 }
@@ -152,23 +155,23 @@ private fun Locked(s: VaultUiState, vm: VaultViewModel, onBack: () -> Unit) {
     var pin by rememberSaveable { mutableStateOf("") }
     // Parmak izi açıksa ekran açılınca kendiliğinden sorulur.
     LaunchedEffect(s.biometricEnabled) { if (s.biometricEnabled) vm.unlockWithBiometric() }
-    ScreenHeader("Gizli kasa", onBack)
+    ScreenHeader(str(R.string.secret_vault), onBack)
     Column(
         Modifier.fillMaxSize().verticalScroll(rememberScrollState()).imePadding().padding(horizontal = 24.dp, vertical = 12.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
-        LockHeader("Kasa kilitli", "Açmak için PIN'ini gir.")
+        LockHeader(str(R.string.vault_locked), str(R.string.vault_enter_pin))
         PinField(pin, "PIN", { pin = it }) { vm.unlock(pin); pin = "" }
         Spacer(Modifier.height(16.dp))
         Button(onClick = { vm.unlock(pin); pin = "" }, enabled = !s.busy && pin.isNotEmpty(), modifier = Modifier.fillMaxWidth()) {
-            if (s.busy) CircularProgressIndicator(Modifier.size(18.dp), strokeWidth = 2.dp) else Text("Aç")
+            if (s.busy) CircularProgressIndicator(Modifier.size(18.dp), strokeWidth = 2.dp) else Text(str(R.string.open))
         }
         if (s.biometricEnabled) {
             Spacer(Modifier.height(8.dp))
             OutlinedButton(onClick = vm::unlockWithBiometric, modifier = Modifier.fillMaxWidth()) {
                 Icon(Icons.Rounded.Fingerprint, null)
                 Spacer(Modifier.width(8.dp))
-                Text("Parmak iziyle aç")
+                Text(str(R.string.unlock_fingerprint))
             }
         }
     }
@@ -183,15 +186,15 @@ private fun Open(s: VaultUiState, vm: VaultViewModel, onBack: () -> Unit, openFi
     BackHandler(s.selection.isNotEmpty()) { vm.clearSelection() }
 
     if (s.selection.isEmpty()) {
-        ScreenHeader("Gizli kasa", onBack, subtitle = "${s.items.size} dosya, ${formatSize(s.items.sumOf { it.size })}") {
-            IconButton(onClick = vm::lock) { Icon(Icons.Rounded.Lock, "Kilitle") }
+        ScreenHeader(str(R.string.secret_vault), onBack, subtitle = plural(R.plurals.files_with_size, s.items.size, s.items.size, formatSize(s.items.sumOf { it.size }))) {
+            IconButton(onClick = vm::lock) { Icon(Icons.Rounded.Lock, str(R.string.lock)) }
             Box {
-                IconButton(onClick = { menu = true }) { Icon(Icons.Rounded.MoreVert, "Diğer") }
+                IconButton(onClick = { menu = true }) { Icon(Icons.Rounded.MoreVert, str(R.string.more)) }
                 DropdownMenu(menu, onDismissRequest = { menu = false }) {
-                    DropdownMenuItem(text = { Text("PIN'i değiştir") }, onClick = { menu = false; changingPin = true })
+                    DropdownMenuItem(text = { Text(str(R.string.change_pin)) }, onClick = { menu = false; changingPin = true })
                     if (s.biometricAvailable) {
                         DropdownMenuItem(
-                            text = { Text(if (s.biometricEnabled) "Parmak izini kapat" else "Parmak iziyle açmayı etkinleştir") },
+                            text = { Text(if (s.biometricEnabled) str(R.string.bio_disable) else str(R.string.bio_enable_unlock)) },
                             onClick = { menu = false; vm.toggleBiometric() },
                         )
                     }
@@ -200,18 +203,18 @@ private fun Open(s: VaultUiState, vm: VaultViewModel, onBack: () -> Unit, openFi
         }
     } else {
         Row(Modifier.fillMaxWidth().padding(horizontal = 4.dp, vertical = 8.dp), verticalAlignment = Alignment.CenterVertically) {
-            IconButton(onClick = vm::clearSelection) { Icon(Icons.Rounded.Close, "Seçimi kapat") }
-            Text("${s.selection.size} seçili", style = MaterialTheme.typography.titleLarge, modifier = Modifier.weight(1f))
-            IconButton(onClick = vm::selectAll) { Icon(Icons.Rounded.SelectAll, "Hepsini seç") }
-            IconButton(onClick = vm::restoreSelected) { Icon(Icons.Rounded.Unarchive, "Kasadan çıkar") }
-            IconButton(onClick = { confirmDelete = true }) { Icon(Icons.Rounded.Delete, "Kalıcı olarak sil") }
+            IconButton(onClick = vm::clearSelection) { Icon(Icons.Rounded.Close, str(R.string.close_selection)) }
+            Text(str(R.string.selected_count, s.selection.size), style = MaterialTheme.typography.titleLarge, modifier = Modifier.weight(1f))
+            IconButton(onClick = vm::selectAll) { Icon(Icons.Rounded.SelectAll, str(R.string.select_all)) }
+            IconButton(onClick = vm::restoreSelected) { Icon(Icons.Rounded.Unarchive, str(R.string.move_out_of_vault)) }
+            IconButton(onClick = { confirmDelete = true }) { Icon(Icons.Rounded.Delete, str(R.string.delete_permanently)) }
         }
     }
 
     if (s.items.isEmpty()) {
         Box(Modifier.fillMaxSize().padding(32.dp), contentAlignment = Alignment.Center) {
             Text(
-                "Kasa boş.\n\nDosya eklemek için Gözat'ta dosyaları seç, sonra ⋮ → Kasaya taşı.",
+                str(R.string.vault_empty),
                 textAlign = TextAlign.Center, color = MaterialTheme.colorScheme.onSurfaceVariant, style = MaterialTheme.typography.bodyLarge,
             )
         }
@@ -238,7 +241,7 @@ private fun Open(s: VaultUiState, vm: VaultViewModel, onBack: () -> Unit, openFi
                         if (selected) {
                             Box(Modifier.fillMaxSize().background(DosyamColors.accentFill.copy(alpha = 0.25f)))
                             Box(Modifier.align(Alignment.TopEnd).padding(6.dp).size(22.dp).background(DosyamColors.accentFill, RoundedCornerShape(6.dp)), contentAlignment = Alignment.Center) {
-                                Icon(Icons.Rounded.Check, "Seçili", Modifier.size(16.dp), tint = DosyamColors.onAccentFill)
+                                Icon(Icons.Rounded.Check, str(R.string.selected), Modifier.size(16.dp), tint = DosyamColors.onAccentFill)
                             }
                         }
                     }
@@ -255,10 +258,10 @@ private fun Open(s: VaultUiState, vm: VaultViewModel, onBack: () -> Unit, openFi
     if (confirmDelete) {
         AlertDialog(
             onDismissRequest = { confirmDelete = false },
-            title = { Text("${s.selection.size} dosya kalıcı olarak silinsin mi?") },
-            text = { Text("Kasadan silinen dosyalar Çöp kutusuna gitmez ve geri getirilemez. Dosyayı saklamak istiyorsan önce \"Kasadan çıkar\"ı kullan.") },
-            confirmButton = { TextButton(onClick = { confirmDelete = false; vm.deleteSelected() }) { Text("Sil", color = MaterialTheme.colorScheme.error) } },
-            dismissButton = { TextButton(onClick = { confirmDelete = false }) { Text("Vazgeç") } },
+            title = { Text(plural(R.plurals.vault_delete_title, s.selection.size, s.selection.size)) },
+            text = { Text(str(R.string.vault_delete_text)) },
+            confirmButton = { TextButton(onClick = { confirmDelete = false; vm.deleteSelected() }) { Text(str(R.string.delete), color = MaterialTheme.colorScheme.error) } },
+            dismissButton = { TextButton(onClick = { confirmDelete = false }) { Text(str(R.string.cancel_vazgec)) } },
         )
     }
     if (changingPin) ChangePinDialog(vm) { changingPin = false }
@@ -271,22 +274,22 @@ private fun ChangePinDialog(vm: VaultViewModel, onDismiss: () -> Unit) {
     var error by remember { mutableStateOf<String?>(null) }
     AlertDialog(
         onDismissRequest = onDismiss,
-        title = { Text("PIN'i değiştir") },
+        title = { Text(str(R.string.change_pin)) },
         text = {
             Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                PinField(pin, "Yeni PIN", { pin = it })
-                PinField(repeat, "Tekrar", { repeat = it })
+                PinField(pin, str(R.string.new_pin), { pin = it })
+                PinField(repeat, str(R.string.repeat_pin), { repeat = it })
                 error?.let { Text(it, color = MaterialTheme.colorScheme.error, style = MetaText.small) }
             }
         },
         confirmButton = {
-            TextButton(onClick = { vm.changePin(pin, repeat) { e -> if (e == null) onDismiss() else error = e } }) { Text("Kaydet") }
+            TextButton(onClick = { vm.changePin(pin, repeat) { e -> if (e == null) onDismiss() else error = e } }) { Text(str(R.string.save)) }
         },
-        dismissButton = { TextButton(onClick = onDismiss) { Text("Vazgeç") } },
+        dismissButton = { TextButton(onClick = onDismiss) { Text(str(R.string.cancel_vazgec)) } },
     )
 }
 
-/** Gözat'tan "Kasaya taşı": kasa kilitliyse önce PIN sorar. */
+/** Gözat'tan str(R.string.move_to_vault): kasa kilitliyse önce PIN sorar. */
 @Composable
 fun MoveToVaultDialog(count: Int, setUp: Boolean, needsPin: Boolean, onPin: (String, (String?) -> Unit) -> Unit, onConfirm: () -> Unit, onDismiss: () -> Unit) {
     var pin by remember { mutableStateOf("") }
@@ -294,14 +297,14 @@ fun MoveToVaultDialog(count: Int, setUp: Boolean, needsPin: Boolean, onPin: (Str
     var busy by remember { mutableStateOf(false) }
     AlertDialog(
         onDismissRequest = onDismiss,
-        title = { Text("Kasaya taşı") },
+        title = { Text(str(R.string.move_to_vault)) },
         text = {
             Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 when {
-                    !setUp -> Text("Henüz kasa kurulmamış. Ana sayfa → Gizli kasa'dan bir PIN belirleyip kasayı kur.")
+                    !setUp -> Text(str(R.string.vault_not_setup))
                     else -> {
-                        Text("$count öğe şifrelenip kasaya taşınacak; asıl yerlerinden silinecek.")
-                        if (needsPin) PinField(pin, "Kasa PIN'i", { pin = it })
+                        Text(plural(R.plurals.vault_move_text, count, count))
+                        if (needsPin) PinField(pin, str(R.string.vault_pin), { pin = it })
                     }
                 }
                 error?.let { Text(it, color = MaterialTheme.colorScheme.error, style = MetaText.small) }
@@ -314,8 +317,8 @@ fun MoveToVaultDialog(count: Int, setUp: Boolean, needsPin: Boolean, onPin: (Str
                     busy = true
                     onPin(pin) { e -> busy = false; if (e == null) { onConfirm(); onDismiss() } else error = e }
                 }
-            }) { Text("Taşı") }
+            }) { Text(str(R.string.move)) }
         },
-        dismissButton = { TextButton(onClick = onDismiss) { Text(if (setUp) "Vazgeç" else "Tamam") } },
+        dismissButton = { TextButton(onClick = onDismiss) { Text(if (setUp) str(R.string.cancel_vazgec) else str(R.string.ok)) } },
     )
 }

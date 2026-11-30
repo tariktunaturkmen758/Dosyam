@@ -1,5 +1,7 @@
 package com.dosyam.app.ui.search
 
+import com.dosyam.app.R
+import com.dosyam.app.core.i18n.str
 import androidx.compose.foundation.lazy.itemsIndexed
 import com.dosyam.app.ui.theme.groupSlice
 import androidx.compose.ui.graphics.Color
@@ -119,7 +121,7 @@ fun SearchScreen(
             Icon(Icons.Rounded.Search, null, tint = MaterialTheme.colorScheme.onSurfaceVariant)
             Spacer(Modifier.width(14.dp))
             Box(Modifier.weight(1f)) {
-                if (s.query.isEmpty()) Text("Dosya ve klasör ara", color = MaterialTheme.colorScheme.onSurfaceVariant, style = MaterialTheme.typography.bodyLarge)
+                if (s.query.isEmpty()) Text(str(R.string.search_hint), color = MaterialTheme.colorScheme.onSurfaceVariant, style = MaterialTheme.typography.bodyLarge)
                 BasicTextField(
                     value = s.query,
                     onValueChange = vm::setQuery,
@@ -130,7 +132,7 @@ fun SearchScreen(
                 )
             }
             if (s.query.isNotEmpty()) {
-                IconButton(onClick = { vm.setQuery("") }, modifier = Modifier.size(24.dp)) { Icon(Icons.Rounded.Close, "Temizle") }
+                IconButton(onClick = { vm.setQuery("") }, modifier = Modifier.size(24.dp)) { Icon(Icons.Rounded.Close, str(R.string.clear)) }
             }
         }
         LazyRow(contentPadding = PaddingValues(horizontal = 16.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -156,7 +158,7 @@ fun SearchScreen(
         when {
             results == null -> Unit
             results.isEmpty() -> Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
-                Text("Sonuç bulunamadı", color = MaterialTheme.colorScheme.onSurfaceVariant)
+                Text(str(R.string.no_results), color = MaterialTheme.colorScheme.onSurfaceVariant)
             }
             else -> LazyColumn(contentPadding = PaddingValues(bottom = bottomContentPadding())) {
                 itemsIndexed(results, key = { _, it -> it.file.path }) { i, item ->
@@ -169,13 +171,13 @@ fun SearchScreen(
                             subtitle = pathLabel(item.file.parent ?: ""),
                         )
                         DropdownMenu(menu, onDismissRequest = { menu = false }) {
-                            DropdownMenuItem(text = { Text("Konumu aç") }, onClick = {
+                            DropdownMenuItem(text = { Text(str(R.string.open_location)) }, onClick = {
                                 menu = false
                                 item.file.parentFile?.let { navigate(Screen.Browse(it)) }
                             })
                             if (!item.isDirectory) {
-                                DropdownMenuItem(text = { Text("Paylaş") }, onClick = { menu = false; container.opener.share(listOf(item.file)) })
-                                DropdownMenuItem(text = { Text("Birlikte aç") }, onClick = { menu = false; container.opener.openWith(item.file) })
+                                DropdownMenuItem(text = { Text(str(R.string.share)) }, onClick = { menu = false; container.opener.share(listOf(item.file)) })
+                                DropdownMenuItem(text = { Text(str(R.string.open_with)) }, onClick = { menu = false; container.opener.openWith(item.file) })
                             }
                         }
                     }

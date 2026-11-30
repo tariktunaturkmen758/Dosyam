@@ -1,5 +1,7 @@
 package com.dosyam.app.core.ops
 
+import com.dosyam.app.R
+import com.dosyam.app.core.i18n.str
 import com.dosyam.app.core.util.uniqueName
 import java.io.File
 import java.io.IOException
@@ -23,7 +25,7 @@ data class TrashEntry(
 class Trash(private val volumeRootOf: (File) -> File) {
 
     fun moveToTrash(file: File, now: Long = System.currentTimeMillis()): TrashEntry {
-        if (!file.exists()) throw IOException("Dosya bulunamadı: ${file.name}")
+        if (!file.exists()) throw IOException(str(R.string.err_file_missing, file.name))
         val dir = trashDirFor(file)
         var k = 0
         while (File(dir, "$now-$k").exists() || File(dir, "$now-$k.info").exists()) k++
@@ -34,7 +36,7 @@ class Trash(private val volumeRootOf: (File) -> File) {
         writeInfo(info, file.path, now, isDir, size)
         if (!file.renameTo(trashed)) {
             info.delete()
-            throw IOException("Çöp kutusuna taşınamadı: ${file.name}")
+            throw IOException(str(R.string.err_to_trash, file.name))
         }
         return TrashEntry(trashed, info, file.path, now, isDir, size)
     }
@@ -47,17 +49,17 @@ class Trash(private val volumeRootOf: (File) -> File) {
 
     fun restore(entry: TrashEntry): File {
         val original = File(entry.originalPath)
-        val parent = original.parentFile ?: throw IOException("Geçersiz konum: ${entry.originalPath}")
-        if (!parent.isDirectory && !parent.mkdirs()) throw IOException("Klasör oluşturulamadı: ${parent.path}")
+        val parent = original.parentFile ?: throw IOException(str(R.string.err_bad_location, entry.originalPath))
+        if (!parent.isDirectory && !parent.mkdirs()) throw IOException(str(R.string.err_mkdir, parent.path))
         val target = File(parent, uniqueName(original.name, entry.isDirectory) { File(parent, it).exists() })
-        if (!entry.trashedFile.renameTo(target)) throw IOException("Geri yüklenemedi: ${original.name}")
+        if (!entry.trashedFile.renameTo(target)) throw IOException(str(R.string.err_restore, original.name))
         entry.infoFile.delete()
         return target
     }
 
     fun deletePermanently(entry: TrashEntry) {
         if (entry.trashedFile.exists() && !entry.trashedFile.deleteRecursively()) {
-            throw IOException("Silinemedi: ${entry.name}")
+            throw IOException(str(R.string.err_delete, entry.name))
         }
         entry.infoFile.delete()
     }
@@ -74,7 +76,7 @@ class Trash(private val volumeRootOf: (File) -> File) {
 
     private fun trashDirFor(file: File): File {
         val dir = File(volumeRootOf(file), DIR_NAME)
-        if (!dir.isDirectory && !dir.mkdirs()) throw IOException("Çöp klasörü oluşturulamadı")
+        if (!dir.isDirectory && !dir.mkdirs()) throw IOException(str(R.string.err_trash_dir))
         File(dir, ".nomedia").let { if (!it.exists()) it.createNewFile() }
         return dir
     }
