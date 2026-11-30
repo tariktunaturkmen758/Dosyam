@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1108" height="252" viewBox="0 0 1108 252">
+<rect width="1108" height="252" rx="24" fill="#EEF2F8"/>
+<rect x="52" y="48" width="132" height="132" rx="31.8" fill="#0E172B" opacity="0.12"/>
+<g transform="translate(48 40) scale(1.2222222222222223)">
+  <defs><linearGradient id="gs0" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1B2A4A"/><stop offset="1" stop-color="#0E172B"/></linearGradient></defs>
+  <rect width="108" height="108" rx="26" fill="url(#gs0)"/>
+  <g transform="translate(54 54) scale(1.18) translate(-54 -54)">
+    <rect x="47" y="28" width="28" height="38" rx="5" fill="#16A3B8"/>
+    <rect x="42" y="33" width="28" height="38" rx="5" fill="#2F7BF6"/>
+    <rect x="37" y="38" width="28" height="38" rx="5" fill="#FFFFFF"/>
+    <rect x="42" y="46" width="16" height="3" rx="1.5" fill="#2F7BF6"/>
+    <rect x="42" y="53" width="18" height="3" rx="1.5" fill="#C9D6EA"/>
+    <rect x="42" y="60" width="12" height="3" rx="1.5" fill="#C9D6EA"/>
+  </g>
+</g>
+<text x="114.0" y="206" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="20" font-weight="600" fill="#1B2A4A">Navy</text>
+<rect x="228" y="48" width="132" height="132" rx="31.8" fill="#0E172B" opacity="0.12"/>
+<g transform="translate(224 40) scale(1.2222222222222223)">
+  <defs><linearGradient id="gs1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3A1F3D"/><stop offset="1" stop-color="#1E0F22"/></linearGradient></defs>
+  <rect width="108" height="108" rx="26" fill="url(#gs1)"/>
+  <g transform="translate(54 54) scale(1.18) translate(-54 -54)">
+    <rect x="47" y="28" width="28" height="38" rx="5" fill="#FF8A3D"/>
+    <rect x="42" y="33" width="28" height="38" rx="5" fill="#F2546B"/>
+    <rect x="37" y="38" width="28" height="38" rx="5" fill="#FFF7F2"/>
+    <rect x="42" y="46" width="16" height="3" rx="1.5" fill="#F2546B"/>
+    <rect x="42" y="53" width="18" height="3" rx="1.5" fill="#EBD3CC"/>
+    <rect x="42" y="60" width="12" height="3" rx="1.5" fill="#EBD3CC"/>
+  </g>
+</g>
+<text x="290.0" y="206" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="20" font-weight="600" fill="#1B2A4A">Sunset</text>
+<rect x="404" y="48" width="132" height="132" rx="31.8" fill="#0E172B" opacity="0.12"/>
+<g transform="translate(400 40) scale(1.2222222222222223)">
+  <defs><linearGradient id="gs2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#16352B"/><stop offset="1" stop-color="#0B1E18"/></linearGradient></defs>
+  <rect width="108" height="108" rx="26" fill="url(#gs2)"/>
+  <g transform="translate(54 54) scale(1.18) translate(-54 -54)">
+    <rect x="47" y="28" width="28" height="38" rx="5" fill="#B6E35A"/>
+    <rect x="42" y="33" width="28" height="38" rx="5" fill="#2FBF8F"/>
+    <rect x="37" y="38" width="28" height="38" rx="5" fill="#F4FBF6"/>
+    <rect x="42" y="46" width="16" height="3" rx="1.5" fill="#2FBF8F"/>
+    <rect x="42" y="53" width="18" height="3" rx="1.5" fill="#CFE3D6"/>
+    <rect x="42" y="60" width="12" height="3" rx="1.5" fill="#CFE3D6"/>
+  </g>
+</g>
+<text x="466.0" y="206" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="20" font-weight="600" fill="#1B2A4A">Forest</text>
+<rect x="580" y="48" width="132" height="132" rx="31.8" fill="#0E172B" opacity="0.12"/>
+<g transform="translate(576 40) scale(1.2222222222222223)">
+  <defs><linearGradient id="gs3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0A0A0B"/><stop offset="1" stop-color="#0A0A0B"/></linearGradient></defs>
+  <rect width="108" height="108" rx="26" fill="url(#gs3)"/>
+  <g transform="translate(54 54) scale(1.18) translate(-54 -54)">
+    <rect x="47" y="28" width="28" height="38" rx="5" fill="#3A3B40"/>
+    <rect x="42" y="33" width="28" height="38" rx="5" fill="#6B6D75"/>
+    <rect x="37" y="38" width="28" height="38" rx="5" fill="#F2F2F3"/>
+    <rect x="42" y="46" width="16" height="3" rx="1.5" fill="#FF6A3D"/>
+    <rect x="42" y="53" width="18" height="3" rx="1.5" fill="#C9CACE"/>
+    <rect x="42" y="60" width="12" height="3" rx="1.5" fill="#C9CACE"/>
+  </g>
+</g>
+<text x="642.0" y="206" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="20" font-weight="600" fill="#1B2A4A">Night</text>
+<rect x="756" y="48" width="132" height="132" rx="31.8" fill="#0E172B" opacity="0.12"/>
+<g transform="translate(752 40) scale(1.2222222222222223)">
+  <defs><linearGradient id="gs4" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F4F6FB"/><stop offset="1" stop-color="#F4F6FB"/></linearGradient></defs>
+  <rect width="108" height="108" rx="26" fill="url(#gs4)"/>
+  <g transform="translate(54 54) scale(1.18) translate(-54 -54)">
+    <rect x="47" y="28" width="28" height="38" rx="5" fill="#9FE3EE"/>
+    <rect x="42" y="33" width="28" height="38" rx="5" fill="#7FA9FF"/>
+    <rect x="37" y="38" width="28" height="38" rx="5" fill="#2F7BF6"/>
+    <rect x="42" y="46" width="16" height="3" rx="1.5" fill="#FFFFFF"/>
+    <rect x="42" y="53" width="18" height="3" rx="1.5" fill="#BFD3FF"/>
+    <rect x="42" y="60" width="12" height="3" rx="1.5" fill="#BFD3FF"/>
+  </g>
+</g>
+<text x="818.0" y="206" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="20" font-weight="600" fill="#1B2A4A">Light</text>
+<rect x="932" y="48" width="132" height="132" rx="31.8" fill="#0E172B" opacity="0.12"/>
+<g transform="translate(928 40) scale(1.2222222222222223)">
+  <defs><linearGradient id="gs5" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2A2B30"/><stop offset="1" stop-color="#17181B"/></linearGradient></defs>
+  <rect width="108" height="108" rx="26" fill="url(#gs5)"/>
+  <g transform="translate(54 54) scale(1.18) translate(-54 -54)">
+    <rect x="47" y="28" width="28" height="38" rx="5" fill="#F2B33D"/>
+    <rect x="42" y="33" width="28" height="38" rx="5" fill="#E0782F"/>
+    <rect x="37" y="38" width="28" height="38" rx="5" fill="#FFFFFF"/>
+    <rect x="42" y="46" width="16" height="3" rx="1.5" fill="#E0782F"/>
+    <rect x="42" y="53" width="18" height="3" rx="1.5" fill="#E5DED3"/>
+    <rect x="42" y="60" width="12" height="3" rx="1.5" fill="#E5DED3"/>
+  </g>
+</g>
+<text x="994.0" y="206" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="20" font-weight="600" fill="#1B2A4A">Amber</text>
+</svg>

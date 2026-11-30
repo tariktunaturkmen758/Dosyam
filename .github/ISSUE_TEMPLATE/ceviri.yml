@@ -1,0 +1,23 @@
+name: "🌍 Translation / Çeviri"
+description: "A wrong or missing translation, or a new language. / Yanlış ya da eksik çeviri, ya da yeni bir dil."
+labels: ["translation"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Translations live in `tools/ceviri/<language>.txt` as `key|text` lines. You can also open a pull request directly.
+        Çeviriler `tools/ceviri/<dil>.txt` dosyalarında `anahtar|metin` satırları olarak durur. Doğrudan pull request de açabilirsin.
+  - type: input
+    id: language
+    attributes:
+      label: "Language / Dil"
+      placeholder: "Español, हिन्दी, 中文…"
+    validations:
+      required: true
+  - type: textarea
+    id: fix
+    attributes:
+      label: "Where and what should it say? / Nerede ve ne yazmalı?"
+      description: "Screen, current text, suggested text. / Ekran, şu anki metin, önerilen metin."
+    validations:
+      required: true

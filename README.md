@@ -1,110 +1,117 @@
-# Dosyam
+<p align="center">
+  <img src="docs/banner.svg" alt="Dosyam — the ad-free, offline file manager for Android" width="100%">
+</p>
 
-[![Son sürüm](https://img.shields.io/github/v/release/tariktunaturkmen758/Dosyam?label=s%C3%BCr%C3%BCm)](../../releases/latest)
-[![Android 11+](https://img.shields.io/badge/Android-11%2B-3DDC84?logo=android&logoColor=white)](#kurulum)
-[![Reklamsız](https://img.shields.io/badge/reklam-yok-brightgreen)](#gizlilik-ve-güvenlik)
-[![İnternet izni yok](https://img.shields.io/badge/internet%20izni-yok-brightgreen)](#gizlilik-ve-güvenlik)
-[![Lisans: GPL v3](https://img.shields.io/badge/lisans-GPL%20v3-blue)](LICENSE)
+<p align="center">
+  <a href="../../releases/latest"><img src="https://img.shields.io/github/v/release/tariktunaturkmen758/Dosyam?label=release&color=2F7BF6" alt="Latest release"></a>
+  <img src="https://img.shields.io/badge/Android-11%2B-3DDC84?logo=android&logoColor=white" alt="Android 11+">
+  <img src="https://img.shields.io/badge/ads-none-2FBF8F" alt="No ads">
+  <img src="https://img.shields.io/badge/internet%20permission-none-2FBF8F" alt="No internet permission">
+  <img src="https://img.shields.io/badge/languages-8-F2B33D" alt="8 languages">
+  <img src="https://img.shields.io/badge/Kotlin-Jetpack%20Compose-7F52FF?logo=kotlin&logoColor=white" alt="Kotlin, Jetpack Compose">
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-GPL%20v3-blue" alt="GPL v3"></a>
+</p>
 
-**Reklamsız, internetsiz, Türkçe dosya yöneticisi — Android 11 ve üstü.**
-**Ad-free, offline file manager for Android 11+.** [English ↓](#english)
+<p align="center">
+  <b>English</b> · <a href="README.tr.md">Türkçe</a>
+</p>
 
-Dosyam'ın **internet izni yok**: hiçbir dosyan, verin ya da kullanım bilgin telefondan çıkmaz.
-Dosya yöneticisi, video ve müzik oynatıcı, belge görüntüleyici, fotoğraf/video düzenleyici,
-PDF araçları ve şifreli bir kasa tek uygulamada.
+**Dosyam** is a file manager, media player, document viewer, PDF toolkit and encrypted vault in one ad-free app.
+It has **no internet permission**: your files, data and usage never leave your phone.
 
-**Xiaomi, Redmi ve POCO kullanıcıları için:** Telefonun yerleşik dosya, galeri ve video uygulamalarına
-reklamsız bir alternatif. Redmi Note 13 Pro'da (Android 16) günlük kullanılarak geliştirildi. Uzun kopyalamaların
-HyperOS/MIUI pil kısıtlamasına takılmaması için uygulama ilk uzun işlemde ayarın yerini gösterir; video oynatıcısı
-bazı yerleşik oynatıcıların sessiz çaldığı MKV + AC3/DTS sesli filmleri çalar.
+> Built for everyday use on Xiaomi, Redmi and POCO phones (HyperOS, MIUI) as an ad-free alternative to the built-in
+> file manager, gallery and video player — and it works on any Android 11+ phone.
 
-| Ana sayfa | PDF araçları | Gizli kasa |
+| Home | PDF tools | Private vault |
 |---|---|---|
-| ![Ana sayfa](docs/ekran/ana-sayfa.png) | ![PDF araçları](docs/ekran/pdf-araclari.png) | ![Gizli kasa](docs/ekran/gizli-kasa.png) |
+| ![Home](docs/ekran/ana-sayfa.png) | ![PDF tools](docs/ekran/pdf-araclari.png) | ![Private vault](docs/ekran/gizli-kasa.png) |
 
-## Özellikler
+## ✨ Highlights
 
-**Dosyalar**
-- Hızlı kopyalama/taşıma (ilerleme, kalan süre, iptal; aynı birimde anında taşıma), çakışmada Değiştir/Atla/İkisini de tut
-- Çöp kutusu (30 gün), ZIP sıkıştırma/çıkarma (Türkçe adlı Windows ZIP'leri dahil), SD kart ve USB
-- Türkçe karakterlere duyarlı arama, kategoriler, klasöre özel sıralama ve görünüm, sık kullanılanlar
+### 🧹 Storage cleanup that finds what others miss
+- **Duplicate photos and videos** — even the copies WhatsApp re-compressed under a different name and size.
+  Videos are matched by duration and frames from inside the clip, not just by file size.
+- **Similar shots** — burst photos that look almost the same are grouped, so you keep the best and free the rest.
+  Notebook pages and documents are left out on purpose, so different pages are never grouped as one.
+- Large files, leftover APK installers, empty folders. Everything you delete waits **30 days in the trash**.
+- The first scan reads every photo once; after that results are cached and **a rescan takes seconds**.
 
-**Depolama analizi**
-- Tür dağılımı, büyük dosyalar, boş klasörler, APK'lar
-- Kopya dosyalar (içerik karşılaştırmalı) ve WhatsApp'ın yeniden sıkıştırdığı aynı fotoğraflar
+### 🔐 Private vault
+- Files are encrypted (AES-256-GCM, streaming, via Google Tink) and hidden from the gallery and other apps.
+- Unlock with a PIN/password or your fingerprint. The vault survives reinstalling the app.
 
-**Gizli kasa**
-- PIN/parola (isteğe bağlı parmak izi) ile açılan, içi **şifreli** kasa: galeride ve başka uygulamalarda görünmez,
-  bilgisayara bağlansan da açılamaz. Uygulama kaldırılsa da kasa kaybolmaz.
+### 🎬 Built-in player and viewer
+- Video player with gestures (brightness, volume, seek), subtitles, playback speed, resume and picture-in-picture.
+  Plays MKV files with AC3/DTS audio that some built-in players play silently.
+- Background music player, photo viewer and editor (crop, adjust, filters, drawing, text), video trimming and merging.
+- PDF, Word, Excel, PowerPoint, text and CSV open inside the app.
 
-**PDF araçları**
-- Resimden PDF'e, kamerayla PDF'e tarama (belge modu), PDF birleştir, böl, sayfaları yönet (sırala/döndür/sil), PDF'den resme
-- Birleştirme/bölme kayıpsızdır; asıl dosyanın üzerine hiç yazılmaz
+### 📄 PDF tools
+- Images to PDF, scan paper to PDF with the camera (document mode), PDF to images.
+- Merge, split, reorder, rotate and delete pages — lossless, text stays selectable, the original is never overwritten.
 
-**Medya ve belgeler**
-- Video oynatıcı: hareketlerle parlaklık/ses/sarma, altyazı, kaldığın yerden devam, AC3/DTS ses, resim içinde resim
-- Müzik çalar (arka planda, bildirimden kontrol)
-- PDF, Word, Excel, PowerPoint, metin ve CSV görüntüleme
-- Fotoğraf düzenleme (kırp, döndür, ışık/renk, filtre, çizim ve yazı), video kırpma/birleştirme/müzik ekleme
+### 🎨 Make it yours
 
-## Kurulum
+<p align="center">
+  <img src="docs/simgeler.svg" alt="Six app icon colors: Navy, Sunset, Forest, Night, Light, Amber" width="85%">
+</p>
 
-1. [Releases](../../releases) sayfasından son `Dosyam-vX.Y.apk` dosyasını indir.
-2. Telefonda dosyaya dokun; "Bilinmeyen uygulamaları yükle" iznini ver.
-3. Dosyam'ı aç → **İzin ver** → "Tüm dosyalara erişim" listesinde Dosyam'ı aç.
+- **Six app icons** with matching accent colors, or take the colors from your wallpaper (Android 12+).
+- Light, dark (pure black) and system theme.
+- **Home screen widget** with storage usage and a one-tap cleanup button, a **Quick Settings tile**, and app shortcuts
+  (long-press the icon: cleanup, search, trash, vault).
 
-Güncellemeleri kendiliğinden takip etmek için [Obtainium](https://github.com/ImranR98/Obtainium)'a bu deponun adresini ekleyebilirsin.
+### 🌍 8 languages
+English · Türkçe · Español · Português · Русский · हिन्दी · Bahasa Indonesia · 中文（简体）
 
-Uygulama "Tüm dosyalara erişim" izni ister; bir dosya yöneticisinin klasörleri gezip kopyalayabilmesi için gerekli.
-İnternet izni olmadığından bu erişim telefonun dışına çıkamaz.
+The app follows your phone's language; you can also pick one in **Settings → Language**
+(or, on Android 13+, in the phone's per-app language settings). Dates and numbers follow the chosen language too.
 
-## Gizlilik ve güvenlik
+## 📲 Install
 
-- İnternet izni yok; reklam, analiz ya da çökme raporu kütüphanesi yok.
-- Kasa: AES-256-GCM (Google Tink, 1 MB dilimli akış şifreleme); anahtar parolandan PBKDF2-HMAC-SHA256 ile türetilir.
-  Parolayı unutursan dosyalar geri getirilemez. Kısa bir PIN, telefonu ele geçiren ve uğraşan biri tarafından
-  denenerek bulunabilir; uzun bir parola seç.
-- Güvenlik açığı bulursan lütfen herkese açık bir issue yerine özel olarak bildir (GitHub → Security → Report a vulnerability).
+1. Download the latest `Dosyam-vX.Y.Z.apk` from [Releases](../../releases/latest).
+2. Open it on your phone and allow "Install unknown apps" when asked.
+3. Open Dosyam → **Allow** → turn on Dosyam in the "All files access" list.
 
-## Derleme
+To get updates automatically, add this repository to [Obtainium](https://github.com/ImranR98/Obtainium).
 
-Gereken: JDK 17+ (Android Studio'nunki olur), Android SDK.
+Dosyam asks for "All files access" because a file manager needs it to browse and copy folders.
+With no internet permission, that access can't leave your phone.
+
+## 🛡️ Privacy and security
+
+- No internet permission. No ads, analytics or crash-reporting libraries. App data is excluded from cloud backup.
+- Documents from other apps open in a locked-down viewer: no network, no JavaScript in untrusted HTML, no file access.
+- Vault: AES-256-GCM with a 1 MB streaming segment size; the master key is wrapped with a key derived from your
+  password (PBKDF2-HMAC-SHA256, 300,000 iterations). If you forget the password, the files can't be recovered.
+  Vault files live on shared storage, so someone who copies them can try passwords offline — **a short PIN can be
+  guessed; use a long password** for anything important.
+- Found a vulnerability? Please report it privately (GitHub → Security → Report a vulnerability) instead of opening a public issue.
+
+## 🛠️ Build
+
+Requirements: JDK 17+ (Android Studio's bundled JDK works) and the Android SDK.
 
 ```bash
-./gradlew testDebugUnitTest   # birim testleri
+./gradlew testDebugUnitTest   # unit tests
 ./gradlew assembleDebug       # app/build/outputs/apk/debug/app-debug.apk
 ```
 
-İmzalı sürüm için kök klasöre `keystore.properties` koy (`storeFile`, `storePassword`, `keyAlias`, `keyPassword`)
-ve `./gradlew assembleRelease` çalıştır. Bu dosya ve anahtar asla depoya eklenmez.
+For a signed release, put a `keystore.properties` file (`storeFile`, `storePassword`, `keyAlias`, `keyPassword`)
+in the project root and run `./gradlew assembleRelease`. That file and the key are never committed.
 
-## Lisans
+Translations live in [`tools/ceviri/`](tools/ceviri) as simple `key|text` lines;
+`python tools/ceviri_uret.py` turns them into Android resources and checks for missing keys and broken placeholders.
+App icons and README images are generated by [`tools/simge_uret.py`](tools/simge_uret.py) and
+[`tools/gorsel_uret.py`](tools/gorsel_uret.py).
 
-[GNU GPL v3.0](LICENSE). Dosyam'ı kullanabilir, değiştirebilir ve dağıtabilirsin; dağıttığın sürümün kaynak kodunu
-da aynı lisansla açman gerekir.
+## 📜 License
 
-Kullanılan kütüphaneler: AndroidX / Jetpack Compose, Media3 (Apache-2.0), Jellyfin media3-ffmpeg-decoder (GPL-3.0),
-Coil, Telephoto, Google Tink, PdfBox-Android (Apache-2.0); belge görüntüleyicide gömülü JSZip, docx-preview,
-SheetJS CE, pptx-preview (lisansları `app/src/main/assets/belge/LICENSES.txt`).
+[GNU GPL v3.0](LICENSE). You may use, modify and redistribute Dosyam; if you distribute a modified version,
+you must publish its source under the same license.
 
----
+Libraries: AndroidX / Jetpack Compose, Media3 (Apache-2.0), Jellyfin media3-ffmpeg-decoder (GPL-3.0), Coil, Telephoto,
+Google Tink, PdfBox-Android (Apache-2.0). The document viewer bundles JSZip, docx-preview, SheetJS CE and pptx-preview
+(licenses in `app/src/main/assets/belge/LICENSES.txt`).
 
-## English
-
-**Dosyam** ("my files" in Turkish) is an **ad-free, offline file manager** for Android 11+.
-It has **no internet permission** — nothing ever leaves your phone. The interface is in Turkish.
-
-**Great for Xiaomi / Redmi / POCO phones (HyperOS, MIUI):** an ad-free alternative to the built-in file manager,
-gallery and video player. Developed and used daily on a Redmi Note 13 Pro (Android 16).
-
-- **Files:** fast copy/move with progress and cancel, trash bin (30 days), ZIP, SD card and USB, Turkish-aware search
-- **Storage cleaner:** large files, empty folders, APKs, duplicate files and re-compressed WhatsApp duplicate photos
-- **Encrypted vault:** PIN/password (optional fingerprint); files are encrypted (AES-256-GCM, Google Tink) and hidden from the gallery
-- **PDF tools:** images to PDF, scan to PDF with the camera, merge, split, reorder/rotate/delete pages, PDF to images — lossless, originals never overwritten
-- **Media & documents:** video player with gestures, subtitles, resume and AC3/DTS audio; background music player;
-  PDF, Word, Excel, PowerPoint viewer; photo and video editor
-
-Download the APK from [Releases](../../releases/latest) or track updates with [Obtainium](https://github.com/ImranR98/Obtainium).
-Licensed under [GPL v3](LICENSE).
-
-*Dosyam is an independent project and is not affiliated with Xiaomi.*
+*"Dosyam" means "my file" in Turkish. Dosyam is an independent project and is not affiliated with Xiaomi.*

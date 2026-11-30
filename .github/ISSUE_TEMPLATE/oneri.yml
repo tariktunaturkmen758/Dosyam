@@ -1,0 +1,22 @@
+name: "💡 Feature request / Özellik önerisi"
+description: "Suggest an idea for Dosyam. / Dosyam için bir fikir öner."
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: "What would you like to do? / Ne yapmak istiyorsun?"
+      description: "Describe the need, not only the solution. / Yalnız çözümü değil, ihtiyacı anlat."
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: "How could Dosyam help? / Dosyam nasıl yardımcı olabilir?"
+  - type: checkboxes
+    id: offline
+    attributes:
+      label: "Offline / İnternetsiz"
+      options:
+        - label: "This works without an internet connection (Dosyam has no internet permission). / Bu, internet bağlantısı olmadan çalışır (Dosyam'ın internet izni yok)."
+          required: true

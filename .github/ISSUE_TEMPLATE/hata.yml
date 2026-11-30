@@ -1,0 +1,55 @@
+name: "🐞 Bug report / Hata bildirimi"
+description: "Something doesn't work as expected. / Bir şey beklendiği gibi çalışmıyor."
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for taking the time! Please don't include personal files or photos. **Security issues:** report them privately under Security → Report a vulnerability.
+        Zaman ayırdığın için teşekkürler! Lütfen kişisel dosya ya da fotoğraf ekleme. **Güvenlik açıkları:** Security → Report a vulnerability üzerinden özel olarak bildir.
+  - type: textarea
+    id: what
+    attributes:
+      label: "What happened? / Ne oldu?"
+      description: "What did you do, what did you expect, what happened instead? / Ne yaptın, ne bekliyordun, ne oldu?"
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: "Steps to reproduce / Tekrarlama adımları"
+      placeholder: "1. Open… 2. Tap… 3. See…"
+  - type: input
+    id: version
+    attributes:
+      label: "Dosyam version / Dosyam sürümü"
+      description: "Settings → About / Ayarlar → Hakkında"
+      placeholder: "0.9.7"
+    validations:
+      required: true
+  - type: input
+    id: phone
+    attributes:
+      label: "Phone and Android version / Telefon ve Android sürümü"
+      placeholder: "Redmi Note 13 Pro, Android 16 (HyperOS 2)"
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: "Area / Bölüm"
+      options:
+        - "Files / Dosyalar"
+        - "Storage cleanup / Depolama temizliği"
+        - "Vault / Kasa"
+        - "Video or music player / Video ya da müzik oynatıcı"
+        - "Documents and PDF / Belgeler ve PDF"
+        - "Photo or video editor / Fotoğraf ya da video düzenleyici"
+        - "Settings, icons, widget / Ayarlar, simgeler, widget"
+        - "Translation / Çeviri"
+        - "Other / Diğer"
+  - type: textarea
+    id: extra
+    attributes:
+      label: "Screenshots or logs / Ekran görüntüsü ya da kayıt"
+      description: "Optional. / İsteğe bağlı."
