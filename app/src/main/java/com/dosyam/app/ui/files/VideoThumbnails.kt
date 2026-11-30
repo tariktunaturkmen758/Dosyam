@@ -11,6 +11,7 @@ import coil3.decode.DataSource
 import coil3.fetch.FetchResult
 import coil3.fetch.Fetcher
 import coil3.fetch.ImageFetchResult
+import coil3.fetch.SourceFetchResult
 import coil3.key.Keyer
 import coil3.request.Options
 import java.io.File
@@ -43,7 +44,9 @@ class VideoThumbFetcher(private val data: VideoThumb, private val options: Optio
         // Coil 3'te File doğrudan getirilmez; önce Uri'ye eşlenmesi gerekir.
         val mapped = loader.components.map(data.file, options)
         val fallback = loader.components.newFetcher(mapped, options, loader)?.first ?: return null
-        return fallback.fetch()
+        // Uzantısız dosyada (ör. çöpteki) tür bilinmez ve kare çıkaran çözücü seçilmez: video olduğu zaten belli.
+        val r = fallback.fetch()
+        return if (r is SourceFetchResult && r.mimeType == null) SourceFetchResult(r.source, "video/mp4", r.dataSource) else r
     }
 
     class Factory : Fetcher.Factory<VideoThumb> {

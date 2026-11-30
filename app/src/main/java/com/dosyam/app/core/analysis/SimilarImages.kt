@@ -7,13 +7,28 @@ import android.media.ExifInterface
 
 /**
  * Görüntüsü aynı ama baytları farklı resimler (WhatsApp her gönderimde yeniden sıkıştırır, adlar da farklı olur).
- * Her resmin 9x8 gri küçültmesinden 64 bitlik "fark özeti" (dHash) çıkarılır; en-boy oranı aynı olan (çözünürlüğü
- * farklı olabilir: WhatsApp normal/HD) resimlerden özetleri en çok [maxDistance] bit farklı olanlar aynı fotoğraf
- * sayılır. Eşik dar tutulur: art arda çekilmiş benzer kareler değil, yalnız aynı fotoğrafın kopyaları yakalansın.
+ * İki ölçüt birlikte aranır: 9x8 gri küçültmenin 64 bitlik "fark özeti" (dHash) en çok [MAX_HASH_DISTANCE] bit farklı
+ * olmalı ve 32x32 renkli küçültmenin hiçbir bölgesi belirgin farklı olmamalı ([MAX_BLOCK_DIFF]). Yalnız dHash'e
+ * bakınca düz renkli iki farklı resim (yazı tahtası ile gökyüzü) ya da bir bölgesi değişmiş fotoğraf (fosforlu kalemle
+ * işaretlenmiş sayfa) aynı sanılıyordu. Eşikler dar tutulur: art arda çekilmiş benzer kareler değil, yalnız aynı
+ * fotoğrafın kopyaları yakalansın. Videolar da kareleriyle aynı ölçütü kullanır ([SimilarVideos]).
  */
 object SimilarImages {
     const val HASH_W = 9
     const val HASH_H = 8
+    const val THUMB = 32
+    const val MAX_HASH_DISTANCE = 3
+    const val MAX_BLOCK_DIFF = 6.0
+
+    /**
+     * Resim en kısa kenarı en az bu kadar kalacak şekilde küçük çözülür. Telefonda ölçüldü (384 WhatsApp kopya adayı):
+     * 128'de 32x32 renkli küçültme gürültülü kalıyor ve gerçek kopyaların yarısı kaçıyordu; 256'da neredeyse hepsi
+     * yakalanıyor, süre hemen hemen aynı (çözme zamanının çoğu dosyayı okumak).
+     */
+    const val DECODE_MIN_SIDE = 256
+
+    /** Karşılaştırma özeti: dHash ve [THUMB]x[THUMB] renkli küçültme (R, G, B sırayla, satır satır). */
+    class Signature(val hash: Long, val thumb: IntArray)
 
     /** [gray]: HASH_W x HASH_H gri değer, satır satır. Her satırda soldaki sağdakinden parlaksa bit 1. */
     fun dHash(gray: IntArray): Long {
@@ -49,36 +64,67 @@ object SimilarImages {
 
     fun distance(a: Long, b: Long): Int = java.lang.Long.bitCount(a xor b)
 
+    /** İki [THUMB]x[THUMB] renkli küçültmenin 4x4 piksellik bloklarındaki en büyük ortalama mutlak fark (0-255). */
+    fun worstBlockDiff(a: IntArray, b: IntArray): Double {
+        require(a.size == b.size && a.size == THUMB * THUMB * 3)
+        val plane = THUMB * THUMB
+        var worst = 0.0
+        for (by in 0 until THUMB / 4) for (bx in 0 until THUMB / 4) {
+            var sum = 0
+            for (y in by * 4 until by * 4 + 4) for (x in bx * 4 until bx * 4 + 4) {
+                val i = y * THUMB + x
+                for (c in 0 until 3) sum += kotlin.math.abs(a[c * plane + i] - b[c * plane + i])
+            }
+            worst = maxOf(worst, sum / 48.0)
+        }
+        return worst
+    }
+
+    fun same(a: Signature, b: Signature, maxDistance: Int = MAX_HASH_DISTANCE, maxBlockDiff: Double = MAX_BLOCK_DIFF): Boolean =
+        distance(a.hash, b.hash) <= maxDistance && worstBlockDiff(a.thumb, b.thumb) < maxBlockDiff
+
+    /** [argb] (w x h, satır satır) piksellerden özet; [THUMB]'dan küçükse null. */
+    fun signatureOf(argb: IntArray, w: Int, h: Int): Signature? {
+        if (w < THUMB || h < THUMB) return null
+        val r = IntArray(argb.size) { (argb[it] shr 16) and 0xFF }
+        val g = IntArray(argb.size) { (argb[it] shr 8) and 0xFF }
+        val b = IntArray(argb.size) { argb[it] and 0xFF }
+        val gray = IntArray(argb.size) { (r[it] * 299 + g[it] * 587 + b[it] * 114) / 1000 }
+        val thumb = boxDownscale(r, w, h, THUMB, THUMB) + boxDownscale(g, w, h, THUMB, THUMB) + boxDownscale(b, w, h, THUMB, THUMB)
+        return Signature(dHash(boxDownscale(gray, w, h)), thumb)
+    }
+
+    fun signatureOf(bmp: Bitmap): Signature? {
+        val px = IntArray(bmp.width * bmp.height)
+        bmp.getPixels(px, 0, bmp.width, 0, 0, bmp.width, bmp.height)
+        return signatureOf(px, bmp.width, bmp.height)
+    }
+
     /**
-     * En-boy oranları en çok [ratioTolerance] kadar farklı ([dims]: çözünürlük farklı olabilir) ve özetleri yakın olanları
-     * kümeler; 2'den az elemanlı kümeler dönmez. [hash] pahalıdır: yalnız oranı yakın bir eşi olan resimler için çağrılır.
+     * Aynı görüntüdeki dosyaları gruplar; 2'den az elemanlı gruplar dönmez. Büyükten küçüğe ([weight]) gidilir: her dosya,
+     * en-boy oranı en çok [ratioTolerance] farklı (çözünürlük farklı olabilir), [compatible] ve [same] olan ilk grubun
+     * ilkine (en büyüğüne, saklanacak olana) katılır. Her üye saklanacak olanla doğrudan karşılaştırıldığından
+     * benzerlik zinciri farklı fotoğrafları birleştiremez. [same] pahalıdır: yalnız oranı yakın, uyumlu çiftlerde çağrılır.
      */
     fun <T> cluster(
         items: List<T>,
         dims: (T) -> Pair<Int, Int>?,
-        hash: (T) -> Long?,
-        maxDistance: Int = 3,
+        weight: (T) -> Long,
+        same: (T, T) -> Boolean,
+        compatible: (T, T) -> Boolean = { _, _ -> true },
         ratioTolerance: Double = 0.01,
     ): List<List<T>> {
-        val sized = items.mapNotNull { item -> dims(item)?.let { (w, h) -> item to w.toDouble() / h } }.sortedBy { it.second }
-        fun near(smaller: Double, larger: Double) = larger - smaller <= smaller * ratioTolerance
-        val hashed = sized.filterIndexed { i, (_, r) ->
-            (i > 0 && near(sized[i - 1].second, r)) || (i < sized.lastIndex && near(r, sized[i + 1].second))
-        }.mapNotNull { (item, r) -> hash(item)?.let { Triple(item, r, it) } }
-        val parent = IntArray(hashed.size) { it }
-        fun find(i: Int): Int {
-            var r = i
-            while (parent[r] != r) r = parent[r]
-            return r
-        }
-        for (i in hashed.indices) {
-            var j = i + 1
-            while (j < hashed.size && near(hashed[i].second, hashed[j].second)) {
-                if (distance(hashed[i].third, hashed[j].third) <= maxDistance) parent[find(i)] = find(j)
-                j++
+        fun near(a: Double, b: Double) = kotlin.math.abs(a - b) <= minOf(a, b) * ratioTolerance
+        val groups = mutableListOf<Pair<Double, MutableList<T>>>()
+        items.mapNotNull { item -> dims(item)?.let { (w, h) -> item to w.toDouble() / h } }
+            .sortedByDescending { weight(it.first) }
+            .forEach { (item, r) ->
+                val home = groups.firstOrNull { (gr, members) ->
+                    near(gr, r) && compatible(members[0], item) && same(members[0], item)
+                }
+                if (home != null) home.second += item else groups += r to mutableListOf(item)
             }
-        }
-        return hashed.indices.groupBy(::find).values.filter { it.size >= 2 }.map { idx -> idx.map { hashed[it].first } }
+        return groups.map { it.second }.filter { it.size >= 2 }
     }
 
     /**
@@ -127,26 +173,16 @@ object SimilarImages {
         return if (rotationOf(path) % 180 == 90) o.outHeight to o.outWidth else o.outWidth to o.outHeight
     }
 
-    /** Resmi küçük çözüp göründüğü yöne çevirir ve dHash'ini çıkarır; çözülemezse null. */
-    fun hashOf(path: String, dims: Pair<Int, Int>): Long? {
+    /** Resmi küçük çözüp göründüğü yöne çevirir ve özetini çıkarır; çözülemezse null. */
+    fun signatureOf(path: String, dims: Pair<Int, Int>, minSide: Int = DECODE_MIN_SIDE): Signature? {
         var sample = 1
-        while (minOf(dims.first, dims.second) / (sample * 2) >= 64) sample *= 2
+        while (minOf(dims.first, dims.second) / (sample * 2) >= minSide) sample *= 2
         val decoded = BitmapFactory.decodeFile(path, BitmapFactory.Options().apply { inSampleSize = sample }) ?: return null
         val rotation = rotationOf(path)
         val bmp = if (rotation == 0) decoded else {
             Bitmap.createBitmap(decoded, 0, 0, decoded.width, decoded.height, Matrix().apply { postRotate(rotation.toFloat()) }, true)
                 .also { if (it !== decoded) decoded.recycle() }
         }
-        val w = bmp.width
-        val h = bmp.height
-        if (w < HASH_W || h < HASH_H) return null.also { bmp.recycle() }
-        val px = IntArray(w * h)
-        bmp.getPixels(px, 0, w, 0, 0, w, h)
-        bmp.recycle()
-        val gray = IntArray(px.size) { i ->
-            val c = px[i]
-            (((c shr 16) and 0xFF) * 299 + ((c shr 8) and 0xFF) * 587 + (c and 0xFF) * 114) / 1000
-        }
-        return dHash(boxDownscale(gray, w, h))
+        return signatureOf(bmp).also { bmp.recycle() }
     }
 }

@@ -18,8 +18,8 @@ android {
         applicationId = "com.dosyam.app"
         minSdk = 30
         targetSdk = 36
-        versionCode = 15
-        versionName = "0.9.4"
+        versionCode = 16
+        versionName = "0.9.5"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
 
@@ -35,6 +35,10 @@ android {
     }
 
     buildTypes {
+        // Cihazda ölçüm için asıl uygulamanın yanına ayrı paket olarak kurulabilsin: -PdebugSuffix=.deneme
+        debug {
+            (project.findProperty("debugSuffix") as String?)?.let { applicationIdSuffix = it }
+        }
         release {
             isMinifyEnabled = true
             isShrinkResources = true

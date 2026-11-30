@@ -30,6 +30,8 @@ data class ScanResult(
     val sameSizeGroups: List<List<FileEntry>>,
     /** Tüm resimler: yeniden sıkıştırılmış (baytları farklı, ör. WhatsApp) kopyalar için [SimilarImages]. */
     val images: List<FileEntry> = emptyList(),
+    /** Tüm videolar (gizli klasörler hariç): yeniden sıkıştırılmış kopyalar için [SimilarVideos]. */
+    val videos: List<FileEntry> = emptyList(),
 )
 
 /** Kök klasörlerde silinmemesi gereken standart Android klasörleri (boş olsalar da). */
@@ -63,6 +65,7 @@ class StorageScanner(
         val apks = mutableListOf<FileEntry>()
         val bySize = HashMap<Long, MutableList<FileEntry>>()
         val images = mutableListOf<FileEntry>()
+        val videos = mutableListOf<FileEntry>()
 
         for (root in roots) {
             if (!root.isDirectory) continue
@@ -103,6 +106,7 @@ class StorageScanner(
                     // WhatsApp kopyaları galeriye kaydedilmiş, paylaşılmış ya da taşınmış olabilir: yalnız WhatsApp klasörüne bakılmaz.
                     // Gizli klasörler (.thumbnails, başka uygulamaların çöp kutuları) kullanıcının fotoğrafı değil: karşılaştırılmaz.
                     if (isImage && size > 0 && hiddenDepth == 0) images.add(entry)
+                    if (kind == FileKind.VIDEO && size > 0 && hiddenDepth == 0) videos.add(entry)
                     if (fileCount % 500 == 0) onProgress(fileCount, f.parentFile ?: f)
                     return if (isCancelled()) FileVisitResult.TERMINATE else FileVisitResult.CONTINUE
                 }
@@ -142,6 +146,7 @@ class StorageScanner(
             apks = apks.sortedByDescending { it.size },
             sameSizeGroups = bySize.values.filter { it.size >= 2 },
             images = images,
+            videos = videos,
         )
     }
 

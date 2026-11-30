@@ -50,10 +50,9 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.LifecycleResumeEffect
-import com.dosyam.app.core.model.fileKindOf
+import com.dosyam.app.core.model.FileItem
 import com.dosyam.app.core.ops.TrashEntry
 import com.dosyam.app.core.util.formatSize
-import com.dosyam.app.ui.files.KindIcon
 import com.dosyam.app.ui.nav.bottomContentPadding
 import com.dosyam.app.ui.theme.DosyamColors
 import java.io.File
@@ -127,7 +126,12 @@ private fun TrashRow(e: TrashEntry, selected: Boolean, pathLabel: (String) -> St
     ) {
         Box(Modifier.size(48.dp), contentAlignment = Alignment.Center) {
             if (e.isDirectory) com.dosyam.app.ui.theme.FolderGlyph(Modifier.size(40.dp))
-            else KindIcon(fileKindOf(e.name, false), Modifier.size(36.dp))
+            // Çöpteki dosyanın uzantısı yok: tür, asıl adından belirlenir; içerik çöpteki dosyadan okunur.
+            else com.dosyam.app.ui.files.FileThumbnail(
+                FileItem(e.trashedFile, e.name, false, e.size, e.deletedAt),
+                Modifier.size(44.dp).clip(RoundedCornerShape(8.dp)),
+                iconModifier = Modifier.size(36.dp),
+            )
             if (selected) {
                 Box(Modifier.align(Alignment.BottomEnd).size(20.dp).background(com.dosyam.app.ui.theme.DosyamColors.accentFill, RoundedCornerShape(4.dp)), contentAlignment = Alignment.Center) {
                     Icon(Icons.Rounded.Check, "Seçili", Modifier.size(15.dp), tint = com.dosyam.app.ui.theme.DosyamColors.onAccentFill)

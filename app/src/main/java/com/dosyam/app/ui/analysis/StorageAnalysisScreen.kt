@@ -28,6 +28,7 @@ import androidx.compose.material.icons.automirrored.rounded.KeyboardArrowRight
 import androidx.compose.material.icons.rounded.Android
 import androidx.compose.material.icons.rounded.Close
 import androidx.compose.material.icons.rounded.ContentCopy
+import androidx.compose.material.icons.rounded.PhotoLibrary
 import androidx.compose.material.icons.rounded.Delete
 import androidx.compose.material.icons.rounded.FolderOff
 import androidx.compose.material.icons.rounded.Refresh
@@ -80,7 +81,10 @@ import com.dosyam.app.ui.theme.Swatch
 import me.saket.telephoto.zoomable.coil3.ZoomableAsyncImage
 import java.io.File
 
-private enum class Section(val title: String) { DUPLICATES("Kopya dosyalar"), LARGE("Büyük dosyalar"), APKS("APK kurulum dosyaları"), EMPTY("Boş klasörler") }
+/** [grouped]: dosyalar gruplar halinde, her gruptan biri saklanmak üzere önerilir. */
+private enum class Section(val title: String, val grouped: Boolean = false) {
+    DUPLICATES("Kopya dosyalar", true), SHOTS("Benzer çekimler", true), LARGE("Büyük dosyalar"), APKS("APK kurulum dosyaları"), EMPTY("Boş klasörler"),
+}
 
 fun kindLabel(kind: FileKind): String = when (kind) {
     FileKind.IMAGE -> "Görseller"
@@ -160,6 +164,18 @@ private fun Overview(s: AnalysisState, onBack: () -> Unit, rescan: () -> Unit, o
                 ) { open(Section.DUPLICATES) }
             }
             item {
+                val shots = s.similarShots.filter { g -> g.files.count { it.file.path !in s.removed } >= 2 }
+                CleanRow(
+                    Icons.Rounded.PhotoLibrary, "Benzer çekimler",
+                    when {
+                        s.duplicates == null -> "kopyalarla birlikte aranıyor"
+                        shots.isEmpty() -> "ard arda çekilmiş benzer fotoğraf yok"
+                        else -> "${shots.size} grup, ${formatSize(shots.sumOf { it.wastedBytes })} boşaltılabilir"
+                    },
+                    enabled = s.duplicates != null && shots.isNotEmpty(),
+                ) { open(Section.SHOTS) }
+            }
+            item {
                 val l = r.largeFiles.filter { it.file.path !in s.removed }
                 CleanRow(Icons.Rounded.Straighten, "Büyük dosyalar", if (l.isEmpty()) "25 MB üstü dosya yok" else "${l.size} dosya, ${formatSize(l.sumOf { it.size })}", enabled = l.isNotEmpty()) { open(Section.LARGE) }
             }
@@ -212,22 +228,22 @@ private data class PickRow(val file: File, val size: Long, val modified: Long, v
 @Composable
 private fun Detail(section: Section, s: AnalysisState, useTrash: Boolean, delete: (List<File>, Boolean) -> Unit, onClose: () -> Unit) {
     val r = s.result!!
-    val groups: List<DuplicateGroup> = remember(s.duplicates, s.removed) {
-        s.duplicates.orEmpty().map { g -> g.copy(files = g.files.filter { it.file.path !in s.removed }) }.filter { it.files.size >= 2 }
+    val groups: List<DuplicateGroup> = remember(section, s.duplicates, s.similarShots, s.removed) {
+        (if (section == Section.SHOTS) s.similarShots else s.duplicates.orEmpty()).map { g -> g.copy(files = g.files.filter { it.file.path !in s.removed }) }.filter { it.files.size >= 2 }
     }
     val rows: List<PickRow> = remember(section, groups, s.removed) {
         fun FileEntry.row(group: Int? = null) = PickRow(file, size, lastModified, false, group)
         when (section) {
-            Section.DUPLICATES -> groups.flatMapIndexed { i, g -> g.files.sortedBy { it.lastModified }.map { it.row(i) } }
+            Section.DUPLICATES, Section.SHOTS -> groups.flatMapIndexed { i, g -> g.files.sortedBy { it.lastModified }.map { it.row(i) } }
             Section.LARGE -> r.largeFiles.filter { it.file.path !in s.removed }.map { it.row() }
             Section.APKS -> r.apks.filter { it.file.path !in s.removed }.map { it.row() }
             Section.EMPTY -> r.emptyDirs.filter { it.path !in s.removed }.map { PickRow(it, 0, it.lastModified(), true) }
         }
     }
-    // Kopyalarda öneri: her gruptan en eski hariç hepsi seçili.
+    // Gruplu bölümlerde öneri: her gruptan saklanacak olan hariç hepsi seçili.
     val selected = remember(section, groups) {
         mutableStateListOf<String>().apply {
-            if (section == Section.DUPLICATES) groups.forEach { g -> addAll(g.files.filter { it != g.suggestedKeep }.map { it.file.path }) }
+            if (section.grouped) groups.forEach { g -> addAll(g.files.filter { it != g.suggestedKeep }.map { it.file.path }) }
         }
     }
     var confirm by remember { mutableStateOf(false) }
@@ -236,15 +252,15 @@ private fun Detail(section: Section, s: AnalysisState, useTrash: Boolean, delete
     val chosen = rows.filter { it.file.path in selected }
     val chosenBytes = chosen.sumOf { it.size }
     // Bütün kopyaları seçili gruplar: silinebilir, ama dosyanın hiçbir kopyası kalmayacağı açıkça söylenir.
-    val wipedGroups = if (section == Section.DUPLICATES) groups.count { g -> g.files.all { it.file.path in selected } } else 0
+    val wipedGroups = if (section.grouped) groups.count { g -> g.files.all { it.file.path in selected } } else 0
 
     Column(Modifier.fillMaxSize()) {
         ScreenHeader(section.title, onClose, subtitle = "${rows.size} öğe") {
             TextButton(onClick = {
                 if (selected.isNotEmpty()) selected.clear()
-                else if (section == Section.DUPLICATES) groups.forEach { g -> selected.addAll(g.files.filter { it != g.suggestedKeep }.map { it.file.path }) }
+                else if (section.grouped) groups.forEach { g -> selected.addAll(g.files.filter { it != g.suggestedKeep }.map { it.file.path }) }
                 else selected.addAll(rows.map { it.file.path })
-            }) { Text(if (selected.isNotEmpty()) "Hiçbiri" else if (section == Section.DUPLICATES) "Önerilen" else "Tümü") }
+            }) { Text(if (selected.isNotEmpty()) "Hiçbiri" else if (section.grouped) "Önerilen" else "Tümü") }
         }
         Hairline()
         LazyColumn(Modifier.weight(1f)) {
@@ -255,7 +271,8 @@ private fun Detail(section: Section, s: AnalysisState, useTrash: Boolean, delete
                     val g = groups[row.group]
                     item(key = "g${row.group}") {
                         SectionLabel(
-                            if (g.similar) "${g.files.size} kopya fotoğraf (adları/boyutları farklı)" else "${g.files.size} kopya, ${formatSize(g.size)}",
+                            if (section == Section.SHOTS) "${g.files.size} benzer fotoğraf"
+                            else if (g.similar) "${g.files.size} kopya ${if (fileKindOf(g.files[0].file.name, false) == FileKind.VIDEO) "video" else "fotoğraf"} (adları/boyutları farklı)" else "${g.files.size} kopya, ${formatSize(g.size)}",
                             Modifier.padding(top = 10.dp),
                             trailing = if (g.files.all { it.file.path in selected }) "HEPSİ SEÇİLİ" else null)
                     }
