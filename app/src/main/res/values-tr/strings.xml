@@ -353,7 +353,7 @@
     <string name="theme_light">Açık</string>
     <string name="theme_system">Sistem</string>
     <string name="app_icon">Uygulama simgesi</string>
-    <string name="app_icon_note">Ana ekrandaki simge birkaç saniye içinde değişir. Vurgu rengi de simgeye uyar; aşağıdan ayrıca seçebilirsin.</string>
+    <string name="app_icon_note">Kaydettikten sonra simge, uygulamadan çıktığında değişir. Vurgu rengi simgeye uyar; aşağıdan ayrıca seçebilirsin.</string>
     <string name="accent_color">Vurgu rengi</string>
     <string name="default_view">Varsayılan görünüm</string>
     <string name="default_sort">Varsayılan sıralama</string>
@@ -631,4 +631,7 @@
     <string name="language">Dil</string>
     <string name="language_system">Telefonun dili</string>
     <string name="language_note">Tüm uygulamaya uygulanır. Android 13 ve sonrasında telefonun uygulama ayarlarından da değiştirilebilir.</string>
+    <string name="icon_on_exit">Simge, uygulamadan çıktığında değişecek</string>
+    <string name="cleanup_short">temizle</string>
+    <string name="doc_untitled">Belge</string>
 </resources>

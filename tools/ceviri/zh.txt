@@ -260,7 +260,7 @@ theme_dark|深色
 theme_light|浅色
 theme_system|跟随系统
 app_icon|应用图标
-app_icon_note|主屏幕上的图标会在几秒内更换。强调色会随图标变化；你也可以在下方单独选择。
+app_icon_note|保存后，图标会在你离开应用时更换。强调色会随图标变化；你也可以在下方单独选择。
 accent_color|强调色
 default_view|默认视图
 default_sort|默认排序
@@ -511,3 +511,6 @@ play_v|播放
 language|语言
 language_system|手机语言
 language_note|适用于整个应用。在 Android 13 及更高版本中，你也可以在手机的应用设置中更改。
+icon_on_exit|图标会在你离开应用时更换
+cleanup_short|清理
+doc_untitled|文档

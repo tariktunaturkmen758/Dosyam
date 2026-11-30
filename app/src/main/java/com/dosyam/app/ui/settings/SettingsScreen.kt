@@ -70,6 +70,9 @@ fun SettingsScreen(repo: SettingsRepository, onBack: () -> Unit) {
     val context = LocalContext.current
     fun update(t: (AppSettings) -> AppSettings) = scope.launch { repo.update(t) }
     var icon by remember { mutableStateOf(AppIcon.current(context)) }
+    var draftTheme by remember(s.theme) { mutableStateOf(s.theme) }
+    var draftAccent by remember(s.accent) { mutableStateOf(s.accent) }
+    var draftIcon by remember(icon) { mutableStateOf(icon) }
     val version = remember { runCatching { context.packageManager.getPackageInfo(context.packageName, 0).versionName }.getOrNull().orEmpty() }
 
     Column(Modifier.fillMaxSize().statusBarsPadding()) {
@@ -80,20 +83,20 @@ fun SettingsScreen(repo: SettingsRepository, onBack: () -> Unit) {
                     LanguagePicker()
                 }
             }
+            // Görünüm seçimleri önce taslak; "Kaydet" ile uygulanır. Simge, uygulamadan çıkınca değişir: açık olan
+            // simge girişi kapatılınca Android o girişten açılmış ekranı da kapatır.
             item {
                 Section(str(R.string.theme)) {
-                    Choices(listOf(ThemeMode.DARK to str(R.string.theme_dark), ThemeMode.LIGHT to str(R.string.theme_light), ThemeMode.SYSTEM to str(R.string.theme_system)), s.theme) { v ->
-                        update { it.copy(theme = v) }
+                    Choices(listOf(ThemeMode.DARK to str(R.string.theme_dark), ThemeMode.LIGHT to str(R.string.theme_light), ThemeMode.SYSTEM to str(R.string.theme_system)), draftTheme) { v ->
+                        draftTheme = v
                     }
                 }
             }
             item {
                 Section(str(R.string.app_icon)) {
-                    IconPicker(selected = icon) { v ->
-                        icon = v
-                        AppIcon.apply(context, v)
-                        com.dosyam.app.launcher.AppShortcuts.publish(context, v)
-                        update { it.copy(accent = v.accent) }
+                    IconPicker(selected = draftIcon) { v ->
+                        draftIcon = v
+                        draftAccent = v.accent
                     }
                     Text(
                         str(R.string.app_icon_note),
@@ -103,7 +106,27 @@ fun SettingsScreen(repo: SettingsRepository, onBack: () -> Unit) {
             }
             item {
                 Section(str(R.string.accent_color)) {
-                    AccentPicker(s.accent) { v -> update { it.copy(accent = v) } }
+                    AccentPicker(draftAccent) { v -> draftAccent = v }
+                }
+            }
+            item {
+                val changed = draftTheme != s.theme || draftAccent != s.accent || draftIcon != icon
+                Row(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 8.dp), horizontalArrangement = Arrangement.spacedBy(12.dp, Alignment.End)) {
+                    androidx.compose.material3.TextButton(enabled = changed, onClick = {
+                        draftTheme = s.theme
+                        draftAccent = s.accent
+                        draftIcon = icon
+                    }) { Text(str(R.string.cancel)) }
+                    androidx.compose.material3.Button(shape = MaterialTheme.shapes.small, enabled = changed, onClick = {
+                        if (draftIcon != icon) {
+                            AppIcon.schedule(context, draftIcon)
+                            icon = draftIcon
+                            android.widget.Toast.makeText(context, str(R.string.icon_on_exit), android.widget.Toast.LENGTH_LONG).show()
+                        }
+                        val theme = draftTheme
+                        val accent = draftAccent
+                        update { it.copy(theme = theme, accent = accent) }
+                    }) { Text(str(R.string.save)) }
                 }
             }
             item {

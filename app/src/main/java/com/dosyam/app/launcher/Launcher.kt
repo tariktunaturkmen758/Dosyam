@@ -34,7 +34,7 @@ object AppShortcuts {
      * Simgeye uzun basınca çıkan kısayollar. Kısayollar açık olan simge takma adına bağlıdır; simge değişince
      * sistem eskilerini kaldırdığından her açılışta ve simge değişiminde yeniden yayımlanır.
      */
-    fun publish(context: Context, icon: AppIcon = AppIcon.current(context)) {
+    fun publish(context: Context, icon: AppIcon = AppIcon.enabled(context)) {
         val shortcuts = Entry.entries.mapIndexed { rank, e ->
             ShortcutInfoCompat.Builder(context, e.id)
                 .setShortLabel(context.getString(e.labelRes))

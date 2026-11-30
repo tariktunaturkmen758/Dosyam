@@ -73,9 +73,7 @@ import com.dosyam.app.ui.theme.SectionLabel
 import com.dosyam.app.ui.theme.StackedBar
 import com.dosyam.app.ui.theme.Swatch
 import java.text.NumberFormat
-import java.util.Locale
 
-private val countFormat = NumberFormat.getIntegerInstance(Locale.forLanguageTag("tr"))
 
 @Composable
 fun HomeScreen(
@@ -204,8 +202,8 @@ private class Cell(val icon: ImageVector, val color: Color, val label: String, v
 @Composable
 private fun CategoryGroup(counts: Map<Category, Int>, onCategory: (Category) -> Unit, onAnalyze: () -> Unit) {
     val cells = CategoryOrder.map { cat ->
-        Cell(kindIcon(cat.kind), DosyamColors.categoryColor(cat.kind), cat.label, countFormat.format(counts[cat] ?: 0)) { onCategory(cat) }
-    } + Cell(Icons.Rounded.CleaningServices, Color(0xFF8E939C), str(R.string.analyze), "temizle", onAnalyze)
+        Cell(kindIcon(cat.kind), DosyamColors.categoryColor(cat.kind), cat.label, NumberFormat.getIntegerInstance().format(counts[cat] ?: 0)) { onCategory(cat) }
+    } + Cell(Icons.Rounded.CleaningServices, Color(0xFF8E939C), str(R.string.analyze), str(R.string.cleanup_short), onAnalyze)
     Group {
         Column(Modifier.padding(vertical = 6.dp)) {
             cells.chunked(4).forEach { row ->

@@ -289,7 +289,7 @@ theme_dark|Escuro
 theme_light|Claro
 theme_system|Sistema
 app_icon|Ícone do app
-app_icon_note|O ícone da tela inicial muda em alguns segundos. A cor de destaque acompanha o ícone; você também pode escolhê-la abaixo.
+app_icon_note|Depois de salvar, o ícone muda quando você sai do app. A cor de destaque acompanha o ícone; você também pode escolhê-la abaixo.
 accent_color|Cor de destaque
 default_view|Visualização padrão
 default_sort|Ordenação padrão
@@ -549,3 +549,6 @@ play_v|Reproduzir
 language|Idioma
 language_system|Idioma do celular
 language_note|Vale para o app inteiro. No Android 13 ou mais recente, você também pode mudar nas configurações de apps do celular.
+icon_on_exit|O ícone vai mudar quando você sair do app
+cleanup_short|limpar
+doc_untitled|Documento

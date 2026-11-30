@@ -289,7 +289,7 @@ theme_dark|Oscuro
 theme_light|Claro
 theme_system|Sistema
 app_icon|Icono de la app
-app_icon_note|El icono de la pantalla de inicio cambia en unos segundos. El color de acento sigue al icono; también puedes elegirlo abajo.
+app_icon_note|Después de guardar, el icono cambia cuando sales de la app. El color de acento sigue al icono; también puedes elegirlo abajo.
 accent_color|Color de acento
 default_view|Vista predeterminada
 default_sort|Orden predeterminado
@@ -549,3 +549,6 @@ play_v|Reproducir
 language|Idioma
 language_system|Idioma del teléfono
 language_note|Se aplica a toda la app. En Android 13 y versiones posteriores también puedes cambiarlo en los ajustes de apps del teléfono.
+icon_on_exit|El icono cambiará cuando salgas de la app
+cleanup_short|limpiar
+doc_untitled|Documento

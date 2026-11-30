@@ -104,7 +104,7 @@ class DocumentViewerActivity : ComponentActivity() {
                 if (c.moveToFirst()) c.getString(0) to (if (c.isNull(1)) null else c.getLong(1)) else null
             }
         }.getOrNull() ?: (null to null)
-        return DocumentSource(name ?: "belge", null, uri, mime, size)
+        return DocumentSource(name ?: str(R.string.doc_untitled), null, uri, mime, size)
     }
 
     private fun uriOf(source: DocumentSource): Uri =

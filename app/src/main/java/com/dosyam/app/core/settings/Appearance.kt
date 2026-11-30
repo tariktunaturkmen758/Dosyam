@@ -32,8 +32,35 @@ enum class AppIcon(val alias: String, val iconRes: Int, val accent: Accent) {
     fun component(context: Context) = ComponentName(context.packageName, "com.dosyam.app.$alias")
 
     companion object {
-        /** Şu an açık olan simge; hiçbiri açıkça seçilmediyse manifestteki varsayılan ([NAVY]). */
-        fun current(context: Context): AppIcon {
+        private const val PREFS = "simge"
+        private const val PENDING = "bekleyen"
+
+        /**
+         * Simgeyi hemen değil, uygulamadan çıkınca değiştir: açık ekran, kapatılacak simge girişinden açılmış olabilir
+         * ve Android onu kapatır (kullanıcı uygulamadan atılmış olur).
+         */
+        fun schedule(context: Context, icon: AppIcon) {
+            context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit().putString(PENDING, icon.name).apply()
+        }
+
+        /** Bekleyen simge varsa uygular; uygulamanın hiçbir ekranı görünür değilken çağrılır. */
+        fun applyPending(context: Context) {
+            val prefs = context.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
+            val icon = prefs.getString(PENDING, null)?.let { n -> entries.firstOrNull { it.name == n } } ?: return
+            prefs.edit().remove(PENDING).apply()
+            if (icon != enabled(context)) {
+                apply(context, icon)
+                com.dosyam.app.launcher.AppShortcuts.publish(context, icon)
+            }
+        }
+
+        /** Seçili simge: bekleyen varsa o, yoksa açık olan. */
+        fun current(context: Context): AppIcon =
+            context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).getString(PENDING, null)
+                ?.let { n -> entries.firstOrNull { it.name == n } } ?: enabled(context)
+
+        /** Şu an açık olan simge girişi; hiçbiri açıkça seçilmediyse manifestteki varsayılan ([NAVY]). */
+        fun enabled(context: Context): AppIcon {
             val pm = context.packageManager
             return entries.firstOrNull { pm.getComponentEnabledSetting(it.component(context)) == PackageManager.COMPONENT_ENABLED_STATE_ENABLED }
                 ?: NAVY

@@ -234,7 +234,7 @@
     <string name="theme_light">Светлая</string>
     <string name="theme_system">Системная</string>
     <string name="app_icon">Значок приложения</string>
-    <string name="app_icon_note">Значок на главном экране меняется через несколько секунд. Цвет акцента следует за значком; его также можно выбрать ниже.</string>
+    <string name="app_icon_note">После сохранения значок сменится, когда вы выйдете из приложения. Цвет акцента следует за значком; его также можно выбрать ниже.</string>
     <string name="accent_color">Цвет акцента</string>
     <string name="default_view">Вид по умолчанию</string>
     <string name="default_sort">Сортировка по умолчанию</string>
@@ -476,6 +476,9 @@
     <string name="language">Язык</string>
     <string name="language_system">Язык телефона</string>
     <string name="language_note">Применяется ко всему приложению. На Android 13 и новее язык можно также изменить в настройках приложений телефона.</string>
+    <string name="icon_on_exit">Значок сменится, когда вы выйдете из приложения</string>
+    <string name="cleanup_short">очистка</string>
+    <string name="doc_untitled">Документ</string>
     <plurals name="op_errors">
         <item quantity="one">%d ошибка</item>
         <item quantity="few">%d ошибки</item>

@@ -40,12 +40,15 @@ val BottomBarSpace = 72.dp
 @Composable
 fun bottomContentPadding(): Dp = BottomBarSpace + WindowInsets.navigationBars.asPaddingValues().calculateBottomPadding()
 
-private data class Tab(val screen: Screen, val label: String, val icon: ImageVector)
+/** [labelRes]: ad her çizimde okunur (dil değişince güncel kalsın diye metin saklanmaz). */
+private data class Tab(val screen: Screen, val labelRes: Int, val icon: ImageVector) {
+    val label: String get() = str(labelRes)
+}
 
 private val tabs = listOf(
-    Tab(Screen.Home, str(R.string.nav_home), Icons.Rounded.Home),
-    Tab(Screen.Browse(), str(R.string.nav_browse), Icons.Rounded.Folder),
-    Tab(Screen.Search, str(R.string.ks_ara), Icons.Rounded.Search),
+    Tab(Screen.Home, R.string.nav_home, Icons.Rounded.Home),
+    Tab(Screen.Browse(), R.string.nav_browse, Icons.Rounded.Folder),
+    Tab(Screen.Search, R.string.ks_ara, Icons.Rounded.Search),
 )
 
 /** Düz alt çubuk: üstte ince çizgi, etkin sekme mavi; sistem gezinme çubuğunun altına kadar uzanır. */

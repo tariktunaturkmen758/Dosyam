@@ -234,7 +234,7 @@
     <string name="theme_light">浅色</string>
     <string name="theme_system">跟随系统</string>
     <string name="app_icon">应用图标</string>
-    <string name="app_icon_note">主屏幕上的图标会在几秒内更换。强调色会随图标变化；你也可以在下方单独选择。</string>
+    <string name="app_icon_note">保存后，图标会在你离开应用时更换。强调色会随图标变化；你也可以在下方单独选择。</string>
     <string name="accent_color">强调色</string>
     <string name="default_view">默认视图</string>
     <string name="default_sort">默认排序</string>
@@ -476,6 +476,9 @@
     <string name="language">语言</string>
     <string name="language_system">手机语言</string>
     <string name="language_note">适用于整个应用。在 Android 13 及更高版本中，你也可以在手机的应用设置中更改。</string>
+    <string name="icon_on_exit">图标会在你离开应用时更换</string>
+    <string name="cleanup_short">清理</string>
+    <string name="doc_untitled">文档</string>
     <plurals name="op_errors">
         <item quantity="other">%d 个错误</item>
     </plurals>

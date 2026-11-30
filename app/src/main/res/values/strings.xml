@@ -356,7 +356,7 @@
     <string name="theme_light">Light</string>
     <string name="theme_system">System</string>
     <string name="app_icon">App icon</string>
-    <string name="app_icon_note">The home screen icon changes within a few seconds. The accent color follows the icon; you can also choose it below.</string>
+    <string name="app_icon_note">After you save, the icon changes when you leave the app. The accent color follows the icon; you can also choose it below.</string>
     <string name="accent_color">Accent color</string>
     <string name="default_view">Default view</string>
     <string name="default_sort">Default sorting</string>
@@ -634,4 +634,7 @@
     <string name="language">Language</string>
     <string name="language_system">Phone language</string>
     <string name="language_note">Applies to the whole app. On Android 13 and later you can also change it in the phone\'s app settings.</string>
+    <string name="icon_on_exit">The icon will change when you leave the app</string>
+    <string name="cleanup_short">clean up</string>
+    <string name="doc_untitled">Document</string>
 </resources>

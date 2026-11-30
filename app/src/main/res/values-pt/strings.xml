@@ -234,7 +234,7 @@
     <string name="theme_light">Claro</string>
     <string name="theme_system">Sistema</string>
     <string name="app_icon">Ícone do app</string>
-    <string name="app_icon_note">O ícone da tela inicial muda em alguns segundos. A cor de destaque acompanha o ícone; você também pode escolhê-la abaixo.</string>
+    <string name="app_icon_note">Depois de salvar, o ícone muda quando você sai do app. A cor de destaque acompanha o ícone; você também pode escolhê-la abaixo.</string>
     <string name="accent_color">Cor de destaque</string>
     <string name="default_view">Visualização padrão</string>
     <string name="default_sort">Ordenação padrão</string>
@@ -476,6 +476,9 @@
     <string name="language">Idioma</string>
     <string name="language_system">Idioma do celular</string>
     <string name="language_note">Vale para o app inteiro. No Android 13 ou mais recente, você também pode mudar nas configurações de apps do celular.</string>
+    <string name="icon_on_exit">O ícone vai mudar quando você sair do app</string>
+    <string name="cleanup_short">limpar</string>
+    <string name="doc_untitled">Documento</string>
     <plurals name="op_errors">
         <item quantity="one">%d erro</item>
         <item quantity="many">%d erros</item>

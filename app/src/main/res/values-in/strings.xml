@@ -234,7 +234,7 @@
     <string name="theme_light">Terang</string>
     <string name="theme_system">Sistem</string>
     <string name="app_icon">Ikon aplikasi</string>
-    <string name="app_icon_note">Ikon di layar utama berubah dalam beberapa detik. Warna aksen mengikuti ikon; Anda juga bisa memilihnya di bawah.</string>
+    <string name="app_icon_note">Setelah disimpan, ikon berubah saat Anda keluar dari aplikasi. Warna aksen mengikuti ikon; Anda juga bisa memilihnya di bawah.</string>
     <string name="accent_color">Warna aksen</string>
     <string name="default_view">Tampilan bawaan</string>
     <string name="default_sort">Urutan bawaan</string>
@@ -476,6 +476,9 @@
     <string name="language">Bahasa</string>
     <string name="language_system">Bahasa ponsel</string>
     <string name="language_note">Berlaku untuk seluruh aplikasi. Di Android 13 dan yang lebih baru, Anda juga bisa mengubahnya di setelan aplikasi ponsel.</string>
+    <string name="icon_on_exit">Ikon akan berubah saat Anda keluar dari aplikasi</string>
+    <string name="cleanup_short">bersihkan</string>
+    <string name="doc_untitled">Dokumen</string>
     <plurals name="op_errors">
         <item quantity="other">%d error</item>
     </plurals>

@@ -7,6 +7,8 @@ import org.junit.Test
 import java.io.File
 
 class SortingTest {
+    @get:org.junit.Rule val turkish = com.dosyam.app.TurkishStrings() // Türkçe alfabe (ç, ı) sırası
+
     private fun f(name: String, size: Long = 0, date: Long = 0) = FileItem(File("/x/$name"), name, false, size, date)
     private fun d(name: String, date: Long = 0) = FileItem(File("/x/$name"), name, true, 0, date)
 

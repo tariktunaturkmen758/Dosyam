@@ -234,7 +234,7 @@
     <string name="theme_light">Claro</string>
     <string name="theme_system">Sistema</string>
     <string name="app_icon">Icono de la app</string>
-    <string name="app_icon_note">El icono de la pantalla de inicio cambia en unos segundos. El color de acento sigue al icono; también puedes elegirlo abajo.</string>
+    <string name="app_icon_note">Después de guardar, el icono cambia cuando sales de la app. El color de acento sigue al icono; también puedes elegirlo abajo.</string>
     <string name="accent_color">Color de acento</string>
     <string name="default_view">Vista predeterminada</string>
     <string name="default_sort">Orden predeterminado</string>
@@ -476,6 +476,9 @@
     <string name="language">Idioma</string>
     <string name="language_system">Idioma del teléfono</string>
     <string name="language_note">Se aplica a toda la app. En Android 13 y versiones posteriores también puedes cambiarlo en los ajustes de apps del teléfono.</string>
+    <string name="icon_on_exit">El icono cambiará cuando salgas de la app</string>
+    <string name="cleanup_short">limpiar</string>
+    <string name="doc_untitled">Documento</string>
     <plurals name="op_errors">
         <item quantity="one">%d error</item>
         <item quantity="many">%d errores</item>

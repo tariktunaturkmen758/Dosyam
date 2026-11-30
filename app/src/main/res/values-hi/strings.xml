@@ -234,7 +234,7 @@
     <string name="theme_light">हल्की</string>
     <string name="theme_system">सिस्टम</string>
     <string name="app_icon">ऐप आइकन</string>
-    <string name="app_icon_note">होम स्क्रीन का आइकन कुछ सेकंड में बदल जाता है। ऐक्सेंट रंग आइकन के साथ बदलता है; आप इसे नीचे अलग से भी चुन सकते हैं।</string>
+    <string name="app_icon_note">सहेजने के बाद, ऐप से बाहर निकलने पर आइकन बदल जाता है। ऐक्सेंट रंग आइकन के साथ बदलता है; आप इसे नीचे अलग से भी चुन सकते हैं।</string>
     <string name="accent_color">ऐक्सेंट रंग</string>
     <string name="default_view">डिफ़ॉल्ट व्यू</string>
     <string name="default_sort">डिफ़ॉल्ट क्रम</string>
@@ -476,6 +476,9 @@
     <string name="language">भाषा</string>
     <string name="language_system">फ़ोन की भाषा</string>
     <string name="language_note">पूरे ऐप पर लागू होती है। Android 13 और उसके बाद के वर्शन में आप इसे फ़ोन की ऐप सेटिंग में भी बदल सकते हैं।</string>
+    <string name="icon_on_exit">ऐप से बाहर निकलने पर आइकन बदल जाएगा</string>
+    <string name="cleanup_short">सफ़ाई</string>
+    <string name="doc_untitled">दस्तावेज़</string>
     <plurals name="op_errors">
         <item quantity="one">%d गड़बड़ी</item>
         <item quantity="other">%d गड़बड़ियाँ</item>

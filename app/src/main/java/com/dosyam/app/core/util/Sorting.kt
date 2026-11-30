@@ -9,8 +9,14 @@ enum class SortField { NAME, DATE, SIZE, TYPE }
 
 data class SortOrder(val field: SortField = SortField.NAME, val ascending: Boolean = true)
 
-private val collator = ThreadLocal.withInitial {
-    Collator.getInstance(Locale.forLanguageTag("tr-TR")).apply { strength = Collator.SECONDARY }
+/** Uygulama dilinin alfabesi (tr: c < ç, ı < i). Dil değişebilir: iş parçacığı başına, dile göre önbellek. */
+private val collator = object {
+    private val cache = ThreadLocal<Pair<Locale, Collator>>()
+    fun get(): Collator {
+        val locale = Locale.getDefault()
+        cache.get()?.let { (l, c) -> if (l == locale) return c }
+        return Collator.getInstance(locale).apply { strength = Collator.SECONDARY }.also { cache.set(locale to it) }
+    }
 }
 
 /**
@@ -32,7 +38,7 @@ class NaturalKey internal constructor(private val parts: List<Part>) : Comparabl
 }
 
 fun naturalKey(s: String): NaturalKey {
-    val c = collator.get()!!
+    val c = collator.get()
     return NaturalKey(chunks(s).map { NaturalKey.Part(if (it[0].isDigit()) it else null, c.getCollationKey(it)) })
 }
 

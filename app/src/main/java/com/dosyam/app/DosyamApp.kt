@@ -25,6 +25,19 @@ class DosyamApp : Application(), SingletonImageLoader.Factory {
     override fun onCreate() {
         super.onCreate()
         com.dosyam.app.core.i18n.AppLanguage.init(this)
+        // Bekleyen simge değişikliği: uygulamanın hiçbir ekranı görünmüyorken (kullanıcı çıkınca) uygulanır.
+        registerActivityLifecycleCallbacks(object : ActivityLifecycleCallbacks {
+            private var started = 0
+            override fun onActivityStarted(activity: android.app.Activity) { started++ }
+            override fun onActivityStopped(activity: android.app.Activity) {
+                if (--started == 0 && !activity.isChangingConfigurations) com.dosyam.app.core.settings.AppIcon.applyPending(this@DosyamApp)
+            }
+            override fun onActivityCreated(activity: android.app.Activity, savedInstanceState: android.os.Bundle?) {}
+            override fun onActivityResumed(activity: android.app.Activity) {}
+            override fun onActivityPaused(activity: android.app.Activity) {}
+            override fun onActivitySaveInstanceState(activity: android.app.Activity, outState: android.os.Bundle) {}
+            override fun onActivityDestroyed(activity: android.app.Activity) {}
+        })
         container = AppContainer(this)
         // İşlem başlayınca ön plan servisini aç: ekran kapansa da kopyalama sürsün.
         container.appScope.launch {
