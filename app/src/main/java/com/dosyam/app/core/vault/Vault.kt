@@ -243,8 +243,11 @@ class Vault(
     companion object {
         const val DIR_NAME = ".Dosyam_Kasa"
         const val HEADER = "kasa.properties"
-        /** PBKDF2-HMAC-SHA256 için OWASP 2023 önerisi. v0.9.7'ye kadar 150 000'di; açılışta yükseltilir. */
-        const val DEFAULT_ITERATIONS = 600_000
+        /**
+         * PBKDF2-HMAC-SHA256 tur sayısı. v0.9.7'ye kadar 150 000'di (telefonda ~1 sn); açılışta yükseltilir.
+         * OWASP 600 000 öneriyor ama telefonda 3,6 sn sürdü; 300 000 (~1,8 sn) seçildi. Parmak izi bu yolu kullanmaz.
+         */
+        const val DEFAULT_ITERATIONS = 300_000
         private val AAD_HEADER = "dosyam-kasa-v1".toByteArray()
         private val AAD_CHECK = "dosyam-kasa-anahtar".toByteArray()
     }
