@@ -23,6 +23,7 @@ data class AppSettings(
     val showHidden: Boolean = false,
     val useTrash: Boolean = true,
     val theme: ThemeMode = ThemeMode.SYSTEM,
+    val accent: Accent = Accent.BLUE,
     val favorites: List<String> = emptyList(),
     val batteryHintShown: Boolean = false,
     val autoNext: Boolean = true,
@@ -41,6 +42,7 @@ internal object Keys {
     // v0.6'ya kadar her ayar kaydında tema da (varsayılan KOYU) yazılıyordu; seçilmiş mi bilinmiyor.
     // Yeni anahtar: v0.7 ile herkes "sistemi takip et"ten başlar.
     val theme = stringPreferencesKey("theme_mode")
+    val accent = stringPreferencesKey("accent")
     val favorites = stringPreferencesKey("favorites") // sıra korunsun diye satır satır
     val batteryHintShown = booleanPreferencesKey("battery_hint_shown")
     val autoNext = booleanPreferencesKey("auto_next")
@@ -74,6 +76,7 @@ internal fun Preferences.toAppSettings(): AppSettings {
         showHidden = this[Keys.showHidden] ?: d.showHidden,
         useTrash = this[Keys.useTrash] ?: d.useTrash,
         theme = enumOr(this[Keys.theme], d.theme),
+        accent = enumOr(this[Keys.accent], d.accent),
         favorites = this[Keys.favorites]?.split('\n')?.filter { it.isNotEmpty() } ?: d.favorites,
         batteryHintShown = this[Keys.batteryHintShown] ?: d.batteryHintShown,
         autoNext = this[Keys.autoNext] ?: d.autoNext,
@@ -90,6 +93,7 @@ internal fun AppSettings.writeTo(p: MutablePreferences) {
     p[Keys.showHidden] = showHidden
     p[Keys.useTrash] = useTrash
     p[Keys.theme] = theme.name
+    p[Keys.accent] = accent.name
     p[Keys.favorites] = favorites.joinToString("\n")
     p[Keys.batteryHintShown] = batteryHintShown
     p[Keys.autoNext] = autoNext

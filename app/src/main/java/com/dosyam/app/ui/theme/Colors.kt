@@ -77,9 +77,11 @@ val DarkColors = darkColorScheme(
 )
 
 object DosyamColors {
-    /** Vurgu dolgusu (iki temada da mavi) ve üzerindeki yazı. */
-    val accentFill = Blue
-    val onAccentFill = Color.White
+    /** Vurgu dolgusu (seçilen vurgu rengi, iki temada da aynı) ve üzerindeki yazı. */
+    val accentFill: Color @androidx.compose.runtime.Composable @androidx.compose.runtime.ReadOnlyComposable get() =
+        androidx.compose.material3.MaterialTheme.colorScheme.primary
+    val onAccentFill: Color @androidx.compose.runtime.Composable @androidx.compose.runtime.ReadOnlyComposable get() =
+        androidx.compose.material3.MaterialTheme.colorScheme.onPrimary
 
     fun categoryColor(kind: FileKind): Color = when (kind) {
         FileKind.IMAGE -> Color(0xFF20B486)

@@ -31,10 +31,6 @@
             android:configChanges="orientation|screenSize|screenLayout|keyboardHidden|uiMode"
             android:windowSoftInputMode="adjustResize">
             <intent-filter>
-                <action android:name="android.intent.action.MAIN" />
-                <category android:name="android.intent.category.LAUNCHER" />
-            </intent-filter>
-            <intent-filter>
                 <action android:name="android.intent.action.VIEW" />
                 <category android:name="android.intent.category.DEFAULT" />
                 <data android:scheme="content" />
@@ -42,6 +38,79 @@
                 <data android:mimeType="audio/*" />
             </intent-filter>
         </activity>
+        <!-- Ana ekran simgeleri (bkz. core/settings/Appearance.kt AppIcon): aynı anda yalnız biri açık. -->
+        <activity-alias
+            android:name=".SimgeLacivert"
+            android:enabled="true"
+            android:exported="true"
+            android:icon="@mipmap/ic_launcher_lacivert"
+            android:roundIcon="@mipmap/ic_launcher_lacivert"
+            android:targetActivity=".MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+        <activity-alias
+            android:name=".SimgeGunbatimi"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@mipmap/ic_launcher_gunbatimi"
+            android:roundIcon="@mipmap/ic_launcher_gunbatimi"
+            android:targetActivity=".MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+        <activity-alias
+            android:name=".SimgeOrman"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@mipmap/ic_launcher_orman"
+            android:roundIcon="@mipmap/ic_launcher_orman"
+            android:targetActivity=".MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+        <activity-alias
+            android:name=".SimgeGece"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@mipmap/ic_launcher_gece"
+            android:roundIcon="@mipmap/ic_launcher_gece"
+            android:targetActivity=".MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+        <activity-alias
+            android:name=".SimgeAcik"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@mipmap/ic_launcher_acik"
+            android:roundIcon="@mipmap/ic_launcher_acik"
+            android:targetActivity=".MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+        <activity-alias
+            android:name=".SimgeAmber"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@mipmap/ic_launcher_amber"
+            android:roundIcon="@mipmap/ic_launcher_amber"
+            android:targetActivity=".MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
         <activity
             android:name=".player.VideoPlayerActivity"
             android:exported="false"
@@ -119,5 +188,27 @@
             android:name=".service.FileOperationService"
             android:exported="false"
             android:foregroundServiceType="dataSync" />
+        <!-- Hızlı ayarlar kutucuğu ve ana ekran widget'ı (bkz. launcher/). -->
+        <service
+            android:name=".launcher.StorageTile"
+            android:exported="true"
+            android:icon="@drawable/ic_stat_dosyam"
+            android:label="@string/kutucuk_ad"
+            android:permission="android.permission.BIND_QUICK_SETTINGS_TILE">
+            <intent-filter>
+                <action android:name="android.service.quicksettings.action.QS_TILE" />
+            </intent-filter>
+        </service>
+        <receiver
+            android:name=".launcher.StorageWidget"
+            android:exported="false"
+            android:label="@string/app_name">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_depolama_info" />
+        </receiver>
     </application>
 </manifest>

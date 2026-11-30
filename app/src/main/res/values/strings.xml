@@ -1,4 +1,31 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">Dosyam</string>
+    <!-- Ana ekran kısayolları, hızlı ayar kutucuğu, widget -->
+    <string name="ks_depolama">Depolama temizliği</string>
+    <string name="ks_ara">Ara</string>
+    <string name="ks_cop">Çöp kutusu</string>
+    <string name="ks_kasa">Kasa</string>
+    <string name="kutucuk_ad">Dosyam</string>
+    <string name="bos_alan">%1$s boş</string>
+    <string name="dolu_alan">%1$s / %2$s dolu</string>
+    <string name="widget_temizle">Temizle</string>
+    <string name="widget_aciklama">Depolama doluluğu ve tek dokunuşla temizlik</string>
+    <!-- İlk açılış tanıtımı -->
+    <string name="tanitim_atla">Geç</string>
+    <string name="tanitim_ileri">İleri</string>
+    <string name="izin_ver">İzin ver</string>
+    <string name="tanitim_hosgeldin">Dosyam\'a hoş geldin</string>
+    <string name="tanitim_hosgeldin_metin">Reklamsız, sade bir dosya yöneticisi. İnternet izni yok: dosyaların telefonundan dışarı çıkmaz.</string>
+    <string name="tanitim_neler">Neler yapabilirsin?</string>
+    <string name="tanitim_temizlik">Depolama temizliği</string>
+    <string name="tanitim_temizlik_metin">Kopya fotoğraf ve videoları, ard arda çekilmiş benzer kareleri, büyük dosyaları bul.</string>
+    <string name="tanitim_kasa">Kasa</string>
+    <string name="tanitim_kasa_metin">Özel dosyalarını şifreleyip parmak iziyle aç.</string>
+    <string name="tanitim_oynatici">Oynatıcı ve görüntüleyici</string>
+    <string name="tanitim_oynatici_metin">Video, müzik, fotoğraf, PDF ve Office belgeleri uygulamanın içinde açılır.</string>
+    <string name="tanitim_pdf">PDF araçları</string>
+    <string name="tanitim_pdf_metin">Birleştir, böl, sayfaları düzenle, resme çevir.</string>
+    <string name="tanitim_izin">Bir izin gerekiyor</string>
+    <string name="tanitim_izin_metin">Dosyalarını gösterip düzenleyebilmek için Android\'in \"Tüm dosyalara erişim\" izni gerekir. Açılan ekranda Dosyam\'ı bulup izni aç, sonra geri dön.</string>
 </resources>

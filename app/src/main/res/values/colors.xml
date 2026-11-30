@@ -2,5 +2,10 @@
 <resources>
     <!-- Açılış zemini (açık tema); koyusu values-night'ta. -->
     <color name="acilis">#F2F3F7</color>
-    <color name="ikon_zemin">#2F7BF6</color>
+    <color name="ks_zemin">#E6EEFB</color>
+    <color name="widget_zemin">#FFFFFF</color>
+    <color name="widget_yazi">#17191D</color>
+    <color name="widget_ikincil">#71757D</color>
+    <color name="widget_iz">#E1E4E9</color>
+    <color name="widget_vurgu">#2F7BF6</color>
 </resources>

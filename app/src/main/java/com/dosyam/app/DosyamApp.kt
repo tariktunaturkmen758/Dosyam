@@ -29,6 +29,7 @@ class DosyamApp : Application(), SingletonImageLoader.Factory {
                 }
             }
         }
+        container.appScope.launch(Dispatchers.Default) { com.dosyam.app.launcher.AppShortcuts.publish(this@DosyamApp) }
         // 30 günü geçen çöp öğelerini temizle.
         container.appScope.launch(Dispatchers.IO) {
             container.trash.purgeOlderThan(container.volumeRoots(), System.currentTimeMillis())

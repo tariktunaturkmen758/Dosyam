@@ -2,6 +2,7 @@ package com.dosyam.app
 
 import android.content.Intent
 import com.dosyam.app.core.model.FileKind
+import com.dosyam.app.launcher.Entry
 import com.dosyam.app.core.open.resolveFile
 import com.dosyam.app.player.buildPlaylist
 import com.dosyam.app.ui.nav.Screen
@@ -51,7 +52,7 @@ class MainActivity : ComponentActivity() {
                 val style = if (dark) SystemBarStyle.dark(Color.TRANSPARENT) else SystemBarStyle.light(Color.TRANSPARENT, Color.TRANSPARENT)
                 enableEdgeToEdge(statusBarStyle = style, navigationBarStyle = style)
             }
-            DosyamTheme(settings.theme) {
+            DosyamTheme(settings.theme, settings.accent) {
                 if (hasAccess.value) AppShell(container, external.value) else PermissionScreen(onGrant = ::requestAllFilesAccess)
             }
         }
@@ -65,6 +66,13 @@ class MainActivity : ComponentActivity() {
     /** Müzik bildirimi → çalar ekranı; "Birlikte aç" ile gelen ses dosyası → klasör listesiyle çalar. */
     private fun screenFor(intent: Intent): Screen? {
         if (intent.getBooleanExtra(EXTRA_OPEN_MUSIC, false)) return Screen.MusicPlayer()
+        when (Entry.from(intent)) {
+            Entry.STORAGE -> return Screen.StorageAnalysis
+            Entry.SEARCH -> return Screen.Search
+            Entry.TRASH -> return Screen.TrashBin
+            Entry.VAULT -> return Screen.Vault
+            null -> {}
+        }
         val uri = intent.data?.takeIf { intent.action == Intent.ACTION_VIEW } ?: return null
         val file = resolveFile(this, uri)
         if (file != null) {
@@ -83,6 +91,7 @@ class MainActivity : ComponentActivity() {
     override fun onStop() {
         super.onStop()
         (application as DosyamApp).container.vault.onAppBackground()
+        com.dosyam.app.launcher.StorageWidget.refresh(this)
     }
 
     override fun onResume() {

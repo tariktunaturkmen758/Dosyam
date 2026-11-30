@@ -17,6 +17,7 @@ class SettingsMappingTest {
             showHidden = true,
             useTrash = false,
             theme = ThemeMode.LIGHT,
+            accent = Accent.CORAL,
             favorites = listOf("/storage/emulated/0/DCIM", "/storage/emulated/0/Ödevler"),
             batteryHintShown = true,
             autoNext = false,

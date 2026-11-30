@@ -38,6 +38,21 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
+import android.os.Build
+import androidx.compose.foundation.Image
+import androidx.compose.foundation.layout.size
+import androidx.compose.material.icons.rounded.Check
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.SolidColor
+import androidx.compose.ui.graphics.asImageBitmap
+import androidx.core.content.ContextCompat
+import androidx.core.graphics.drawable.toBitmap
+import com.dosyam.app.core.settings.Accent
+import com.dosyam.app.core.settings.AppIcon
 import com.dosyam.app.core.settings.AppSettings
 import com.dosyam.app.core.settings.SettingsRepository
 import com.dosyam.app.core.settings.ThemeMode
@@ -52,6 +67,8 @@ fun SettingsScreen(repo: SettingsRepository, onBack: () -> Unit) {
     val scope = rememberCoroutineScope()
     val context = LocalContext.current
     fun update(t: (AppSettings) -> AppSettings) = scope.launch { repo.update(t) }
+    var icon by remember { mutableStateOf(AppIcon.current(context)) }
+    val version = remember { runCatching { context.packageManager.getPackageInfo(context.packageName, 0).versionName }.getOrNull().orEmpty() }
 
     Column(Modifier.fillMaxSize().statusBarsPadding()) {
         com.dosyam.app.ui.theme.ScreenHeader("Ayarlar", onBack)
@@ -61,6 +78,25 @@ fun SettingsScreen(repo: SettingsRepository, onBack: () -> Unit) {
                     Choices(listOf(ThemeMode.DARK to "Koyu", ThemeMode.LIGHT to "Açık", ThemeMode.SYSTEM to "Sistem"), s.theme) { v ->
                         update { it.copy(theme = v) }
                     }
+                }
+            }
+            item {
+                Section("Uygulama simgesi") {
+                    IconPicker(selected = icon) { v ->
+                        icon = v
+                        AppIcon.apply(context, v)
+                        com.dosyam.app.launcher.AppShortcuts.publish(context, v)
+                        update { it.copy(accent = v.accent) }
+                    }
+                    Text(
+                        "Ana ekrandaki simge birkaç saniye içinde değişir. Vurgu rengi de simgeye uyar; aşağıdan ayrıca seçebilirsin.",
+                        style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
+                }
+            }
+            item {
+                Section("Vurgu rengi") {
+                    AccentPicker(s.accent) { v -> update { it.copy(accent = v) } }
                 }
             }
             item {
@@ -118,7 +154,7 @@ fun SettingsScreen(repo: SettingsRepository, onBack: () -> Unit) {
             }
             item {
                 Section("Hakkında") {
-                    Text("Dosyam 0.7.1. Reklamsız, internet izni yok.", style = MaterialTheme.typography.bodyMedium)
+                    Text("Dosyam $version. Reklamsız, internet izni yok.", style = MaterialTheme.typography.bodyMedium)
                 }
             }
         }
@@ -168,4 +204,69 @@ private fun Toggle(title: String, subtitle: String, checked: Boolean, onChange: 
         }
         Switch(checked = checked, onCheckedChange = onChange)
     }
+}
+
+@Composable
+private fun IconPicker(selected: AppIcon, onSelect: (AppIcon) -> Unit) {
+    val context = LocalContext.current
+    Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
+        AppIcon.entries.forEach { ic ->
+            val bitmap = remember(ic) {
+                ContextCompat.getDrawable(context, ic.iconRes)?.toBitmap(144, 144)?.asImageBitmap()
+            }
+            val on = ic == selected
+            Box(
+                Modifier.size(48.dp).clip(CircleShape)
+                    .border(if (on) 3.dp else 0.dp, if (on) MaterialTheme.colorScheme.primary else Color.Transparent, CircleShape)
+                    .clickable { onSelect(ic) }
+                    .padding(if (on) 5.dp else 2.dp),
+                contentAlignment = Alignment.Center,
+            ) {
+                if (bitmap != null) Image(bitmap, iconName(ic), Modifier.fillMaxSize().clip(CircleShape))
+            }
+        }
+    }
+}
+
+private fun iconName(ic: AppIcon) = when (ic) {
+    AppIcon.NAVY -> "Lacivert"
+    AppIcon.SUNSET -> "Gün batımı"
+    AppIcon.FOREST -> "Orman"
+    AppIcon.NIGHT -> "Gece"
+    AppIcon.LIGHT -> "Açık"
+    AppIcon.AMBER -> "Amber"
+}
+
+@Composable
+private fun AccentPicker(selected: Accent, onSelect: (Accent) -> Unit) {
+    val options = Accent.entries.filter { it != Accent.WALLPAPER || Build.VERSION.SDK_INT >= Build.VERSION_CODES.S }
+    Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
+        options.forEach { a ->
+            val on = a == selected
+            Box(
+                Modifier.size(44.dp).clip(CircleShape)
+                    .border(if (on) 3.dp else 0.dp, if (on) MaterialTheme.colorScheme.onSurface else Color.Transparent, CircleShape)
+                    .padding(if (on) 5.dp else 0.dp)
+                    .clip(CircleShape)
+                    .background(
+                        a.argb?.let { SolidColor(Color(it)) }
+                            ?: Brush.sweepGradient(listOf(Color(0xFFF2546B), Color(0xFFF2B33D), Color(0xFF1FA67A), Color(0xFF2F7BF6), Color(0xFFF2546B))),
+                    )
+                    .clickable { onSelect(a) },
+                contentAlignment = Alignment.Center,
+            ) {
+                if (on) Icon(Icons.Rounded.Check, accentName(a), tint = Color.White, modifier = Modifier.size(20.dp))
+            }
+        }
+    }
+    Text(accentName(selected), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+}
+
+private fun accentName(a: Accent) = when (a) {
+    Accent.BLUE -> "Mavi"
+    Accent.CORAL -> "Mercan"
+    Accent.GREEN -> "Yeşil"
+    Accent.ORANGE -> "Turuncu"
+    Accent.AMBER -> "Kehribar"
+    Accent.WALLPAPER -> "Duvar kâğıdından (telefonun renkleri)"
 }

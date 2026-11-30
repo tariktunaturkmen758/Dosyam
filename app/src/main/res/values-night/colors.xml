@@ -1,4 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <color name="acilis">#000000</color>
+    <color name="widget_zemin">#1B1C1F</color>
+    <color name="widget_yazi">#F1F2F4</color>
+    <color name="widget_ikincil">#8E929A</color>
+    <color name="widget_iz">#303237</color>
+    <color name="widget_vurgu">#5B97FF</color>
 </resources>
