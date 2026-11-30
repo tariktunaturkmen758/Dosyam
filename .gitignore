@@ -11,3 +11,4 @@ dist/
 
 # Geliştirme notları: yerelde kalır, depoya girmez.
 docs/superpowers/
+__pycache__/
