@@ -67,11 +67,11 @@ class ShellViewModel : ViewModel() {
 
 /** Uygulamanın iskeleti: ekran yığını, yüzen alt menü, işlem kartı ve ortak diyaloglar. */
 @Composable
-fun AppShell(container: AppContainer, external: Screen? = null) {
+fun AppShell(container: AppContainer, external: Pair<Screen, Long>? = null) {
     // Screen.MusicPlayer'ın requestId'si her istekte farklı olduğundan aynı şarkı ikinci kez açılınca da tetiklenir.
     val navigator = viewModel<ShellViewModel>().navigator
     // Dışarıdan (bildirim ya da "Birlikte aç") gelen ekran bir kez açılır.
-    LaunchedEffect(external) { external?.let(navigator::navigate) }
+    LaunchedEffect(external) { external?.first?.let(navigator::navigate) }
     val stack by navigator.stack.collectAsState()
     val opState by container.queue.state.collectAsState()
     val conflict by container.queue.conflict.collectAsState()

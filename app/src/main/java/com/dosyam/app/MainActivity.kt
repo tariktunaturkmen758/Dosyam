@@ -38,14 +38,15 @@ class MainActivity : ComponentActivity() {
     }
 
     private val hasAccess = mutableStateOf(false)
-    private val external = mutableStateOf<Screen?>(null)
+    /** Dışarıdan istenen ekran ve isteğe özgü kimlik: aynı ekran ikinci kez istenince de açılsın. */
+    private val external = mutableStateOf<Pair<Screen, Long>?>(null)
 
     override fun onCreate(savedInstanceState: Bundle?) {
         enableEdgeToEdge()
         super.onCreate(savedInstanceState)
         val container = (application as DosyamApp).container
         // Yeniden oluşturmada (döndürme, yüzen pencere) aynı intent tekrar işlenmez.
-        if (savedInstanceState == null) external.value = screenFor(intent)
+        if (savedInstanceState == null) external.value = screenFor(intent)?.let { it to System.nanoTime() }
         setContent {
             val settings by container.settings.settings.collectAsState(initial = AppSettings())
             val dark = when (settings.theme) {
@@ -66,7 +67,7 @@ class MainActivity : ComponentActivity() {
 
     override fun onNewIntent(intent: Intent) {
         super.onNewIntent(intent)
-        external.value = screenFor(intent)
+        external.value = screenFor(intent)?.let { it to System.nanoTime() }
     }
 
     /** Müzik bildirimi → çalar ekranı; "Birlikte aç" ile gelen ses dosyası → klasör listesiyle çalar. */
@@ -80,7 +81,11 @@ class MainActivity : ComponentActivity() {
             null -> {}
         }
         val uri = intent.data?.takeIf { intent.action == Intent.ACTION_VIEW } ?: return null
-        val file = resolveFile(this, uri)
+        // Belge ve video girişlerindeki gibi: yalnız depolama birimlerindeki dosyalar (uygulamanın kendi özel
+        // klasörü gösterilip listelenemesin). Dışarıdaki dosya yolu verilirse yalnız o URI çalınır.
+        val roots = com.dosyam.app.core.storage.storageVolumes(this).map { it.root.path }
+        val file = resolveFile(this, uri)?.canonicalFile?.takeIf { com.dosyam.app.docs.isUnderRoots(it.path, roots) }
+        if (file == null && uri.scheme == "file") return null
         if (file != null) {
             val siblings = file.parentFile?.listFiles()?.sortedBy { it.name.lowercase() }.orEmpty()
             val p = buildPlaylist(file, siblings, FileKind.AUDIO)

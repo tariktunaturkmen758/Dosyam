@@ -1,0 +1,28 @@
+Dosyam es un gestor de archivos sencillo y sin anuncios. No tiene permiso de internet, así que tus archivos nunca salen del teléfono.
+
+LIMPIEZA DE ALMACENAMIENTO
+• Encuentra fotos y vídeos duplicados, incluidas las copias que WhatsApp recomprime con otro nombre
+• Fotos parecidas: detecta ráfagas casi iguales y conserva solo la mejor
+• Archivos grandes, instaladores APK sobrantes y carpetas vacías
+• Lo eliminado espera 30 días en la papelera
+
+CAJA FUERTE PRIVADA
+• Los archivos que mueves a la caja fuerte se cifran y no aparecen en la galería ni en otras apps
+• Desbloquéala con tu PIN o tu huella
+
+REPRODUCTOR Y VISOR INTEGRADOS
+• Reproductor de vídeo con gestos, subtítulos, velocidad e imagen en imagen
+• Reproductor de música, visor de fotos y editor (recorte, filtros, dibujo, texto)
+• PDF, Word, Excel, PowerPoint y archivos de texto se abren dentro de la app
+
+HERRAMIENTAS PDF
+• Imágenes a PDF, escanear papel a PDF, PDF a imágenes
+• Une, divide, reordena, gira o elimina páginas; el texto sigue siendo seleccionable
+
+A TU MEDIDA
+• Seis iconos de app con colores de acento a juego, o los colores de tu fondo de pantalla
+• Tema claro, oscuro y negro puro
+• Widget de pantalla de inicio, mosaico de ajustes rápidos y accesos directos
+• Disponible en Español, English, Türkçe, Português, Русский, हिन्दी, Bahasa Indonesia y 中文
+
+Dosyam necesita el permiso "Acceso a todos los archivos" para mostrar y gestionar tus archivos. Nunca los envía a ningún sitio.

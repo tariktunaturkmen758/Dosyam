@@ -48,13 +48,22 @@ class Vault(
         return VaultKey(master)
     }
 
-    /** PIN doğruysa oturum, değilse null. */
+    /**
+     * PIN doğruysa oturum, değilse null. Kasa daha az turla kurulmuşsa (eski sürüm) anahtar bu PIN'le güncel tur
+     * sayısıyla yeniden sarılır: kasa dosyaları paylaşılan depolamada, PIN çevrimdışı denenebilir.
+     */
     fun unlock(pin: String): VaultKey? {
         val p = readHeader()
         val salt = p.bytes("salt")
-        val kek = VaultCrypto.deriveKek(pin, salt, p.getProperty("iterations").toInt())
-        return VaultCrypto.open(kek, p.bytes("wrappedKey"), AAD_HEADER)?.let(::VaultKey)
+        val stored = p.getProperty("iterations").toInt()
+        val kek = VaultCrypto.deriveKek(pin, salt, stored)
+        val key = VaultCrypto.open(kek, p.bytes("wrappedKey"), AAD_HEADER)?.let(::VaultKey) ?: return null
+        if (stored < iterations) runCatching { writeHeader(pin, key.bytes) }
+        return key
     }
+
+    /** Başlıktaki tur sayısı (test ve tanı için). */
+    fun storedIterations(): Int = readHeader().getProperty("iterations").toInt()
 
     fun changePin(key: VaultKey, newPin: String) = writeHeader(newPin, key.bytes)
 
@@ -234,7 +243,8 @@ class Vault(
     companion object {
         const val DIR_NAME = ".Dosyam_Kasa"
         const val HEADER = "kasa.properties"
-        const val DEFAULT_ITERATIONS = 150_000
+        /** PBKDF2-HMAC-SHA256 için OWASP 2023 önerisi. v0.9.7'ye kadar 150 000'di; açılışta yükseltilir. */
+        const val DEFAULT_ITERATIONS = 600_000
         private val AAD_HEADER = "dosyam-kasa-v1".toByteArray()
         private val AAD_CHECK = "dosyam-kasa-anahtar".toByteArray()
     }

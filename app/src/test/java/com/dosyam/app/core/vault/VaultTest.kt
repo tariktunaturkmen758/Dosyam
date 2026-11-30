@@ -114,4 +114,18 @@ class VaultTest {
         assertTrue(failed)
         assertFalse(out.exists())
     }
+
+    @Test fun unlock_upgradesOlderIterations_andKeepsFiles() {
+        val dir = File(tmp.root, "eski")
+        val old = Vault(dir, iterations = 500)
+        val key = old.setUp("2468")
+        val f = File(tmp.root, "not.txt").apply { writeText("gizli") }
+        old.add(key, f)
+        val upgraded = Vault(dir, iterations = 2000)
+        val k2 = upgraded.unlock("2468")
+        assertNotNull(k2)
+        assertEquals(2000, upgraded.storedIterations())
+        assertNull(upgraded.unlock("1357"))
+        assertEquals(listOf("not.txt"), upgraded.list(upgraded.unlock("2468")!!).map { it.name })
+    }
 }

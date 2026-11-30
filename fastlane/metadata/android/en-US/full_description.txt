@@ -1,0 +1,28 @@
+Dosyam is a simple, ad-free file manager. It has no internet permission, so your files never leave your phone.
+
+STORAGE CLEANUP
+• Find duplicate photos and videos, including copies WhatsApp re-compressed under different names
+• Similar shots: spot burst photos that look almost the same and keep only the best one
+• Large files, leftover APK install files and empty folders
+• Deleted items wait in the trash for 30 days
+
+PRIVATE VAULT
+• Files you move to the vault are encrypted and hidden from the gallery and other apps
+• Unlock with your PIN or fingerprint
+
+BUILT-IN PLAYER AND VIEWER
+• Video player with gestures, subtitles, playback speed and picture-in-picture
+• Music player, photo viewer and editor (crop, filters, drawing, text)
+• PDF, Word, Excel, PowerPoint and text files open inside the app
+
+PDF TOOLS
+• Images to PDF, scan paper to PDF, PDF to images
+• Merge, split, reorder, rotate or delete pages; text stays selectable
+
+MADE FOR YOUR PHONE
+• Choose from six app icons and matching accent colors, or use your wallpaper colors
+• Light, dark and pure black theme
+• Home screen widget, Quick Settings tile and app shortcuts
+• Available in English, Türkçe, Español, Português, Русский, हिन्दी, Bahasa Indonesia and 中文
+
+Dosyam needs the "All files access" permission to show and manage your files. It never sends them anywhere.

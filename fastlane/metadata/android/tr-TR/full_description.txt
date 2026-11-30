@@ -1,0 +1,28 @@
+Dosyam sade ve reklamsız bir dosya yöneticisidir. İnternet izni yoktur; dosyaların telefonundan dışarı çıkmaz.
+
+DEPOLAMA TEMİZLİĞİ
+• Kopya fotoğraf ve videoları bul; WhatsApp'ın farklı adla yeniden sıkıştırdığı kopyalar da dahil
+• Benzer çekimler: neredeyse aynı ard arda çekilmiş fotoğrafları gör, en iyisini sakla
+• Büyük dosyalar, artık APK kurulum dosyaları ve boş klasörler
+• Silinenler 30 gün boyunca çöp kutusunda bekler
+
+GİZLİ KASA
+• Kasaya taşıdığın dosyalar şifrelenir; galeride ve başka uygulamalarda görünmez
+• PIN'in ya da parmak izinle açılır
+
+YERLEŞİK OYNATICI VE GÖRÜNTÜLEYİCİ
+• Hareketlerle kontrol, altyazı, oynatma hızı ve küçük pencere destekli video oynatıcı
+• Müzik çalar, fotoğraf görüntüleyici ve düzenleyici (kırpma, filtre, çizim, yazı)
+• PDF, Word, Excel, PowerPoint ve metin dosyaları uygulamanın içinde açılır
+
+PDF ARAÇLARI
+• Resimden PDF'e, kâğıdı PDF'e tara, PDF'den resme
+• Birleştir, böl, sayfaları sırala, döndür ya da sil; yazılar seçilebilir kalır
+
+TELEFONUNA GÖRE
+• Altı uygulama simgesi ve eşleşen vurgu renkleri; istersen duvar kâğıdının renkleri
+• Açık, koyu ve tam siyah tema
+• Ana ekran widget'ı, hızlı ayarlar kutucuğu ve simge kısayolları
+• Türkçe, English, Español, Português, Русский, हिन्दी, Bahasa Indonesia ve 中文
+
+Dosyam'ın dosyalarını gösterip yönetebilmesi için "Tüm dosyalara erişim" izni gerekir. Dosyaların hiçbir yere gönderilmez.
