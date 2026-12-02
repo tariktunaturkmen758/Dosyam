@@ -20,10 +20,14 @@ data class VideoEdit(
     /** Kırpma çerçevesinin kilitli oranı (genişlik/yükseklik); null → serbest. */
     val cropAspect: Float? = null,
     val musicPath: String? = null,
+    /** Renk: fotoğraf düzenleyiciyle aynı ayarlar ve filtreler. */
+    val adjust: Adjust = Adjust(),
+    val filter: Filter = Filter.NONE,
 ) {
+    val colored: Boolean get() = adjust != Adjust() || filter != Filter.NONE
     val outputDurationMs: Long get() = (clips.sumOf { it.lengthMs } / speed).toLong()
     val changed: Boolean
-        get() = clips.size > 1 || clips.any { it.trimmed } || rotation != 0 || muted || speed != 1f || crop != CropRect() || musicPath != null
+        get() = clips.size > 1 || clips.any { it.trimmed } || rotation != 0 || muted || speed != 1f || crop != CropRect() || musicPath != null || colored
 
     // Döndürünce eski kırpma alanı anlamını yitirir.
     fun rotated() = copy(rotation = (rotation + 90) % 360, crop = CropRect(), cropAspect = null)
@@ -51,11 +55,43 @@ fun evenSize(width: Int, height: Int): Pair<Int, Int> = (width / 2 * 2).coerceAt
 /** 0..1 (y aşağı) alanı → Media3 Crop'un beklediği NDC (sol, sağ, alt, üst; y yukarı, -1..1). */
 fun ndcOf(r: CropRect): FloatArray = floatArrayOf(2 * r.left - 1, 2 * r.right - 1, 1 - 2 * r.bottom, 1 - 2 * r.top)
 
-/** "tatil.mkv" → "tatil_duzenlendi.mp4"; varsa "_2"… */
-fun editedVideoName(name: String, exists: (String) -> Boolean): String {
+/** "tatil.mkv" → "tatil_duzenlendi.mp4" (ya da [suffix]); varsa "_2"… */
+fun editedVideoName(name: String, suffix: String = "duzenlendi", exists: (String) -> Boolean): String {
     val base = name.substringBeforeLast('.')
-    var candidate = "${base}_duzenlendi.mp4"
+    var candidate = "${base}_$suffix.mp4"
     var n = 2
-    while (exists(candidate)) candidate = "${base}_duzenlendi_${n++}.mp4"
+    while (exists(candidate)) candidate = "${base}_${suffix}_${n++}.mp4"
     return candidate
+}
+
+/**
+ * Instagram'a yüklenecek boyut: kısa kenar en fazla [INSTAGRAM_SHORT_SIDE] (1080p), oran korunur, büyütülmez.
+ * Instagram 1080p'nin üstünü kendisi küçültür ve bunu kötü yapar; 4K/HDR yüklemelerin bozulmasının ana nedeni bu.
+ */
+fun instagramVideoSize(width: Int, height: Int): Pair<Int, Int> {
+    val f = minOf(1f, INSTAGRAM_SHORT_SIDE.toFloat() / minOf(width, height))
+    return evenSize(Math.round(width * f), Math.round(height * f))
+}
+
+const val INSTAGRAM_SHORT_SIDE = 1080
+const val INSTAGRAM_FPS = 30f
+/** 1080p30 için bol bit hızı: Instagram yeniden sıkıştırırken temiz kaynaktan başlasın. */
+const val INSTAGRAM_VIDEO_BITRATE = 12_000_000
+
+/**
+ * 4x5 renk matrisini (Android ColorMatrix biçimi, 0..255) [n]³ boyutlu 3B renk tablosuna çevirir:
+ * tablo[r][g][b] = matrisin o renge uygulanmış hâli (ARGB). Video dışa aktarımı önizlemeyle aynı rengi verir.
+ */
+fun colorLutCube(m: FloatArray, n: Int = 33): Array<Array<IntArray>> {
+    fun ch(i: Int, r: Float, g: Float, b: Float) =
+        Math.round(m[i * 5] * r + m[i * 5 + 1] * g + m[i * 5 + 2] * b + m[i * 5 + 3] * 255f + m[i * 5 + 4]).coerceIn(0, 255)
+    val step = 255f / (n - 1)
+    return Array(n) { ri ->
+        Array(n) { gi ->
+            IntArray(n) { bi ->
+                val r = ri * step; val g = gi * step; val b = bi * step
+                (0xFF shl 24) or (ch(0, r, g, b) shl 16) or (ch(1, r, g, b) shl 8) or ch(2, r, g, b)
+            }
+        }
+    }
 }

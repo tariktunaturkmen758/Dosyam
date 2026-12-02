@@ -377,9 +377,6 @@
     <string name="adj_contrast">कंट्रास्ट</string>
     <string name="adj_saturation">सैचुरेशन</string>
     <string name="adj_warmth">गर्माहट</string>
-    <string name="fit_fit">फ़िट करें</string>
-    <string name="fit_fill">भरें</string>
-    <string name="fit_zoom">ज़ूम करें</string>
     <string name="indicator_brightness">चमक %1$d%%</string>
     <string name="indicator_volume">आवाज़ %1$d%%</string>
     <string name="doc_open_failed">दस्तावेज़ नहीं खुल सका</string>
@@ -631,4 +628,11 @@
         <item quantity="one">%1$s क्लिप, %2$s</item>
         <item quantity="other">%1$s क्लिप, %2$s</item>
     </plurals>
+    <string name="tool_trim">ट्रिम करें</string>
+    <string name="tool_audio">ऑडियो</string>
+    <string name="save_video_how">वीडियो कैसे सेव करें?</string>
+    <string name="save_normal">सेव करें</string>
+    <string name="save_instagram">Instagram के लिए सेव करें</string>
+    <string name="instagram_video_hint">1080p, 30 fps, सामान्य (SDR) रंग और ऊँचा बिटरेट: Instagram दोबारा कंप्रेस करते समय कम बिगाड़ता है।</string>
+    <string name="instagram_photo_hint">1080 px चौड़ाई, sRGB रंग और ऊँची JPEG गुणवत्ता: Instagram दोबारा कंप्रेस करते समय कम बिगाड़ता है। कॉपी के रूप में सेव होता है।</string>
 </resources>

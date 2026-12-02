@@ -63,4 +63,38 @@ class VideoEditLogicTest {
         assertEquals(1080 to 1920, evenSize(1081, 1921))
         assertEquals(2 to 2, evenSize(1, 1))
     }
+
+    @Test fun renkTablosuKimlikteRengiDegistirmez() {
+        val identity = floatArrayOf(1f, 0f, 0f, 0f, 0f, 0f, 1f, 0f, 0f, 0f, 0f, 0f, 1f, 0f, 0f, 0f, 0f, 0f, 1f, 0f)
+        val cube = colorLutCube(identity, 3) // 0, 127.5, 255
+        assertEquals(0xFF000000.toInt(), cube[0][0][0])
+        assertEquals(0xFFFF0000.toInt(), cube[2][0][0]) // [r][g][b]
+        assertEquals(0xFF00FF00.toInt(), cube[0][2][0])
+        assertEquals(0xFF0000FF.toInt(), cube[0][0][2])
+        assertEquals(0xFF808080.toInt(), cube[1][1][1])
+    }
+
+    @Test fun renkTablosuFiltreyiUygular() {
+        val mono = colorMatrixOf(Adjust(), Filter.MONO)
+        val c = colorLutCube(mono, 2)[1][0][0] // saf kırmızı → gri
+        val r = (c shr 16) and 0xFF; val g = (c shr 8) and 0xFF; val b = c and 0xFF
+        assertEquals(r, g); assertEquals(g, b)
+        assertEquals(54, r) // 0.2126 * 255
+    }
+
+    @Test fun renkDegisiklikSayilir() {
+        assertTrue(VideoEdit(listOf(clip("a")), filter = Filter.SEPIA).changed)
+        assertTrue(VideoEdit(listOf(clip("a")), adjust = Adjust(brightness = 0.2f)).changed)
+        assertFalse(VideoEdit(listOf(clip("a"))).colored)
+    }
+
+    @Test fun instagramVideoBoyutu() {
+        assertEquals(1080 to 1920, instagramVideoSize(2160, 3840)) // 4K dikey → 1080p
+        assertEquals(1920 to 1080, instagramVideoSize(3840, 2160))
+        assertEquals(720 to 1280, instagramVideoSize(720, 1280)) // büyütülmez
+        assertEquals(1080 to 1350, instagramVideoSize(1728, 2160)) // 4:5
+    }
+
+    @Test fun instagramAdi() =
+        assertEquals("tatil_instagram.mp4", editedVideoName("tatil.mov", "instagram") { false })
 }

@@ -377,9 +377,6 @@
     <string name="adj_contrast">Kontras</string>
     <string name="adj_saturation">Saturasi</string>
     <string name="adj_warmth">Kehangatan</string>
-    <string name="fit_fit">Pas</string>
-    <string name="fit_fill">Penuh</string>
-    <string name="fit_zoom">Perbesar</string>
     <string name="indicator_brightness">Kecerahan %1$d%%</string>
     <string name="indicator_volume">Volume %1$d%%</string>
     <string name="doc_open_failed">Tidak dapat membuka dokumen</string>
@@ -593,4 +590,11 @@
     <plurals name="clips_duration">
         <item quantity="other">%1$s klip, %2$s</item>
     </plurals>
+    <string name="tool_trim">Potong</string>
+    <string name="tool_audio">Audio</string>
+    <string name="save_video_how">Bagaimana video disimpan?</string>
+    <string name="save_normal">Simpan</string>
+    <string name="save_instagram">Simpan untuk Instagram</string>
+    <string name="instagram_video_hint">1080p, 30 fps, warna standar (SDR) dan bitrate tinggi: kompresi ulang Instagram tidak terlalu merusak.</string>
+    <string name="instagram_photo_hint">Lebar 1080 px, warna sRGB dan kualitas JPEG tinggi: kompresi ulang Instagram tidak terlalu merusak. Disimpan sebagai salinan.</string>
 </resources>

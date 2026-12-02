@@ -1,30 +1,20 @@
 package com.dosyam.app.player
 
-import com.dosyam.app.R
-import com.dosyam.app.core.i18n.str
 import android.app.Activity
 import android.content.Context
 import android.media.AudioManager
 import android.provider.Settings
 import androidx.compose.foundation.gestures.awaitEachGesture
 import androidx.compose.foundation.gestures.awaitFirstDown
+import androidx.compose.foundation.gestures.calculateCentroid
+import androidx.compose.foundation.gestures.calculatePan
 import androidx.compose.foundation.gestures.calculateZoom
+import androidx.compose.ui.geometry.Offset
 import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.input.pointer.positionChange
-import androidx.media3.ui.AspectRatioFrameLayout
 import kotlin.math.abs
-
-/** Görüntü sığdırma modları: iki parmakla sırayla değişir. */
-enum class FitMode(val labelRes: Int, val resizeMode: Int) {
-    FIT(R.string.fit_fit, AspectRatioFrameLayout.RESIZE_MODE_FIT),
-    FILL(R.string.fit_fill, AspectRatioFrameLayout.RESIZE_MODE_FILL),
-    ZOOM(R.string.fit_zoom, AspectRatioFrameLayout.RESIZE_MODE_ZOOM),
-    ;
-
-    val label: String get() = str(labelRes)
-}
 
 /** Hareketlerin dışarıya bildirdikleri: göstergeler için kısa metin ve eylemler. */
 class GestureCallbacks(
@@ -36,7 +26,8 @@ class GestureCallbacks(
     val onSeekCommit: (deltaMs: Long) -> Unit,
     val onBrightness: (Float?) -> Unit,
     val onVolume: (Float?) -> Unit,
-    val onPinch: (zoomIn: Boolean) -> Unit,
+    /** İki parmak: çarpan, kayma ve parmak ortası (ekran ortasına göre). */
+    val onTransform: (zoom: Float, pan: Offset, centroid: Offset) -> Unit,
 )
 
 fun Modifier.playerGestures(enabled: Boolean, durationMs: () -> Long, levels: Levels, cb: GestureCallbacks): Modifier =
@@ -64,7 +55,6 @@ fun Modifier.playerGestures(enabled: Boolean, durationMs: () -> Long, levels: Le
                 var axis = 0 // 0: belirsiz, 1: yatay, 2: dikey, 3: iki parmak
                 var dx = 0f
                 var dy = 0f
-                var zoom = 1f
                 val startLevel = if (startX < width / 2) levels.brightness() else levels.volume()
                 while (true) {
                     val event = awaitPointerEvent()
@@ -72,7 +62,8 @@ fun Modifier.playerGestures(enabled: Boolean, durationMs: () -> Long, levels: Le
                     if (pressed.isEmpty()) break
                     if (pressed.size >= 2) {
                         axis = 3
-                        zoom *= event.calculateZoom()
+                        val c = event.calculateCentroid()
+                        cb.onTransform(event.calculateZoom(), event.calculatePan(), c - Offset(width / 2, height / 2))
                         event.changes.forEach { it.consume() }
                         continue
                     }
@@ -104,7 +95,6 @@ fun Modifier.playerGestures(enabled: Boolean, durationMs: () -> Long, levels: Le
                         cb.onBrightness(null)
                         cb.onVolume(null)
                     }
-                    3 -> if (zoom > 1.15f) cb.onPinch(true) else if (zoom < 0.87f) cb.onPinch(false)
                 }
             }
         }

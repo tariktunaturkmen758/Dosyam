@@ -118,4 +118,20 @@ class PlayerLogicTest {
     }
 
     @Test fun speeds() = assertEquals(listOf(0.25f, 0.5f, 0.75f, 1f, 1.25f, 1.5f, 1.75f, 2f), SPEEDS)
+
+    @Test fun zoomParmakOrtasiniSabitTutar() {
+        // Ortanın 100 px sağından 2× büyüt: o nokta yerinde kalır, görüntü sola kayar.
+        val z = VideoZoom().step(2f, 0f, 0f, 100f, 0f, 1000f, 500f)
+        assertEquals(2f, z.scale)
+        assertEquals(-100f, z.tx)
+        assertEquals(100f, (100f - z.tx) / z.scale * z.scale + z.tx) // ekrandaki yer değişmedi
+    }
+
+    @Test fun zoomSinirlarIcindeKalir() {
+        assertEquals(VideoZoom(), VideoZoom().step(0.5f, 300f, 300f, 0f, 0f, 1000f, 500f)) // 1×'in altı yok, kayma yok
+        assertEquals(MAX_VIDEO_ZOOM, VideoZoom().step(20f, 0f, 0f, 0f, 0f, 1000f, 500f).scale)
+        val z = VideoZoom().step(2f, 5000f, -5000f, 0f, 0f, 1000f, 500f)
+        assertEquals(500f, z.tx) // (2-1)*1000/2
+        assertEquals(-250f, z.ty)
+    }
 }

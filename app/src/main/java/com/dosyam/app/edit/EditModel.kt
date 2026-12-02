@@ -182,12 +182,20 @@ fun moveCrop(r: CropRect, dx: Float, dy: Float): CropRect {
 /** PNG ise PNG, diğer her şey JPEG kaydedilir. */
 fun savedExtension(name: String): String = if (name.substringAfterLast('.', "").equals("png", true)) "png" else "jpg"
 
-/** "tatil.jpg" → "tatil_duzenlendi.jpg"; varsa "_2", "_3"… */
-fun editedName(name: String, exists: (String) -> Boolean): String {
+/** "tatil.jpg" → "tatil_duzenlendi.jpg" (ya da [suffix], [ext]); varsa "_2", "_3"… */
+fun editedName(name: String, suffix: String = "duzenlendi", ext: String = savedExtension(name), exists: (String) -> Boolean): String {
     val base = name.substringBeforeLast('.')
-    val ext = savedExtension(name)
-    var candidate = "${base}_duzenlendi.$ext"
+    var candidate = "${base}_$suffix.$ext"
     var n = 2
-    while (exists(candidate)) candidate = "${base}_duzenlendi_${n++}.$ext"
+    while (exists(candidate)) candidate = "${base}_${suffix}_${n++}.$ext"
     return candidate
+}
+
+/** Instagram fotoğraf genişliği: üstünü Instagram kendisi (kötü) küçültür. */
+const val INSTAGRAM_PHOTO_WIDTH = 1080
+
+/** Instagram için boyut: genişlik en fazla [INSTAGRAM_PHOTO_WIDTH], oran korunur, büyütülmez. */
+fun instagramPhotoSize(width: Int, height: Int): Pair<Int, Int> {
+    if (width <= INSTAGRAM_PHOTO_WIDTH) return width to height
+    return INSTAGRAM_PHOTO_WIDTH to Math.round(height * INSTAGRAM_PHOTO_WIDTH.toFloat() / width).coerceAtLeast(1)
 }

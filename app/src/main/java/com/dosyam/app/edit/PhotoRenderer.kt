@@ -6,6 +6,7 @@ import android.graphics.Bitmap
 import android.graphics.BitmapFactory
 import android.graphics.Canvas
 import android.graphics.ColorMatrixColorFilter
+import android.graphics.ColorSpace
 import android.graphics.Matrix
 import android.graphics.Paint
 import android.graphics.Path
@@ -16,12 +17,16 @@ import java.io.File
 object PhotoRenderer {
 
     /** Dosyayı en fazla [maxPixels] piksele küçülterek açar ve EXIF yönünü uygular. */
-    fun decode(file: File, maxPixels: Int): Bitmap {
+    fun decode(file: File, maxPixels: Int, srgb: Boolean = false): Bitmap {
         val bounds = BitmapFactory.Options().apply { inJustDecodeBounds = true }
         BitmapFactory.decodeFile(file.path, bounds)
         var sample = 1
         while (bounds.outWidth.toLong() * bounds.outHeight / (sample.toLong() * sample) > maxPixels) sample *= 2
-        val bmp = BitmapFactory.decodeFile(file.path, BitmapFactory.Options().apply { inSampleSize = sample })
+        val bmp = BitmapFactory.decodeFile(file.path, BitmapFactory.Options().apply {
+            inSampleSize = sample
+            // Geniş renk (Display P3) fotoğraflar sRGB'ye çevrilir; Instagram P3'ü soluk gösterir.
+            if (srgb) inPreferredColorSpace = ColorSpace.get(ColorSpace.Named.SRGB)
+        })
             ?: error(str(R.string.image_open_failed_short))
         val orientation = runCatching {
             ExifInterface(file.path).getAttributeInt(ExifInterface.TAG_ORIENTATION, ExifInterface.ORIENTATION_NORMAL)
@@ -88,6 +93,19 @@ object PhotoRenderer {
         if (geo !== src) geo.recycle()
         drawOverlays(canvas, out.width.toFloat(), out.height.toFloat(), s.strokes, s.texts)
         return out
+    }
+
+    /** Instagram boyutuna küçültür: önce yarıya yarıya (kenarlar tırtıklanmasın), sonra tam boyuta. */
+    fun instagramScaled(src: Bitmap): Bitmap {
+        val (w, h) = instagramPhotoSize(src.width, src.height)
+        if (w == src.width) return src
+        var cur = src
+        while (cur.width / 2 >= w) {
+            val half = Bitmap.createScaledBitmap(cur, cur.width / 2, cur.height / 2, true)
+            if (cur !== src) cur.recycle()
+            cur = half
+        }
+        return Bitmap.createScaledBitmap(cur, w, h, true).also { if (cur !== src && cur !== it) cur.recycle() }
     }
 
     /** Kaydeder; çekim tarihi gibi temel EXIF bilgilerini [original]'den taşır (yön artık piksellere işlendi). */

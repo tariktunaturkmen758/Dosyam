@@ -168,6 +168,26 @@ class FileListViewModel(initial: ListSource, private val c: AppContainer) : View
         _state.value = _state.value.copy(selection = if (f in sel) sel - f else sel + f)
     }
 
+    // Sürükleyerek seçim: başladığı andaki seçim, başlangıç sırası ve ekleme/çıkarma yönü.
+    private var dragBase: Set<File> = emptySet()
+    private var dragStart = -1
+    private var dragAdding = true
+
+    fun dragSelectStart(index: Int) {
+        val st = _state.value
+        val f = st.items.getOrNull(index)?.file ?: return
+        dragBase = st.selection
+        dragStart = index
+        dragAdding = f !in dragBase
+        dragSelectTo(index)
+    }
+
+    fun dragSelectTo(index: Int) {
+        if (dragStart < 0) return
+        val st = _state.value
+        _state.value = st.copy(selection = rangeSelection(dragBase, st.items.map { it.file }, dragStart, index, dragAdding))
+    }
+
     fun selectAll() {
         _state.value = _state.value.copy(selection = _state.value.items.map { it.file }.toSet())
     }

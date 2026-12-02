@@ -63,6 +63,9 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalHapticFeedback
+import androidx.compose.ui.hapticfeedback.HapticFeedbackType
+import androidx.compose.foundation.gestures.scrollBy
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -124,6 +127,9 @@ fun FileListScreen(
     BackHandler(enabled = s.selection.isNotEmpty() || s.canGoUp) {
         if (s.selection.isNotEmpty()) vm.clearSelection() else vm.goUp()
     }
+    val haptic = LocalHapticFeedback.current
+    // Uzun basınca öğe seçilir; bırakmadan kaydırınca aradakiler de seçilir.
+    val dragStart: (Int) -> Unit = { i -> haptic.performHapticFeedback(HapticFeedbackType.LongPress); vm.dragSelectStart(i) }
     val onItemClick: (FileItem) -> Unit = { item ->
         when {
             s.selection.isNotEmpty() -> vm.toggleSelect(item.file)
@@ -164,24 +170,43 @@ fun FileListScreen(
                     s.error != null -> Message(s.error!!)
                     !s.loading && s.items.isEmpty() -> Message(if (s.source is ListSource.Folder) str(R.string.folder_empty) else str(R.string.no_files_here))
                     s.viewMode == ViewMode.LIST -> LazyColumn(
-                        Modifier.fillMaxSize(),
+                        Modifier.fillMaxSize().dragToSelect(
+                            key = vm,
+                            itemAt = { p -> vm.listState.layoutInfo.visibleItemsInfo.firstOrNull { p.y.toInt() in it.offset until it.offset + it.size }?.index },
+                            onStart = dragStart,
+                            onMove = vm::dragSelectTo,
+                            scrollBy = { vm.listState.scrollBy(it) },
+                            bottomInset = bottomContentPadding(),
+                        ),
                         state = vm.listState,
                         contentPadding = PaddingValues(bottom = bottomContentPadding()),
                     ) {
                         itemsIndexed(s.items, key = { _, it -> it.file.path }) { i, item ->
                             Box(Modifier.groupSlice(i, s.items.size)) {
-                                FileCell(item, s.viewMode, item.file in s.selection, { onItemClick(item) }, { vm.toggleSelect(item.file) }, progress = progress[item.file.path])
+                                FileCell(item, s.viewMode, item.file in s.selection, { onItemClick(item) }, null, progress = progress[item.file.path])
                             }
                         }
                     }
                     else -> LazyVerticalGrid(
                         columns = GridCells.Fixed(if (s.viewMode == ViewMode.GRID) 4 else 3),
-                        modifier = Modifier.fillMaxSize().padding(horizontal = 6.dp),
+                        modifier = Modifier.fillMaxSize().padding(horizontal = 6.dp).dragToSelect(
+                            key = vm,
+                            itemAt = { p ->
+                                vm.gridState.layoutInfo.visibleItemsInfo.firstOrNull {
+                                    p.x.toInt() in it.offset.x until it.offset.x + it.size.width &&
+                                        p.y.toInt() in it.offset.y until it.offset.y + it.size.height
+                                }?.index
+                            },
+                            onStart = dragStart,
+                            onMove = vm::dragSelectTo,
+                            scrollBy = { vm.gridState.scrollBy(it) },
+                            bottomInset = bottomContentPadding(),
+                        ),
                         state = vm.gridState,
                         contentPadding = PaddingValues(bottom = bottomContentPadding()),
                     ) {
                         items(s.items, key = { it.file.path }) { item ->
-                            FileCell(item, s.viewMode, item.file in s.selection, { onItemClick(item) }, { vm.toggleSelect(item.file) }, progress = progress[item.file.path])
+                            FileCell(item, s.viewMode, item.file in s.selection, { onItemClick(item) }, null, progress = progress[item.file.path])
                         }
                     }
                 }

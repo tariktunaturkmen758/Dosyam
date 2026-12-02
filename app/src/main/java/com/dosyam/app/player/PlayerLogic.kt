@@ -110,3 +110,24 @@ fun listPlaylist(clicked: File, ordered: List<File>, listFolder: (File) -> List<
     }
     return items to videos.indexOf(clicked)
 }
+
+/** Videoya iki parmakla yakınlaştırma: ölçek ve ekran ortasına göre kayma (piksel). */
+data class VideoZoom(val scale: Float = 1f, val tx: Float = 0f, val ty: Float = 0f)
+
+const val MAX_VIDEO_ZOOM = 5f
+
+/**
+ * Parmakların ortası ([cx], [cy], ekran ortasına göre) sabit kalacak şekilde [factor] kadar büyütür, [panX]/[panY]
+ * kadar kaydırır. Ölçek 1..[MAX_VIDEO_ZOOM]; görüntünün kenarı ekranın içine kaçmaz.
+ */
+fun VideoZoom.step(factor: Float, panX: Float, panY: Float, cx: Float, cy: Float, width: Float, height: Float): VideoZoom {
+    val s = (scale * factor).coerceIn(1f, MAX_VIDEO_ZOOM)
+    val f = s / scale
+    val mx = (s - 1) * width / 2
+    val my = (s - 1) * height / 2
+    return VideoZoom(
+        s,
+        (cx - (cx - tx) * f + panX).coerceIn(-mx, mx),
+        (cy - (cy - ty) * f + panY).coerceIn(-my, my),
+    )
+}

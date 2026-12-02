@@ -39,6 +39,17 @@ import androidx.compose.material.icons.rounded.Close
 import androidx.compose.material.icons.rounded.MusicNote
 import androidx.compose.material.icons.rounded.PlayArrow
 import androidx.compose.material.icons.rounded.RotateRight
+import androidx.compose.material.icons.rounded.AutoAwesome
+import androidx.compose.material.icons.rounded.ContentCut
+import androidx.compose.material.icons.rounded.Crop
+import androidx.compose.material.icons.rounded.GraphicEq
+import androidx.compose.material.icons.rounded.Tune
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.runtime.produceState
+import android.graphics.Bitmap
+import android.graphics.ColorMatrixColorFilter
+import android.graphics.Paint
+import android.media.MediaMetadataRetriever
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.Icon
@@ -89,12 +100,19 @@ import java.io.File
 import kotlin.math.min
 
 private val SPEEDS = listOf(0.5f, 1f, 1.5f, 2f)
-private val RATIOS = listOf("1:1" to 1f, "4:3" to 4f / 3, "16:9" to 16f / 9, "9:16" to 9f / 16)
+private val RATIOS = listOf("1:1" to 1f, "4:5" to 4f / 5, "4:3" to 4f / 3, "16:9" to 16f / 9, "9:16" to 9f / 16)
+
+/** Alt çubuktaki araçlar (fotoğraf düzenleyicideki gibi): her biri kendi panelini açar. */
+private enum class VTool(val labelRes: Int, val icon: androidx.compose.ui.graphics.vector.ImageVector) {
+    TRIM(R.string.tool_trim, Icons.Rounded.ContentCut), CROP(R.string.tool_crop, Icons.Rounded.Crop),
+    ADJUST(R.string.tool_adjust, Icons.Rounded.Tune), FILTER(R.string.tool_filter, Icons.Rounded.AutoAwesome),
+    AUDIO(R.string.tool_audio, Icons.Rounded.GraphicEq),
+}
 
 @Composable
 fun VideoEditorScreen(
     file: File, meta: VideoMeta, onClose: () -> Unit,
-    onExport: (VideoEdit, Map<String, VideoMeta>, (File?) -> Unit) -> Unit, onCancelExport: () -> Unit, progress: () -> Int?,
+    onExport: (VideoEdit, Map<String, VideoMeta>, Boolean, (File?) -> Unit) -> Unit, onCancelExport: () -> Unit, progress: () -> Int?,
 ) {
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
@@ -105,6 +123,9 @@ fun VideoEditorScreen(
     var exporting by remember { mutableStateOf<Int?>(null) }
     var askDiscard by remember { mutableStateOf(false) }
     var picking by remember { mutableStateOf<Category?>(null) }
+    var tool by remember { mutableStateOf(VTool.TRIM) }
+    var adjustKind by remember { mutableStateOf(AdjustKind.BRIGHTNESS) }
+    var askSave by remember { mutableStateOf(false) }
     val clip = edit.clips[selected.coerceIn(edit.clips.indices)]
 
     val player = remember { ExoPlayer.Builder(context).build() }
@@ -157,15 +178,7 @@ fun VideoEditorScreen(
                 Text(file.name, color = Color.White, style = MaterialTheme.typography.titleMedium, maxLines = 1, overflow = TextOverflow.MiddleEllipsis)
                 Text(plural(R.plurals.clips_duration, edit.clips.size, edit.clips.size, formatTime(edit.outputDurationMs)), style = MetaText.small, color = Color.White.copy(alpha = 0.6f))
             }
-            TextButton(onClick = {
-                playing = false
-                exporting = 0
-                onExport(edit, metas.toMap()) { out ->
-                    exporting = null
-                    Toast.makeText(context, if (out != null) str(R.string.saved_as, out.name) else str(R.string.video_save_failed), Toast.LENGTH_LONG).show()
-                    if (out != null) onClose()
-                }
-            }, enabled = edit.changed && exporting == null) { Text(str(R.string.save)) }
+            TextButton(onClick = { askSave = true }, enabled = exporting == null) { Text(str(R.string.save)) }
         }
 
         BoxWithConstraints(
@@ -187,6 +200,10 @@ fun VideoEditorScreen(
                     val s = min(frameW.value / m.width, frameH.value / m.height)
                     AndroidView(
                         factory = { TextureView(it).also(player::setVideoTextureView) },
+                        // Renk önizlemesi fotoğraftaki matrisin aynısı; dışa aktarımda renk tablosuna çevrilir.
+                        update = { tv ->
+                            tv.setLayerPaint(if (edit.colored) Paint().apply { colorFilter = ColorMatrixColorFilter(colorMatrixOf(edit.adjust, edit.filter)) } else null)
+                        },
                         modifier = Modifier.requiredSize((m.width * s).dp, (m.height * s).dp),
                         onRelease = { player.clearVideoTextureView(it) },
                     )
@@ -198,69 +215,99 @@ fun VideoEditorScreen(
             }
         }
 
-        Column(Modifier.fillMaxWidth().padding(vertical = 6.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-            ClipStrip(edit, selected, onSelect = { selected = it }, onAdd = { picking = Category.VIDEOS })
-            if (edit.clips.size > 1) {
-                Row(Modifier.padding(horizontal = 12.dp), verticalAlignment = Alignment.CenterVertically) {
-                    Text(str(R.string.clip_n, selected + 1), style = MetaText.small, color = Color.White.copy(alpha = 0.7f), modifier = Modifier.weight(1f).padding(start = 4.dp))
-                    IconButton(onClick = { edit = edit.moved(selected, -1); selected = (selected - 1).coerceAtLeast(0) }, enabled = selected > 0) {
-                        Icon(Icons.Rounded.ChevronLeft, str(R.string.move_left), tint = Color.White)
+        Column(Modifier.fillMaxWidth().padding(vertical = 6.dp)) {
+            Box(Modifier.fillMaxWidth().heightIn(min = 150.dp), contentAlignment = Alignment.Center) {
+                when (tool) {
+                    VTool.TRIM -> Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                        ClipStrip(edit, selected, onSelect = { selected = it }, onAdd = { picking = Category.VIDEOS })
+                        if (edit.clips.size > 1) {
+                            Row(Modifier.padding(horizontal = 12.dp), verticalAlignment = Alignment.CenterVertically) {
+                                Text(str(R.string.clip_n, selected + 1), style = MetaText.small, color = Color.White.copy(alpha = 0.7f), modifier = Modifier.weight(1f).padding(start = 4.dp))
+                                IconButton(onClick = { edit = edit.moved(selected, -1); selected = (selected - 1).coerceAtLeast(0) }, enabled = selected > 0) {
+                                    Icon(Icons.Rounded.ChevronLeft, str(R.string.move_left), tint = Color.White)
+                                }
+                                IconButton(onClick = { edit = edit.moved(selected, 1); selected = (selected + 1).coerceAtMost(edit.clips.lastIndex) }, enabled = selected < edit.clips.lastIndex) {
+                                    Icon(Icons.Rounded.ChevronRight, str(R.string.move_right), tint = Color.White)
+                                }
+                                TextButton(onClick = { edit = edit.removed(selected); selected = selected.coerceAtMost(edit.clips.lastIndex) }) { Text(str(R.string.remove)) }
+                            }
+                        }
+                        Column(Modifier.padding(horizontal = 16.dp)) {
+                            Row(Modifier.fillMaxWidth()) {
+                                Text(formatTime(clip.startMs), style = MetaText.small, color = Color.White)
+                                Text(str(R.string.duration_selected, formatTime(clip.lengthMs)), style = MetaText.small, color = MaterialTheme.colorScheme.primary, textAlign = TextAlign.Center,
+                                    modifier = Modifier.weight(1f))
+                                Text(formatTime(clip.endMs), style = MetaText.small, color = Color.White)
+                            }
+                            var lastStart by remember(clip.path) { mutableFloatStateOf(clip.startMs.toFloat()) }
+                            RangeSlider(
+                                value = clip.startMs.toFloat()..clip.endMs.toFloat(),
+                                onValueChange = { r ->
+                                    val start = r.start.toLong(); val end = r.endInclusive.toLong().coerceAtLeast(start + 500).coerceAtMost(clip.durationMs)
+                                    player.seekTo(if (r.start != lastStart) start else end) // oynayan tutamacın karesi
+                                    lastStart = r.start
+                                    edit = edit.withClip(selected, clip.copy(startMs = start, endMs = end))
+                                },
+                                onValueChangeFinished = { player.seekTo(clip.startMs) },
+                                valueRange = 0f..clip.durationMs.toFloat(),
+                            )
+                        }
                     }
-                    IconButton(onClick = { edit = edit.moved(selected, 1); selected = (selected + 1).coerceAtMost(edit.clips.lastIndex) }, enabled = selected < edit.clips.lastIndex) {
-                        Icon(Icons.Rounded.ChevronRight, str(R.string.move_right), tint = Color.White)
+                    VTool.CROP -> Column {
+                        ChipRow(str(R.string.tool_crop)) {
+                            IconButton(onClick = { edit = edit.rotated() }) { Icon(Icons.Rounded.RotateRight, str(R.string.rotate), tint = Color.White) }
+                            val full = edit.crop == CropRect()
+                            FilterChip(full, { edit = edit.copy(crop = CropRect(), cropAspect = null) }, label = { Text(str(R.string.filter_none)) })
+                            FilterChip(!full && edit.cropAspect == null, {
+                                edit = edit.copy(cropAspect = null, crop = if (full) CropRect(0.1f, 0.1f, 0.9f, 0.9f) else edit.crop)
+                            }, label = { Text(str(R.string.crop_free)) })
+                            RATIOS.forEach { (label, r) ->
+                                FilterChip(!full && edit.cropAspect == r, { edit = edit.copy(cropAspect = r, crop = cropForAspect(outW, outH, r)) }, label = { Text(label, style = MetaText.small) })
+                            }
+                        }
                     }
-                    TextButton(onClick = { edit = edit.removed(selected); selected = selected.coerceAtMost(edit.clips.lastIndex) }) { Text(str(R.string.remove)) }
+                    VTool.ADJUST -> Box(Modifier.padding(horizontal = 12.dp)) {
+                        AdjustPanel(adjustKind, edit.adjust, onKind = { adjustKind = it }, onChange = { edit = edit.copy(adjust = it) }, onDone = {})
+                    }
+                    VTool.FILTER -> {
+                        val frame by produceState<Bitmap?>(null, clip.path) { value = withContext(Dispatchers.IO) { frameAt(clip.path, clip.startMs) } }
+                        frame?.let { f -> Box(Modifier.padding(horizontal = 12.dp)) { FilterPanel(f, edit.filter) { edit = edit.copy(filter = it) } } }
+                    }
+                    VTool.AUDIO -> Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                        Row(Modifier.padding(horizontal = 8.dp), verticalAlignment = Alignment.CenterVertically) {
+                            IconButton(onClick = { edit = edit.copy(muted = !edit.muted) }) {
+                                Icon(if (edit.muted) Icons.AutoMirrored.Rounded.VolumeOff else Icons.AutoMirrored.Rounded.VolumeUp,
+                                    if (edit.muted) str(R.string.video_unmute) else str(R.string.video_mute), tint = Color.White)
+                            }
+                            if (music == null) {
+                                TextButton(onClick = { picking = Category.AUDIO }) {
+                                    Icon(Icons.Rounded.MusicNote, null); Spacer(Modifier.width(4.dp)); Text(str(R.string.add_music))
+                                }
+                            } else {
+                                Icon(Icons.Rounded.MusicNote, null, tint = MaterialTheme.colorScheme.primary, modifier = Modifier.padding(start = 8.dp))
+                                Text(File(music).nameWithoutExtension, color = Color.White, style = MaterialTheme.typography.bodyMedium, maxLines = 1,
+                                    overflow = TextOverflow.Ellipsis, modifier = Modifier.weight(1f, fill = false).padding(start = 4.dp))
+                                IconButton(onClick = { edit = edit.copy(musicPath = null) }) { Icon(Icons.Rounded.Close, str(R.string.remove_music), tint = Color.White) }
+                            }
+                        }
+                        ChipRow(str(R.string.speed)) {
+                            SPEEDS.forEach { s -> FilterChip(edit.speed == s, { edit = edit.copy(speed = s) }, label = { Text(if (s % 1f == 0f) "${s.toInt()}×" else "$s×", style = MetaText.small) }) }
+                        }
+                    }
                 }
-            }
-            Column(Modifier.padding(horizontal = 16.dp)) {
-                Row(Modifier.fillMaxWidth()) {
-                    Text(formatTime(clip.startMs), style = MetaText.small, color = Color.White)
-                    Text(str(R.string.duration_selected, formatTime(clip.lengthMs)), style = MetaText.small, color = MaterialTheme.colorScheme.primary, textAlign = TextAlign.Center,
-                        modifier = Modifier.weight(1f))
-                    Text(formatTime(clip.endMs), style = MetaText.small, color = Color.White)
-                }
-                var lastStart by remember(clip.path) { mutableFloatStateOf(clip.startMs.toFloat()) }
-                RangeSlider(
-                    value = clip.startMs.toFloat()..clip.endMs.toFloat(),
-                    onValueChange = { r ->
-                        val start = r.start.toLong(); val end = r.endInclusive.toLong().coerceAtLeast(start + 500).coerceAtMost(clip.durationMs)
-                        player.seekTo(if (r.start != lastStart) start else end) // oynayan tutamacın karesi
-                        lastStart = r.start
-                        edit = edit.withClip(selected, clip.copy(startMs = start, endMs = end))
-                    },
-                    onValueChangeFinished = { player.seekTo(clip.startMs) },
-                    valueRange = 0f..clip.durationMs.toFloat(),
-                )
             }
             Hairline()
-            Row(Modifier.padding(horizontal = 8.dp), verticalAlignment = Alignment.CenterVertically) {
-                IconButton(onClick = { edit = edit.rotated() }) { Icon(Icons.Rounded.RotateRight, str(R.string.rotate), tint = Color.White) }
-                IconButton(onClick = { edit = edit.copy(muted = !edit.muted) }) {
-                    Icon(if (edit.muted) Icons.AutoMirrored.Rounded.VolumeOff else Icons.AutoMirrored.Rounded.VolumeUp,
-                        if (edit.muted) str(R.string.video_unmute) else str(R.string.video_mute), tint = Color.White)
-                }
-                if (music == null) {
-                    TextButton(onClick = { picking = Category.AUDIO }) {
-                        Icon(Icons.Rounded.MusicNote, null); Spacer(Modifier.width(4.dp)); Text(str(R.string.add_music))
+            Row(Modifier.fillMaxWidth().padding(top = 6.dp), horizontalArrangement = Arrangement.SpaceEvenly) {
+                VTool.entries.forEach { t ->
+                    val on = t == tool
+                    Column(
+                        Modifier.clip(RoundedCornerShape(12.dp)).clickable { tool = t }.padding(horizontal = 8.dp, vertical = 6.dp),
+                        horizontalAlignment = Alignment.CenterHorizontally,
+                    ) {
+                        val c = if (on) MaterialTheme.colorScheme.primary else Color.White.copy(alpha = 0.75f)
+                        Icon(t.icon, null, tint = c)
+                        Text(str(t.labelRes), color = c, style = MaterialTheme.typography.labelMedium)
                     }
-                } else {
-                    Icon(Icons.Rounded.MusicNote, null, tint = MaterialTheme.colorScheme.primary, modifier = Modifier.padding(start = 8.dp))
-                    Text(File(music).nameWithoutExtension, color = Color.White, style = MaterialTheme.typography.bodyMedium, maxLines = 1,
-                        overflow = TextOverflow.Ellipsis, modifier = Modifier.weight(1f, fill = false).padding(start = 4.dp))
-                    IconButton(onClick = { edit = edit.copy(musicPath = null) }) { Icon(Icons.Rounded.Close, str(R.string.remove_music), tint = Color.White) }
-                }
-            }
-            ChipRow(str(R.string.speed)) {
-                SPEEDS.forEach { s -> FilterChip(edit.speed == s, { edit = edit.copy(speed = s) }, label = { Text(if (s % 1f == 0f) "${s.toInt()}×" else "$s×", style = MetaText.small) }) }
-            }
-            ChipRow(str(R.string.tool_crop)) {
-                val full = edit.crop == CropRect()
-                FilterChip(full, { edit = edit.copy(crop = CropRect(), cropAspect = null) }, label = { Text(str(R.string.filter_none)) })
-                FilterChip(!full && edit.cropAspect == null, {
-                    edit = edit.copy(cropAspect = null, crop = if (full) CropRect(0.1f, 0.1f, 0.9f, 0.9f) else edit.crop)
-                }, label = { Text(str(R.string.crop_free)) })
-                RATIOS.forEach { (label, r) ->
-                    FilterChip(!full && edit.cropAspect == r, { edit = edit.copy(cropAspect = r, crop = cropForAspect(outW, outH, r)) }, label = { Text(label, style = MetaText.small) })
                 }
             }
         }
@@ -298,6 +345,25 @@ fun VideoEditorScreen(
             },
             confirmButton = {},
             dismissButton = { TextButton(onClick = { onCancelExport(); exporting = null }) { Text(str(R.string.cancel)) } },
+        )
+    }
+    if (askSave) {
+        fun export(instagram: Boolean) {
+            askSave = false
+            playing = false
+            exporting = 0
+            onExport(edit, metas.toMap(), instagram) { out ->
+                exporting = null
+                Toast.makeText(context, if (out != null) str(R.string.saved_as, out.name) else str(R.string.video_save_failed), Toast.LENGTH_LONG).show()
+                if (out != null) onClose()
+            }
+        }
+        AlertDialog(
+            onDismissRequest = { askSave = false },
+            title = { Text(str(R.string.save_video_how)) },
+            text = { Text(str(R.string.instagram_video_hint), style = MaterialTheme.typography.bodySmall) },
+            confirmButton = { TextButton(onClick = { export(instagram = true) }) { Text(str(R.string.save_instagram)) } },
+            dismissButton = { TextButton(onClick = { export(instagram = false) }, enabled = edit.changed) { Text(str(R.string.save_normal)) } },
         )
     }
     if (askDiscard) {
@@ -345,3 +411,11 @@ private fun ClipStrip(edit: VideoEdit, selected: Int, onSelect: (Int) -> Unit, o
         }
     }
 }
+
+/** Filtre önizlemeleri için klibin bir karesi (küçük). */
+private fun frameAt(path: String, ms: Long): Bitmap? = runCatching {
+    MediaMetadataRetriever().use { r ->
+        r.setDataSource(path)
+        r.getScaledFrameAtTime(ms * 1000, MediaMetadataRetriever.OPTION_CLOSEST_SYNC, 320, 320)
+    }
+}.getOrNull()

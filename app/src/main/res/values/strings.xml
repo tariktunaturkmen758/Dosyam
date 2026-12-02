@@ -531,9 +531,6 @@
     <string name="adj_contrast">Contrast</string>
     <string name="adj_saturation">Saturation</string>
     <string name="adj_warmth">Warmth</string>
-    <string name="fit_fit">Fit</string>
-    <string name="fit_fill">Fill</string>
-    <string name="fit_zoom">Zoom</string>
     <string name="indicator_brightness">Brightness %1$d%%</string>
     <string name="indicator_volume">Volume %1$d%%</string>
     <string name="doc_open_failed">Couldn\'t open document</string>
@@ -637,4 +634,11 @@
     <string name="icon_on_exit">The icon will change when you leave the app</string>
     <string name="cleanup_short">clean up</string>
     <string name="doc_untitled">Document</string>
+    <string name="tool_trim">Trim</string>
+    <string name="tool_audio">Audio</string>
+    <string name="save_video_how">How should the video be saved?</string>
+    <string name="save_normal">Save</string>
+    <string name="save_instagram">Save for Instagram</string>
+    <string name="instagram_video_hint">1080p, 30 fps, standard (SDR) colour and a high bitrate, so Instagram re-compression damages it less.</string>
+    <string name="instagram_photo_hint">1080 px wide, sRGB colour and high JPEG quality, so Instagram re-compression damages it less. Saved as a copy.</string>
 </resources>

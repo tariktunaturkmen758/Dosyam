@@ -97,7 +97,7 @@ private enum class Tool(val labelRes: Int, val icon: ImageVector) {
     val label: String get() = str(labelRes)
 }
 
-private enum class AdjustKind(val labelRes: Int) {
+internal enum class AdjustKind(val labelRes: Int) {
     BRIGHTNESS(R.string.adj_brightness), CONTRAST(R.string.adj_contrast), SATURATION(R.string.adj_saturation), WARMTH(R.string.adj_warmth),
     ;
 
@@ -134,18 +134,23 @@ fun PhotoEditorScreen(file: File, useTrash: Boolean, container: AppContainer, on
     val dirty = state != EditState()
     BackHandler { if (dirty) askDiscard = true else onClose() }
 
-    fun save(overwrite: Boolean) {
+    /** [instagram]: her zaman kopya, sRGB, 1080 genişlik, JPEG. */
+    fun save(overwrite: Boolean, instagram: Boolean = false) {
         saving = true
         val edits = state
         scope.launch {
             val result = withContext(Dispatchers.IO) {
                 runCatching {
-                    val full = PhotoRenderer.decode(file, SAVE_PIXELS)
-                    val out = PhotoRenderer.render(full, edits)
+                    val full = PhotoRenderer.decode(file, SAVE_PIXELS, srgb = instagram)
+                    val rendered = PhotoRenderer.render(full, edits)
                     full.recycle()
+                    val out = if (instagram) PhotoRenderer.instagramScaled(rendered).also { if (it !== rendered) rendered.recycle() } else rendered
                     val dir = file.parentFile ?: error(str(R.string.no_folder))
-                    var target = if (overwrite) File(dir, "${file.nameWithoutExtension}.${savedExtension(file.name)}")
-                    else File(dir, editedName(file.name) { File(dir, it).exists() })
+                    var target = when {
+                        instagram -> File(dir, editedName(file.name, "instagram", "jpg") { File(dir, it).exists() })
+                        overwrite -> File(dir, "${file.nameWithoutExtension}.${savedExtension(file.name)}")
+                        else -> File(dir, editedName(file.name) { File(dir, it).exists() })
+                    }
                     // Uzantı değişiyorsa (HEIC → JPG) başka bir dosyanın üzerine yazma.
                     if (overwrite && target.path != file.path && target.exists()) target = File(dir, editedName(file.name) { File(dir, it).exists() })
                     val tmp = File(dir, ".${target.name}.dosyam-part")
@@ -179,7 +184,7 @@ fun PhotoEditorScreen(file: File, useTrash: Boolean, container: AppContainer, on
             IconButton(onClick = { if (history.redo()) state = history.current }, enabled = history.canRedo) {
                 Icon(Icons.AutoMirrored.Rounded.Redo, str(R.string.redo), tint = if (history.canRedo) Color.White else Color.Gray)
             }
-            TextButton(onClick = { askSave = true }, enabled = dirty && !saving) { Text(str(R.string.save)) }
+            TextButton(onClick = { askSave = true }, enabled = !saving) { Text(str(R.string.save)) }
         }
 
         val bitmap = loaded?.getOrNull()
@@ -260,12 +265,17 @@ fun PhotoEditorScreen(file: File, useTrash: Boolean, container: AppContainer, on
             text = {
                 Column {
                     Text(str(R.string.save_photo_how))
-                    if (useTrash) Text(str(R.string.overwrite_note), style = MaterialTheme.typography.bodySmall,
+                    if (useTrash && dirty) Text(str(R.string.overwrite_note), style = MaterialTheme.typography.bodySmall,
                         modifier = Modifier.padding(top = 8.dp))
+                    // Düzenleme yapılmasa da Instagram kopyası alınabilir.
+                    TextButton(onClick = { askSave = false; save(overwrite = false, instagram = true) }, modifier = Modifier.padding(top = 8.dp)) {
+                        Text(str(R.string.save_instagram))
+                    }
+                    Text(str(R.string.instagram_photo_hint), style = MaterialTheme.typography.bodySmall)
                 }
             },
-            confirmButton = { TextButton(onClick = { askSave = false; save(overwrite = false) }) { Text(str(R.string.save_as_copy)) } },
-            dismissButton = { TextButton(onClick = { askSave = false; save(overwrite = true) }) { Text(str(R.string.overwrite)) } },
+            confirmButton = { TextButton(onClick = { askSave = false; save(overwrite = false) }, enabled = dirty) { Text(str(R.string.save_as_copy)) } },
+            dismissButton = { TextButton(onClick = { askSave = false; save(overwrite = true) }, enabled = dirty) { Text(str(R.string.overwrite)) } },
         )
     }
     if (askDiscard) {
@@ -374,7 +384,7 @@ private fun CropPanel(ratio: Float?, onRatio: (String, Float?) -> Unit, onRotate
 }
 
 @Composable
-private fun AdjustPanel(kind: AdjustKind, adjust: Adjust, onKind: (AdjustKind) -> Unit, onChange: (Adjust) -> Unit, onDone: () -> Unit) {
+internal fun AdjustPanel(kind: AdjustKind, adjust: Adjust, onKind: (AdjustKind) -> Unit, onChange: (Adjust) -> Unit, onDone: () -> Unit) {
     Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
         Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             AdjustKind.entries.forEach { k -> FilterChip(selected = k == kind, onClick = { onKind(k) }, label = { Text(k.label) }) }
@@ -399,7 +409,7 @@ private fun AdjustPanel(kind: AdjustKind, adjust: Adjust, onKind: (AdjustKind) -
 }
 
 @Composable
-private fun FilterPanel(bitmap: Bitmap, current: Filter, onPick: (Filter) -> Unit) {
+internal fun FilterPanel(bitmap: Bitmap, current: Filter, onPick: (Filter) -> Unit) {
     val thumb = remember(bitmap) {
         val w = 160
         Bitmap.createScaledBitmap(bitmap, w, (w * bitmap.height / bitmap.width).coerceAtLeast(1), true).asImageBitmap()

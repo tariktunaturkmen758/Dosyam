@@ -528,9 +528,6 @@
     <string name="adj_contrast">Kontrast</string>
     <string name="adj_saturation">Doygunluk</string>
     <string name="adj_warmth">Sıcaklık</string>
-    <string name="fit_fit">Sığdır</string>
-    <string name="fit_fill">Doldur</string>
-    <string name="fit_zoom">Yakınlaştır</string>
     <string name="indicator_brightness">Parlaklık %%%1$d</string>
     <string name="indicator_volume">Ses %%%1$d</string>
     <string name="doc_open_failed">Belge açılamadı</string>
@@ -634,4 +631,11 @@
     <string name="icon_on_exit">Simge, uygulamadan çıktığında değişecek</string>
     <string name="cleanup_short">temizle</string>
     <string name="doc_untitled">Belge</string>
+    <string name="tool_trim">Kes</string>
+    <string name="tool_audio">Ses</string>
+    <string name="save_video_how">Video nasıl kaydedilsin?</string>
+    <string name="save_normal">Kaydet</string>
+    <string name="save_instagram">Instagram için kaydet</string>
+    <string name="instagram_video_hint">1080p, 30 kare/sn, standart (SDR) renk ve yüksek bit hızı: Instagram yeniden sıkıştırırken daha az bozar.</string>
+    <string name="instagram_photo_hint">1080 piksel genişlik, sRGB renk ve yüksek JPEG kalitesi: Instagram yeniden sıkıştırırken daha az bozar. Kopya olarak kaydedilir.</string>
 </resources>

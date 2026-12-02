@@ -377,9 +377,6 @@
     <string name="adj_contrast">Contraste</string>
     <string name="adj_saturation">Saturación</string>
     <string name="adj_warmth">Calidez</string>
-    <string name="fit_fit">Ajustar</string>
-    <string name="fit_fill">Rellenar</string>
-    <string name="fit_zoom">Ampliar</string>
     <string name="indicator_brightness">Brillo %1$d %%</string>
     <string name="indicator_volume">Volumen %1$d %%</string>
     <string name="doc_open_failed">No se pudo abrir el documento</string>
@@ -669,4 +666,11 @@
         <item quantity="many">%1$s clips, %2$s</item>
         <item quantity="other">%1$s clips, %2$s</item>
     </plurals>
+    <string name="tool_trim">Cortar</string>
+    <string name="tool_audio">Audio</string>
+    <string name="save_video_how">¿Cómo guardar el vídeo?</string>
+    <string name="save_normal">Guardar</string>
+    <string name="save_instagram">Guardar para Instagram</string>
+    <string name="instagram_video_hint">1080p, 30 fps, color estándar (SDR) y alta tasa de bits: Instagram lo degrada menos al recomprimir.</string>
+    <string name="instagram_photo_hint">1080 px de ancho, color sRGB y alta calidad JPEG: Instagram lo degrada menos al recomprimir. Se guarda como copia.</string>
 </resources>

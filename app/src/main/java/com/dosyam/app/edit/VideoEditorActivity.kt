@@ -18,6 +18,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.media3.common.MimeTypes
 import androidx.media3.transformer.Composition
+import androidx.media3.transformer.DefaultEncoderFactory
+import androidx.media3.transformer.VideoEncoderSettings
 import androidx.media3.transformer.ExportException
 import androidx.media3.transformer.ExportResult
 import androidx.media3.transformer.ProgressHolder
@@ -64,16 +66,23 @@ class VideoEditorActivity : ComponentActivity() {
         window.clearFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
     }
 
-    private fun export(edit: VideoEdit, metas: Map<String, VideoMeta>, onDone: (File?) -> Unit) {
+    private fun export(edit: VideoEdit, metas: Map<String, VideoMeta>, instagram: Boolean, onDone: (File?) -> Unit) {
         val first = File(edit.clips.first().path)
         val dir = first.parentFile ?: return onDone(null)
-        val target = File(dir, editedVideoName(first.name) { File(dir, it).exists() })
+        val target = File(dir, editedVideoName(first.name, if (instagram) "instagram" else "duzenlendi") { File(dir, it).exists() })
         val tmp = File(dir, ".${target.name}.dosyam-part")
         partFile = tmp
-        val composition = runCatching { buildComposition(edit, metas) }.getOrElse { return onDone(null) }
+        val composition = runCatching { buildComposition(edit, metas, instagram) }.getOrElse { return onDone(null) }
         val t = Transformer.Builder(this)
             .setVideoMimeType(MimeTypes.VIDEO_H264)
             .setAudioMimeType(MimeTypes.AUDIO_AAC)
+            .apply {
+                if (instagram) setEncoderFactory(
+                    DefaultEncoderFactory.Builder(this@VideoEditorActivity)
+                        .setRequestedVideoEncoderSettings(VideoEncoderSettings.Builder().setBitrate(INSTAGRAM_VIDEO_BITRATE).build())
+                        .build(),
+                )
+            }
             .addListener(object : Transformer.Listener {
                 override fun onCompleted(composition: Composition, exportResult: ExportResult) {
                     transformer = null

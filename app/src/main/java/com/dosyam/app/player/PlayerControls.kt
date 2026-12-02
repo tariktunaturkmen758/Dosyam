@@ -58,6 +58,9 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.viewinterop.AndroidView
 import androidx.media3.ui.PlayerView
+import androidx.compose.ui.layout.onSizeChanged
+import androidx.compose.ui.unit.IntSize
+import kotlin.math.roundToInt
 import androidx.media3.ui.SubtitleView
 import kotlinx.coroutines.delay
 
@@ -77,7 +80,9 @@ fun PlayerScreen(
     var controlsVisible by remember { mutableStateOf(true) }
     var seekingTo by remember { mutableStateOf<Float?>(null) }
     var locked by remember { mutableStateOf(false) }
-    var fitMode by remember { mutableStateOf(FitMode.FIT) }
+    var zoom by remember { mutableStateOf(VideoZoom()) }
+    // Başka videoya geçince yakınlaştırma sıfırlanır.
+    LaunchedEffect(ui.index) { zoom = VideoZoom() }
     var indicator by remember { mutableStateOf<String?>(null) }
     var speedBeforeBoost by remember { mutableStateOf<Float?>(null) }
     var sheet by remember { mutableStateOf<PlayerSheet?>(null) }
@@ -103,7 +108,8 @@ fun PlayerScreen(
         }
     }
 
-    Box(Modifier.fillMaxSize().background(Color.Black)) {
+    var size by remember { mutableStateOf(IntSize.Zero) }
+    Box(Modifier.fillMaxSize().background(Color.Black).onSizeChanged { size = it }) {
         AndroidView(
             factory = { ctx ->
                 PlayerView(ctx).apply {
@@ -113,12 +119,15 @@ fun PlayerScreen(
                 }
             },
             update = {
-                it.resizeMode = fitMode.resizeMode
+                it.scaleX = zoom.scale
+                it.scaleY = zoom.scale
+                it.translationX = zoom.tx
+                it.translationY = zoom.ty
                 it.subtitleView?.setFractionalTextSize(SubtitleView.DEFAULT_TEXT_SIZE_FRACTION * subtitleScale)
             },
             modifier = Modifier.fillMaxSize(),
         )
-        // Hareket katmanı: dokun → kontroller, çift dokun → ±10 sn, uzun bas → 2×, kaydır → sar/parlaklık/ses, iki parmak → sığdırma.
+        // Hareket katmanı: dokun → kontroller, çift dokun → ±10 sn, uzun bas → 2×, kaydır → sar/parlaklık/ses, iki parmak → yakınlaştır/kaydır.
         Box(
             Modifier.fillMaxSize().playerGestures(
                 enabled = !locked && !inPip,
@@ -148,10 +157,9 @@ fun PlayerScreen(
                     onSeekCommit = { vm.seekBy(it) },
                     onBrightness = { v -> v?.let { levels.setBrightness(it); indicator = str(R.string.indicator_brightness, (it * 100).toInt()) } },
                     onVolume = { v -> v?.let { levels.setVolume(it); indicator = str(R.string.indicator_volume, (it * 100).toInt()) } },
-                    onPinch = { zoomIn ->
-                        val modes = FitMode.entries
-                        fitMode = modes[(fitMode.ordinal + if (zoomIn) 1 else modes.size - 1) % modes.size]
-                        indicator = fitMode.label
+                    onTransform = { factor, pan, c ->
+                        zoom = zoom.step(factor, pan.x, pan.y, c.x, c.y, size.width.toFloat(), size.height.toFloat())
+                        indicator = "${(zoom.scale * 100).roundToInt()}%"
                     },
                 ),
             ),

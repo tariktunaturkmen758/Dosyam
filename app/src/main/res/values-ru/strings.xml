@@ -377,9 +377,6 @@
     <string name="adj_contrast">Контраст</string>
     <string name="adj_saturation">Насыщенность</string>
     <string name="adj_warmth">Теплота</string>
-    <string name="fit_fit">Вписать</string>
-    <string name="fit_fill">Заполнить</string>
-    <string name="fit_zoom">Увеличить</string>
     <string name="indicator_brightness">Яркость %1$d%%</string>
     <string name="indicator_volume">Громкость %1$d%%</string>
     <string name="doc_open_failed">Не удалось открыть документ</string>
@@ -707,4 +704,11 @@
         <item quantity="many">%1$s клипов, %2$s</item>
         <item quantity="other">%1$s клипа, %2$s</item>
     </plurals>
+    <string name="tool_trim">Нарезка</string>
+    <string name="tool_audio">Звук</string>
+    <string name="save_video_how">Как сохранить видео?</string>
+    <string name="save_normal">Сохранить</string>
+    <string name="save_instagram">Сохранить для Instagram</string>
+    <string name="instagram_video_hint">1080p, 30 кадров/с, обычный цвет (SDR) и высокий битрейт: Instagram меньше портит при повторном сжатии.</string>
+    <string name="instagram_photo_hint">Ширина 1080 пикселей, цвет sRGB и высокое качество JPEG: Instagram меньше портит при повторном сжатии. Сохраняется копией.</string>
 </resources>

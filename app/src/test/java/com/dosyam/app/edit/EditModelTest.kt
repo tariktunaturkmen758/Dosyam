@@ -94,4 +94,10 @@ class EditModelTest {
         assertEquals("ekran_duzenlendi.png", editedName("ekran.png") { false })
         assertEquals("foto_duzenlendi.jpg", editedName("foto.heic") { false }) // HEIC → JPEG kaydedilir
     }
+
+    @Test fun instagramFotoAdiVeBoyutu() {
+        assertEquals("foto_instagram.jpg", editedName("foto.png", "instagram", "jpg") { false })
+        assertEquals(1080 to 1440, instagramPhotoSize(3000, 4000))
+        assertEquals(800 to 600, instagramPhotoSize(800, 600)) // küçük olan büyütülmez
+    }
 }

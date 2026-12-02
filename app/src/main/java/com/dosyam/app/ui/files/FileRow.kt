@@ -52,7 +52,7 @@ fun FileCell(
     mode: ViewMode,
     selected: Boolean,
     onClick: () -> Unit,
-    onLongClick: () -> Unit,
+    onLongClick: (() -> Unit)?,
     subtitle: String = item.subtitle(),
     progress: Float? = null,
 ) {
@@ -65,7 +65,7 @@ fun FileCell(
 
 @OptIn(ExperimentalFoundationApi::class)
 @Composable
-private fun ListCell(item: FileItem, selected: Boolean, onClick: () -> Unit, onLongClick: () -> Unit, subtitle: String, progress: Float?) {
+private fun ListCell(item: FileItem, selected: Boolean, onClick: () -> Unit, onLongClick: (() -> Unit)?, subtitle: String, progress: Float?) {
     val accent = com.dosyam.app.ui.theme.DosyamColors.accentFill
     val duration = rememberVideoDuration(item)
     Row(
@@ -93,7 +93,7 @@ private fun ListCell(item: FileItem, selected: Boolean, onClick: () -> Unit, onL
 
 @OptIn(ExperimentalFoundationApi::class)
 @Composable
-private fun GridCell(item: FileItem, selected: Boolean, onClick: () -> Unit, onLongClick: () -> Unit, progress: Float?) {
+private fun GridCell(item: FileItem, selected: Boolean, onClick: () -> Unit, onLongClick: (() -> Unit)?, progress: Float?) {
     Column(
         Modifier
             .padding(4.dp)
@@ -116,7 +116,7 @@ private fun GridCell(item: FileItem, selected: Boolean, onClick: () -> Unit, onL
 
 @OptIn(ExperimentalFoundationApi::class)
 @Composable
-private fun GalleryCell(item: FileItem, selected: Boolean, onClick: () -> Unit, onLongClick: () -> Unit, progress: Float?) {
+private fun GalleryCell(item: FileItem, selected: Boolean, onClick: () -> Unit, onLongClick: (() -> Unit)?, progress: Float?) {
     Box(
         Modifier
             .padding(1.dp)

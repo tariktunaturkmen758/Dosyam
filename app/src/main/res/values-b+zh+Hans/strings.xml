@@ -377,9 +377,6 @@
     <string name="adj_contrast">对比度</string>
     <string name="adj_saturation">饱和度</string>
     <string name="adj_warmth">色温</string>
-    <string name="fit_fit">适应</string>
-    <string name="fit_fill">填充</string>
-    <string name="fit_zoom">放大</string>
     <string name="indicator_brightness">亮度 %1$d%%</string>
     <string name="indicator_volume">音量 %1$d%%</string>
     <string name="doc_open_failed">无法打开文档</string>
@@ -593,4 +590,11 @@
     <plurals name="clips_duration">
         <item quantity="other">%1$s 个片段，%2$s</item>
     </plurals>
+    <string name="tool_trim">修剪</string>
+    <string name="tool_audio">音频</string>
+    <string name="save_video_how">如何保存视频？</string>
+    <string name="save_normal">保存</string>
+    <string name="save_instagram">为 Instagram 保存</string>
+    <string name="instagram_video_hint">1080p、30 帧/秒、标准 (SDR) 色彩和高码率：Instagram 再压缩时损失更少。</string>
+    <string name="instagram_photo_hint">宽 1080 像素、sRGB 色彩和高 JPEG 质量：Instagram 再压缩时损失更少。另存为副本。</string>
 </resources>
