@@ -4,7 +4,7 @@
   curl -LO https://github.com/xinntao/Real-ESRGAN/releases/download/v0.2.5.0/realesr-general-x4v3.pth
   python tools/buyutme_modeli_uret.py realesr-general-x4v3.pth app/src/main/assets/realesr_general_x4v3.tflite
 
-Real-ESRGAN realesr-general-x4v3 (SRVGGNetCompact, BSD-3) -> TFLite (128x128 giriş, 512x512 çıkış, float16 ağırlık).
+Real-ESRGAN realesr-general-x4v3 (SRVGGNetCompact, BSD-3) -> TFLite (256x256 giriş, 1024x1024 çıkış, float16 ağırlık).
 
 PyTorch ağı yeniden kurulur, ağırlıklar Keras eşine aktarılır, iki ağın çıktısı rastgele girdide karşılaştırılır.
 """
@@ -14,7 +14,7 @@ import torch
 import torch.nn as tnn
 import tensorflow as tf
 
-TILE = 128
+TILE = 256
 SCALE = 4
 
 

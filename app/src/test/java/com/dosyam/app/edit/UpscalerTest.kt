@@ -6,8 +6,8 @@ import org.junit.Test
 class UpscalerTest {
     @Test fun karolarKenariKaplar() {
         assertEquals(listOf(0), tileCores(50)) // karodan küçük fotoğraf tek karo
-        assertEquals(listOf(0, 112), tileCores(113))
-        assertEquals(listOf(0, 112, 224), tileCores(300))
+        assertEquals(listOf(0, 240), tileCores(241))
+        assertEquals(listOf(0, 240, 480), tileCores(600))
     }
 
     @Test fun cikti16MpUstuneCikmaz() {

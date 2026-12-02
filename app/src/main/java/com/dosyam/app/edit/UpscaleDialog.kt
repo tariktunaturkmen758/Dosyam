@@ -33,8 +33,8 @@ import kotlinx.coroutines.withContext
 import java.io.File
 
 /**
- * Yapay zekâyla büyütme penceresi: düzenlemeler uygulanmış fotoğrafı hazırlar, uygun oranları (2×/4×) gösterir,
- * ilerlemeyle büyütür ve aynı klasöre "ad_buyutulmus.jpg" kopyası olarak kaydeder.
+ * Kaliteyi artır penceresi (yapay zekâyla büyütme): düzenlemeler uygulanmış fotoğrafı hazırlar, uygun oranları (2×/4×) gösterir,
+ * ilerlemeyle büyütür ve aynı klasöre "ad_hd.jpg" kopyası olarak kaydeder.
  */
 @Composable
 fun UpscaleDialog(file: File, edits: EditState, container: AppContainer, onSaved: () -> Unit, onDismiss: () -> Unit) {
@@ -62,7 +62,7 @@ fun UpscaleDialog(file: File, edits: EditState, container: AppContainer, onSaved
                     Upscaler(context).use { up ->
                         val out = up.upscale(src, factor, { cancelled }) { p -> progress = p } ?: return@runCatching null
                         val dir = file.parentFile ?: error(str(R.string.no_folder))
-                        val target = File(dir, editedName(file.name, "buyutulmus", "jpg") { File(dir, it).exists() })
+                        val target = File(dir, editedName(file.name, "hd", "jpg") { File(dir, it).exists() })
                         val tmp = File(dir, ".${target.name}.dosyam-part")
                         withContext(Dispatchers.IO) {
                             PhotoRenderer.save(out, tmp, file)
@@ -98,8 +98,12 @@ fun UpscaleDialog(file: File, edits: EditState, container: AppContainer, onSaved
                 when {
                     p != null -> {
                         Text(str(R.string.upscale_running))
-                        LinearProgressIndicator(progress = { p }, modifier = Modifier.fillMaxWidth())
-                        Text("%${(p * 100).toInt()}", style = MetaText.body)
+                        // İlk karo bitene kadar (ilk kullanımda GPU hazırlığı ~15 sn) belirsiz çubuk: takılmış görünmesin.
+                        if (p == 0f) LinearProgressIndicator(Modifier.fillMaxWidth())
+                        else {
+                            LinearProgressIndicator(progress = { p }, modifier = Modifier.fillMaxWidth())
+                            Text("%${(p * 100).toInt()}", style = MetaText.body)
+                        }
                     }
                     prepared == null -> CircularProgressIndicator()
                     src == null -> Text(str(R.string.image_open_failed))

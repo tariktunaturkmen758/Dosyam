@@ -483,9 +483,9 @@
     <string name="save_instagram">Simpan untuk Instagram</string>
     <string name="instagram_video_hint">1080p, 30 fps, warna standar (SDR) dan bitrate tinggi: kompresi ulang Instagram tidak terlalu merusak.</string>
     <string name="instagram_photo_hint">Lebar 1080 px, warna sRGB dan kualitas JPEG tinggi: kompresi ulang Instagram tidak terlalu merusak. Disimpan sebagai salinan.</string>
-    <string name="upscale_title">Perbesar dengan AI</string>
-    <string name="upscale_hint">Memperbesar foto beresolusi rendah dan membuatnya lebih tajam. Berjalan offline di ponsel dan mungkin perlu waktu. Disimpan sebagai salinan.</string>
-    <string name="upscale_running">Memperbesar…</string>
+    <string name="upscale_title">Tingkatkan kualitas</string>
+    <string name="upscale_hint">Membuat foto beresolusi rendah lebih tajam dan lebih besar. Berjalan offline di ponsel dan mungkin perlu waktu. Disimpan sebagai salinan.</string>
+    <string name="upscale_running">Meningkatkan kualitas…</string>
     <string name="upscale_too_big">Foto ini sudah cukup besar.</string>
     <plurals name="op_errors">
         <item quantity="other">%d error</item>

@@ -483,9 +483,9 @@
     <string name="save_instagram">Instagram के लिए सेव करें</string>
     <string name="instagram_video_hint">1080p, 30 fps, सामान्य (SDR) रंग और ऊँचा बिटरेट: Instagram दोबारा कंप्रेस करते समय कम बिगाड़ता है।</string>
     <string name="instagram_photo_hint">1080 px चौड़ाई, sRGB रंग और ऊँची JPEG गुणवत्ता: Instagram दोबारा कंप्रेस करते समय कम बिगाड़ता है। कॉपी के रूप में सेव होता है।</string>
-    <string name="upscale_title">AI से बड़ा करें</string>
-    <string name="upscale_hint">कम रिज़ॉल्यूशन वाली फ़ोटो को बड़ा और साफ़ करता है। फ़ोन पर बिना इंटरनेट चलता है और थोड़ा समय लग सकता है। कॉपी के रूप में सेव होता है।</string>
-    <string name="upscale_running">बड़ा किया जा रहा है…</string>
+    <string name="upscale_title">क्वालिटी बढ़ाएँ</string>
+    <string name="upscale_hint">कम रिज़ॉल्यूशन वाली फ़ोटो को साफ़ और बड़ा करता है। फ़ोन पर बिना इंटरनेट चलता है और थोड़ा समय लग सकता है। कॉपी के रूप में सेव होता है।</string>
+    <string name="upscale_running">क्वालिटी बढ़ाई जा रही है…</string>
     <string name="upscale_too_big">यह फ़ोटो पहले से काफ़ी बड़ी है।</string>
     <plurals name="op_errors">
         <item quantity="one">%d गड़बड़ी</item>

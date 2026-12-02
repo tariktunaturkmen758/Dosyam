@@ -11,8 +11,8 @@ import java.nio.ByteBuffer
 import java.nio.ByteOrder
 import java.nio.channels.FileChannel
 
-/** Modelin girdi karesi ve büyütme oranı (realesr-general-x4v3, 128 → 512). */
-const val UPSCALE_TILE = 128
+/** Modelin girdi karesi ve büyütme oranı (realesr-general-x4v3, 256 → 1024). */
+const val UPSCALE_TILE = 256
 const val UPSCALE_MODEL_SCALE = 4
 /** Karolar arasında bağlam: kenarlarda dikiş izi kalmasın diye her yandan bu kadar fazla okunur, çıktıda atılır. */
 const val UPSCALE_PAD = 8
@@ -27,7 +27,7 @@ fun tileCores(length: Int): List<Int> = (0 until length step (UPSCALE_TILE - 2 *
 
 /**
  * Yapay zekâyla fotoğraf büyütme: Real-ESRGAN (realesr-general-x4v3, BSD-3, Xintao Wang) telefonda, internetsiz.
- * Fotoğraf örtüşen 128 px karolara bölünür; her karo 4× büyütülür; 2× istenirse her 2x2 blok ortalanır.
+ * Fotoğraf örtüşen 256 px karolara bölünür; her karo 4× büyütülür; 2× istenirse her 2x2 blok ortalanır.
  * GPU varsa GPU, yoksa işlemci kullanılır.
  */
 class Upscaler(context: Context) : Closeable {
@@ -43,7 +43,14 @@ class Upscaler(context: Context) : Closeable {
         interpreter = runCatching {
             val compat = CompatibilityList()
             check(compat.isDelegateSupportedOnThisDevice)
-            g = GpuDelegate(compat.bestOptionsForThisDevice)
+            // Yarım duyarlıklı (fp16) hesap: ağırlıklar zaten fp16, fark gözle görülmez, hız ~2 kat.
+            // GPU programı ilk açılışta derlenir (~15 sn); önbelleğe yazılır, sonraki açılışlar hızlı.
+            g = GpuDelegate(
+                compat.bestOptionsForThisDevice
+                    .setPrecisionLossAllowed(true)
+                    .setInferencePreference(GpuDelegate.Options.INFERENCE_PREFERENCE_SUSTAINED_SPEED)
+                    .setSerializationParams(context.codeCacheDir.absolutePath, MODEL_TOKEN),
+            )
             Interpreter(model, Interpreter.Options().addDelegate(g))
         }.getOrElse {
             g?.close()
@@ -118,5 +125,7 @@ class Upscaler(context: Context) : Closeable {
 
     private companion object {
         const val MODEL = "realesr_general_x4v3.tflite"
+        /** Model değişirse bu da değişmeli (eski derlenmiş GPU programı kullanılmasın). */
+        const val MODEL_TOKEN = "realesr_general_x4v3_256_fp16_v1"
     }
 }

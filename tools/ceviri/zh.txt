@@ -518,7 +518,7 @@ save_normal|保存
 save_instagram|为 Instagram 保存
 instagram_video_hint|1080p、30 帧/秒、标准 (SDR) 色彩和高码率：Instagram 再压缩时损失更少。
 instagram_photo_hint|宽 1080 像素、sRGB 色彩和高 JPEG 质量：Instagram 再压缩时损失更少。另存为副本。
-upscale_title|AI 放大
-upscale_hint|将低分辨率照片放大并变得更清晰。在手机上离线运行，可能需要一点时间。另存为副本。
-upscale_running|正在放大…
+upscale_title|提升画质
+upscale_hint|让低分辨率照片更清晰、更大。在手机上离线运行，可能需要一点时间。另存为副本。
+upscale_running|正在提升画质…
 upscale_too_big|这张照片已经足够大。

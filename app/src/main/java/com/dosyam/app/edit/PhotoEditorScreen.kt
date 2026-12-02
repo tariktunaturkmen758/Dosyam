@@ -186,7 +186,7 @@ fun PhotoEditorScreen(file: File, useTrash: Boolean, container: AppContainer, on
             IconButton(onClick = { if (history.redo()) state = history.current }, enabled = history.canRedo) {
                 Icon(Icons.AutoMirrored.Rounded.Redo, str(R.string.redo), tint = if (history.canRedo) Color.White else Color.Gray)
             }
-            // Yapay zekâyla büyüt: düzenlemeler uygulanmış hâli kopya olarak kaydedilir.
+            // Kaliteyi artır (yapay zekâyla büyütme): düzenlemeler uygulanmış hâli kopya olarak kaydedilir.
             IconButton(onClick = { upscaling = true }, enabled = loaded?.isSuccess == true && !saving) {
                 Icon(Icons.Rounded.AutoFixHigh, str(R.string.upscale_title), tint = Color.White)
             }

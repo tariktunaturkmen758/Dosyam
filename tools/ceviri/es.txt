@@ -556,7 +556,7 @@ save_normal|Guardar
 save_instagram|Guardar para Instagram
 instagram_video_hint|1080p, 30 fps, color estándar (SDR) y alta tasa de bits: Instagram lo degrada menos al recomprimir.
 instagram_photo_hint|1080 px de ancho, color sRGB y alta calidad JPEG: Instagram lo degrada menos al recomprimir. Se guarda como copia.
-upscale_title|Ampliar con IA
-upscale_hint|Amplía fotos de baja resolución y las hace más nítidas. Funciona sin conexión en el teléfono y puede tardar un poco. Se guarda como copia.
-upscale_running|Ampliando…
+upscale_title|Mejorar calidad
+upscale_hint|Hace más nítidas las fotos de baja resolución y las amplía. Funciona sin conexión en el teléfono y puede tardar un poco. Se guarda como copia.
+upscale_running|Mejorando…
 upscale_too_big|Esta foto ya es lo bastante grande.

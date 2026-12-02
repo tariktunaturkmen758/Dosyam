@@ -483,9 +483,9 @@
     <string name="save_instagram">Salvar para o Instagram</string>
     <string name="instagram_video_hint">1080p, 30 fps, cor padrão (SDR) e alta taxa de bits: o Instagram degrada menos ao recomprimir.</string>
     <string name="instagram_photo_hint">1080 px de largura, cor sRGB e alta qualidade JPEG: o Instagram degrada menos ao recomprimir. Salvo como cópia.</string>
-    <string name="upscale_title">Ampliar com IA</string>
-    <string name="upscale_hint">Amplia fotos de baixa resolução e as deixa mais nítidas. Funciona offline no telefone e pode demorar um pouco. Salvo como cópia.</string>
-    <string name="upscale_running">Ampliando…</string>
+    <string name="upscale_title">Melhorar qualidade</string>
+    <string name="upscale_hint">Deixa fotos de baixa resolução mais nítidas e maiores. Funciona offline no telefone e pode demorar um pouco. Salvo como cópia.</string>
+    <string name="upscale_running">Melhorando…</string>
     <string name="upscale_too_big">Esta foto já é grande o suficiente.</string>
     <plurals name="op_errors">
         <item quantity="one">%d erro</item>
