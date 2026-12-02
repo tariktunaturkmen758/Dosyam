@@ -522,9 +522,6 @@ adj_brightness|Яркость
 adj_contrast|Контраст
 adj_saturation|Насыщенность
 adj_warmth|Теплота
-fit_fit|Вписать
-fit_fill|Заполнить
-fit_zoom|Увеличить
 indicator_brightness|Яркость %1$d%%
 indicator_volume|Громкость %1$d%%
 doc_open_failed|Не удалось открыть документ
@@ -628,3 +625,14 @@ language_note|Применяется ко всему приложению. На 
 icon_on_exit|Значок сменится, когда вы выйдете из приложения
 cleanup_short|очистка
 doc_untitled|Документ
+tool_trim|Нарезка
+tool_audio|Звук
+save_video_how|Как сохранить видео?
+save_normal|Сохранить
+save_instagram|Сохранить для Instagram
+instagram_video_hint|1080p, 30 кадров/с, обычный цвет (SDR) и высокий битрейт: Instagram меньше портит при повторном сжатии.
+instagram_photo_hint|Ширина 1080 пикселей, цвет sRGB и высокое качество JPEG: Instagram меньше портит при повторном сжатии. Сохраняется копией.
+upscale_title|Увеличить с ИИ
+upscale_hint|Увеличивает фото с низким разрешением и делает их чётче. Работает без интернета на телефоне и может занять время. Сохраняется копией.
+upscale_running|Увеличение…
+upscale_too_big|Это фото уже достаточно большое.

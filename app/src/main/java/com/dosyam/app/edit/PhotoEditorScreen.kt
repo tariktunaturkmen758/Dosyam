@@ -35,6 +35,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.Redo
 import androidx.compose.material.icons.automirrored.rounded.Undo
 import androidx.compose.material.icons.rounded.AutoAwesome
+import androidx.compose.material.icons.rounded.AutoFixHigh
 import androidx.compose.material.icons.rounded.Brush
 import androidx.compose.material.icons.rounded.Close
 import androidx.compose.material.icons.rounded.Crop
@@ -129,6 +130,7 @@ fun PhotoEditorScreen(file: File, useTrash: Boolean, container: AppContainer, on
     var askSave by remember { mutableStateOf(false) }
     var askDiscard by remember { mutableStateOf(false) }
     var saving by remember { mutableStateOf(false) }
+    var upscaling by remember { mutableStateOf(false) }
 
     fun commit(s: EditState) { history.push(s); state = history.current }
     val dirty = state != EditState()
@@ -183,6 +185,10 @@ fun PhotoEditorScreen(file: File, useTrash: Boolean, container: AppContainer, on
             }
             IconButton(onClick = { if (history.redo()) state = history.current }, enabled = history.canRedo) {
                 Icon(Icons.AutoMirrored.Rounded.Redo, str(R.string.redo), tint = if (history.canRedo) Color.White else Color.Gray)
+            }
+            // Yapay zekâyla büyüt: düzenlemeler uygulanmış hâli kopya olarak kaydedilir.
+            IconButton(onClick = { upscaling = true }, enabled = loaded?.isSuccess == true && !saving) {
+                Icon(Icons.Rounded.AutoFixHigh, str(R.string.upscale_title), tint = Color.White)
             }
             TextButton(onClick = { askSave = true }, enabled = !saving) { Text(str(R.string.save)) }
         }
@@ -258,6 +264,7 @@ fun PhotoEditorScreen(file: File, useTrash: Boolean, container: AppContainer, on
             }
         }) { addingText = false }
     }
+    if (upscaling) UpscaleDialog(file, state, container, onSaved = onClose) { upscaling = false }
     if (askSave) {
         AlertDialog(
             onDismissRequest = { askSave = false },

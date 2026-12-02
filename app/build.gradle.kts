@@ -53,6 +53,16 @@ android {
     buildFeatures {
         compose = true
     }
+    // Model doğrudan APK'dan eşlenebilsin diye sıkıştırılmaz.
+    androidResources {
+        noCompress += "tflite"
+    }
+    // Büyütme kütüphanesi 32 bit x86'da (eski emülatörler) gereksiz yer kaplar; orada büyütme kapalı kalır.
+    packaging {
+        jniLibs {
+            excludes += listOf("lib/x86/libtensorflowlite_jni.so", "lib/x86/libtensorflowlite_gpu_jni.so")
+        }
+    }
 }
 
 dependencies {
@@ -80,6 +90,10 @@ dependencies {
     implementation(libs.media3.ffmpeg)
     implementation(libs.tink.android)
     implementation(libs.pdfbox.android)
+    // Fotoğraf büyütme (Real-ESRGAN, telefonda): LiteRT + GPU.
+    implementation(libs.litert)
+    implementation(libs.litert.gpu)
+    implementation(libs.litert.gpu.api)
 
     testImplementation(libs.junit)
     testImplementation(libs.kotlinx.coroutines.test)

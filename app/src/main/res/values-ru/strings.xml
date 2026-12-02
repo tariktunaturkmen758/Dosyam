@@ -476,6 +476,17 @@
     <string name="icon_on_exit">Значок сменится, когда вы выйдете из приложения</string>
     <string name="cleanup_short">очистка</string>
     <string name="doc_untitled">Документ</string>
+    <string name="tool_trim">Нарезка</string>
+    <string name="tool_audio">Звук</string>
+    <string name="save_video_how">Как сохранить видео?</string>
+    <string name="save_normal">Сохранить</string>
+    <string name="save_instagram">Сохранить для Instagram</string>
+    <string name="instagram_video_hint">1080p, 30 кадров/с, обычный цвет (SDR) и высокий битрейт: Instagram меньше портит при повторном сжатии.</string>
+    <string name="instagram_photo_hint">Ширина 1080 пикселей, цвет sRGB и высокое качество JPEG: Instagram меньше портит при повторном сжатии. Сохраняется копией.</string>
+    <string name="upscale_title">Увеличить с ИИ</string>
+    <string name="upscale_hint">Увеличивает фото с низким разрешением и делает их чётче. Работает без интернета на телефоне и может занять время. Сохраняется копией.</string>
+    <string name="upscale_running">Увеличение…</string>
+    <string name="upscale_too_big">Это фото уже достаточно большое.</string>
     <plurals name="op_errors">
         <item quantity="one">%d ошибка</item>
         <item quantity="few">%d ошибки</item>
@@ -704,11 +715,4 @@
         <item quantity="many">%1$s клипов, %2$s</item>
         <item quantity="other">%1$s клипа, %2$s</item>
     </plurals>
-    <string name="tool_trim">Нарезка</string>
-    <string name="tool_audio">Звук</string>
-    <string name="save_video_how">Как сохранить видео?</string>
-    <string name="save_normal">Сохранить</string>
-    <string name="save_instagram">Сохранить для Instagram</string>
-    <string name="instagram_video_hint">1080p, 30 кадров/с, обычный цвет (SDR) и высокий битрейт: Instagram меньше портит при повторном сжатии.</string>
-    <string name="instagram_photo_hint">Ширина 1080 пикселей, цвет sRGB и высокое качество JPEG: Instagram меньше портит при повторном сжатии. Сохраняется копией.</string>
 </resources>

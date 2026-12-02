@@ -641,4 +641,8 @@
     <string name="save_instagram">Save for Instagram</string>
     <string name="instagram_video_hint">1080p, 30 fps, standard (SDR) colour and a high bitrate, so Instagram re-compression damages it less.</string>
     <string name="instagram_photo_hint">1080 px wide, sRGB colour and high JPEG quality, so Instagram re-compression damages it less. Saved as a copy.</string>
+    <string name="upscale_title">Enlarge with AI</string>
+    <string name="upscale_hint">Enlarges low-resolution photos and sharpens them. Works offline on the phone and may take a while. Saved as a copy.</string>
+    <string name="upscale_running">Enlarging…</string>
+    <string name="upscale_too_big">This photo is already large enough.</string>
 </resources>

@@ -448,9 +448,6 @@ adj_brightness|चमक
 adj_contrast|कंट्रास्ट
 adj_saturation|सैचुरेशन
 adj_warmth|गर्माहट
-fit_fit|फ़िट करें
-fit_fill|भरें
-fit_zoom|ज़ूम करें
 indicator_brightness|चमक %1$d%%
 indicator_volume|आवाज़ %1$d%%
 doc_open_failed|दस्तावेज़ नहीं खुल सका
@@ -552,3 +549,14 @@ language_note|पूरे ऐप पर लागू होती है। And
 icon_on_exit|ऐप से बाहर निकलने पर आइकन बदल जाएगा
 cleanup_short|सफ़ाई
 doc_untitled|दस्तावेज़
+tool_trim|ट्रिम करें
+tool_audio|ऑडियो
+save_video_how|वीडियो कैसे सेव करें?
+save_normal|सेव करें
+save_instagram|Instagram के लिए सेव करें
+instagram_video_hint|1080p, 30 fps, सामान्य (SDR) रंग और ऊँचा बिटरेट: Instagram दोबारा कंप्रेस करते समय कम बिगाड़ता है।
+instagram_photo_hint|1080 px चौड़ाई, sRGB रंग और ऊँची JPEG गुणवत्ता: Instagram दोबारा कंप्रेस करते समय कम बिगाड़ता है। कॉपी के रूप में सेव होता है।
+upscale_title|AI से बड़ा करें
+upscale_hint|कम रिज़ॉल्यूशन वाली फ़ोटो को बड़ा और साफ़ करता है। फ़ोन पर बिना इंटरनेट चलता है और थोड़ा समय लग सकता है। कॉपी के रूप में सेव होता है।
+upscale_running|बड़ा किया जा रहा है…
+upscale_too_big|यह फ़ोटो पहले से काफ़ी बड़ी है।

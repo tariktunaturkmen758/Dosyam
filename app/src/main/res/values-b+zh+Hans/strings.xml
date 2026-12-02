@@ -476,6 +476,17 @@
     <string name="icon_on_exit">图标会在你离开应用时更换</string>
     <string name="cleanup_short">清理</string>
     <string name="doc_untitled">文档</string>
+    <string name="tool_trim">修剪</string>
+    <string name="tool_audio">音频</string>
+    <string name="save_video_how">如何保存视频？</string>
+    <string name="save_normal">保存</string>
+    <string name="save_instagram">为 Instagram 保存</string>
+    <string name="instagram_video_hint">1080p、30 帧/秒、标准 (SDR) 色彩和高码率：Instagram 再压缩时损失更少。</string>
+    <string name="instagram_photo_hint">宽 1080 像素、sRGB 色彩和高 JPEG 质量：Instagram 再压缩时损失更少。另存为副本。</string>
+    <string name="upscale_title">AI 放大</string>
+    <string name="upscale_hint">将低分辨率照片放大并变得更清晰。在手机上离线运行，可能需要一点时间。另存为副本。</string>
+    <string name="upscale_running">正在放大…</string>
+    <string name="upscale_too_big">这张照片已经足够大。</string>
     <plurals name="op_errors">
         <item quantity="other">%d 个错误</item>
     </plurals>
@@ -590,11 +601,4 @@
     <plurals name="clips_duration">
         <item quantity="other">%1$s 个片段，%2$s</item>
     </plurals>
-    <string name="tool_trim">修剪</string>
-    <string name="tool_audio">音频</string>
-    <string name="save_video_how">如何保存视频？</string>
-    <string name="save_normal">保存</string>
-    <string name="save_instagram">为 Instagram 保存</string>
-    <string name="instagram_video_hint">1080p、30 帧/秒、标准 (SDR) 色彩和高码率：Instagram 再压缩时损失更少。</string>
-    <string name="instagram_photo_hint">宽 1080 像素、sRGB 色彩和高 JPEG 质量：Instagram 再压缩时损失更少。另存为副本。</string>
 </resources>

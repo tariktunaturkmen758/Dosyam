@@ -638,4 +638,8 @@
     <string name="save_instagram">Instagram için kaydet</string>
     <string name="instagram_video_hint">1080p, 30 kare/sn, standart (SDR) renk ve yüksek bit hızı: Instagram yeniden sıkıştırırken daha az bozar.</string>
     <string name="instagram_photo_hint">1080 piksel genişlik, sRGB renk ve yüksek JPEG kalitesi: Instagram yeniden sıkıştırırken daha az bozar. Kopya olarak kaydedilir.</string>
+    <string name="upscale_title">Yapay zekâyla büyüt</string>
+    <string name="upscale_hint">Düşük çözünürlüklü fotoğrafları netleştirerek büyütür. İnternetsiz, telefonda çalışır; biraz sürebilir. Kopya olarak kaydedilir.</string>
+    <string name="upscale_running">Büyütülüyor…</string>
+    <string name="upscale_too_big">Bu fotoğraf zaten yeterince büyük.</string>
 </resources>

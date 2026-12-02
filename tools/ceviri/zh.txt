@@ -411,9 +411,6 @@ adj_brightness|亮度
 adj_contrast|对比度
 adj_saturation|饱和度
 adj_warmth|色温
-fit_fit|适应
-fit_fill|填充
-fit_zoom|放大
 indicator_brightness|亮度 %1$d%%
 indicator_volume|音量 %1$d%%
 doc_open_failed|无法打开文档
@@ -514,3 +511,14 @@ language_note|适用于整个应用。在 Android 13 及更高版本中，你也
 icon_on_exit|图标会在你离开应用时更换
 cleanup_short|清理
 doc_untitled|文档
+tool_trim|修剪
+tool_audio|音频
+save_video_how|如何保存视频？
+save_normal|保存
+save_instagram|为 Instagram 保存
+instagram_video_hint|1080p、30 帧/秒、标准 (SDR) 色彩和高码率：Instagram 再压缩时损失更少。
+instagram_photo_hint|宽 1080 像素、sRGB 色彩和高 JPEG 质量：Instagram 再压缩时损失更少。另存为副本。
+upscale_title|AI 放大
+upscale_hint|将低分辨率照片放大并变得更清晰。在手机上离线运行，可能需要一点时间。另存为副本。
+upscale_running|正在放大…
+upscale_too_big|这张照片已经足够大。

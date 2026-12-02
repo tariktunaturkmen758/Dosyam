@@ -120,6 +120,7 @@ kaynak kodunu da aynı lisansla açman gerekir.
 
 Kullanılan kütüphaneler: AndroidX / Jetpack Compose, Media3 (Apache-2.0), Jellyfin media3-ffmpeg-decoder (GPL-3.0),
 Coil, Telephoto, Google Tink, PdfBox-Android (Apache-2.0); belge görüntüleyicide gömülü JSZip, docx-preview,
-SheetJS CE, pptx-preview (lisansları `app/src/main/assets/belge/LICENSES.txt`).
+SheetJS CE, pptx-preview (lisansları `app/src/main/assets/belge/LICENSES.txt`). Fotoğraf büyütmede LiteRT (Apache-2.0)
+ve Xintao Wang'ın Real-ESRGAN realesr-general-x4v3 modeli TFLite'a çevrilerek kullanılır (BSD-3-Clause, `app/src/main/assets/LICENSE-Real-ESRGAN.txt`).
 
 *Dosyam bağımsız bir projedir; Xiaomi ile bir ilgisi yoktur.*

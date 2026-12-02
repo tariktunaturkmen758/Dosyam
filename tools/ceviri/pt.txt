@@ -448,9 +448,6 @@ adj_brightness|Brilho
 adj_contrast|Contraste
 adj_saturation|Saturação
 adj_warmth|Temperatura
-fit_fit|Ajustar
-fit_fill|Preencher
-fit_zoom|Ampliar
 indicator_brightness|Brilho %1$d%%
 indicator_volume|Volume %1$d%%
 doc_open_failed|Não foi possível abrir o documento
@@ -552,3 +549,14 @@ language_note|Vale para o app inteiro. No Android 13 ou mais recente, você tamb
 icon_on_exit|O ícone vai mudar quando você sair do app
 cleanup_short|limpar
 doc_untitled|Documento
+tool_trim|Aparar
+tool_audio|Áudio
+save_video_how|Como salvar o vídeo?
+save_normal|Salvar
+save_instagram|Salvar para o Instagram
+instagram_video_hint|1080p, 30 fps, cor padrão (SDR) e alta taxa de bits: o Instagram degrada menos ao recomprimir.
+instagram_photo_hint|1080 px de largura, cor sRGB e alta qualidade JPEG: o Instagram degrada menos ao recomprimir. Salvo como cópia.
+upscale_title|Ampliar com IA
+upscale_hint|Amplia fotos de baixa resolução e as deixa mais nítidas. Funciona offline no telefone e pode demorar um pouco. Salvo como cópia.
+upscale_running|Ampliando…
+upscale_too_big|Esta foto já é grande o suficiente.
